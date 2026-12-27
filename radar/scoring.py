@@ -229,13 +229,10 @@ def detect_location(text: str, location_hint: str, rules: dict[str, Any]) -> tup
     bracket_tags = re.findall(r"\[([^\]]{2,25})\]", text)
     local_tags = {t.lower() for t in rules.get("local_province_tags", [])}
     region_by_tag = {
-        "bo": "Emilia-Romagna", "mo": "Emilia-Romagna", "fe": "Emilia-Romagna",
-        "ra": "Emilia-Romagna", "re": "Emilia-Romagna", "pr": "Emilia-Romagna",
-        "pc": "Emilia-Romagna", "fc": "Emilia-Romagna", "rn": "Emilia-Romagna",
-        "mi": "Lombardia", "mb": "Lombardia", "pv": "Lombardia", "lo": "Lombardia",
-        "bg": "Lombardia", "bs": "Lombardia",
-        "sv": "Liguria", "ge": "Liguria", "im": "Liguria", "sp": "Liguria",
-        "al": "Piemonte", "at": "Piemonte", "cn": "Piemonte", "to": "Piemonte",
+        "bo": "Area Bologna", "mo": "Area Bologna/Modena", "fe": "Area Bologna/Ferrara",
+        "mi": "Area Milano", "mb": "Area Milano/Monza",
+        "sv": "Savona/Liguria", "ge": "Genova/Liguria", "im": "Ponente Ligure",
+        "al": "Basso Piemonte (da SV)", "at": "Basso Piemonte (da SV)", "cn": "Basso Piemonte (da SV)",
     }
     for tag in bracket_tags:
         tokens = re.findall(r"[a-z]{2,}", tag.lower())
