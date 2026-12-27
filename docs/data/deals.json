@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-27T20:57:47.313904+00:00",
+    "generated_at_utc": "2026-12-27T21:32:45.087798+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -117,20 +117,20 @@
     {
       "source_id": "toms_hw_vendo",
       "name": "Tom's Hardware Mercatino",
-      "status": "ok",
-      "fetched": 15,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": "15 thread letti",
-      "checked_at": "2026-12-27T20:57:39.169931+00:00"
+      "message": "HTTPError: HTTP Error 403: Forbidden",
+      "checked_at": "2026-12-27T21:32:41.029870+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
       "name": "Tom's Hardware Valutazione Usato",
-      "status": "ok",
-      "fetched": 10,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": "10 thread letti",
-      "checked_at": "2026-12-27T20:57:39.169931+00:00"
+      "message": "HTTPError: HTTP Error 403: Forbidden",
+      "checked_at": "2026-12-27T21:32:41.029870+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -139,25 +139,25 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-27T20:57:39.169931+00:00"
+      "checked_at": "2026-12-27T21:32:41.029870+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
       "name": "HWUpgrade Mercatino PC Completi",
-      "status": "ok",
-      "fetched": 25,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": "25 thread (4 dettagli letti)",
-      "checked_at": "2026-12-27T20:57:39.863365+00:00"
+      "message": "HTTPError: HTTP Error 403: Forbidden",
+      "checked_at": "2026-12-27T21:32:42.394937+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
       "name": "HWUpgrade Mercatino Componenti",
-      "status": "ok",
-      "fetched": 25,
-      "matched": 1,
-      "message": "25 thread (5 dettagli letti)",
-      "checked_at": "2026-12-27T20:57:39.863365+00:00"
+      "status": "error",
+      "fetched": 0,
+      "matched": 0,
+      "message": "HTTPError: HTTP Error 403: Forbidden",
+      "checked_at": "2026-12-27T21:32:42.394937+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -166,16 +166,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-27T20:57:47.005918+00:00"
+      "checked_at": "2026-12-27T21:32:42.639656+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP",
-      "status": "skipped",
+      "status": "ok",
       "fetched": 0,
       "matched": 0,
-      "message": "Saltato (--no-email)",
-      "checked_at": ""
+      "message": "0 email negli ultimi 14 giorni",
+      "checked_at": "2026-12-27T21:32:43.488598+00:00"
     }
   ],
   "deals": [
