@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-27T21:32:45.087798+00:00",
+    "generated_at_utc": "2026-12-27T22:19:59.050701+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -48,12 +48,12 @@
       }
     },
     "counts": {
-      "active_total": 6,
+      "active_total": 7,
       "hot_5070ti": 2,
-      "watch_5070ti": 3,
+      "watch_5070ti": 4,
       "affarone_4080s": 0,
       "hybrid": 0,
-      "local": 3,
+      "local": 4,
       "manual": 3,
       "suspect": 0,
       "archived": 1
@@ -121,7 +121,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "HTTPError: HTTP Error 403: Forbidden",
-      "checked_at": "2026-12-27T21:32:41.029870+00:00"
+      "checked_at": "2026-12-27T22:19:54.837348+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -130,7 +130,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "HTTPError: HTTP Error 403: Forbidden",
-      "checked_at": "2026-12-27T21:32:41.029870+00:00"
+      "checked_at": "2026-12-27T22:19:54.837348+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -139,7 +139,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-27T21:32:41.029870+00:00"
+      "checked_at": "2026-12-27T22:19:54.837348+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -148,7 +148,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "HTTPError: HTTP Error 403: Forbidden",
-      "checked_at": "2026-12-27T21:32:42.394937+00:00"
+      "checked_at": "2026-12-27T22:19:56.487986+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -157,7 +157,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "HTTPError: HTTP Error 403: Forbidden",
-      "checked_at": "2026-12-27T21:32:42.394937+00:00"
+      "checked_at": "2026-12-27T22:19:56.487986+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -166,16 +166,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-27T21:32:42.639656+00:00"
+      "checked_at": "2026-12-27T22:19:56.744846+00:00"
     },
     {
       "source_id": "email_hub",
-      "name": "Hub Email IMAP",
+      "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 0,
+      "fetched": 1,
       "matched": 0,
-      "message": "0 email negli ultimi 14 giorni",
-      "checked_at": "2026-12-27T21:32:43.488598+00:00"
+      "message": "1 email lette da PC-Radar → 1 voci",
+      "checked_at": "2026-12-27T22:19:57.635326+00:00"
     }
   ],
   "deals": [
@@ -267,6 +267,36 @@
       "is_manual": true,
       "status": "trattativa",
       "notes": "Sceso da 2.850 € a 2.650 € (fattura Amazon estate 2025). ASRock B850M Pro-A WiFi, 1TB TeamGroup G50. CL38 ha impatto <1% su 7800X3D in VR ma usala come leva con 1TB per chiudere a 2.300–2.350 € (max 2.400 €)."
+    },
+    {
+      "id": "email_muse-584ab1bea893",
+      "title": "https://www.facebook.com/marketplace/item/1156867690443405",
+      "url": "https://www.facebook.com/marketplace/item/1156867690443405",
+      "source": "Meta Muse (Email)",
+      "source_id": "email_muse",
+      "category": "pc_5070ti",
+      "verdict": "WATCH_5070TI",
+      "score": 91,
+      "price": 2650.0,
+      "location": "Bologna",
+      "is_local": true,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "Ryzen 7 7800X3D",
+      "ram": "32GB DDR5",
+      "storage": "",
+      "psu": "",
+      "reasons": [
+        "PC RTX 5070 Ti trattabile (2650 €, margine -250 €)",
+        "Ritiro a mano fattibile: Bologna",
+        "CPU ideale VR/sim: Ryzen 7 7800X3D"
+      ],
+      "warnings": [],
+      "target_price_hint": "Trattativa target: 2.300 – 2.450 €",
+      "published_at": "Sun, 27 Dec 2026 14:13:48 -0800",
+      "first_seen_at": "2026-12-27T22:19:58.604895+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
     },
     {
       "id": "lead-crevalcore-5070ti",
