@@ -51,6 +51,11 @@ class TestScoringRules(unittest.TestCase):
         self.assertTrue(res.is_local)
         self.assertGreaterEqual(res.score, 95)
 
+        mi_item = self._make("[MI] PC Gaming 7800X3D + RTX 5070 Ti 16GB", "2.400 € Milano")
+        ge_item = self._make("[GE] PC Gaming 7800X3D + RTX 5070 Ti 16GB", "2.350 € Genova")
+        self.assertTrue(evaluate_listing(mi_item, RULES).is_local)  # type: ignore[union-attr]
+        self.assertTrue(evaluate_listing(ge_item, RULES).is_local)  # type: ignore[union-attr]
+
     def test_watch_5070ti_negotiable(self) -> None:
         item = self._make("PC Gaming 7800X3D + RTX 5070 Ti 16GB 32GB CL38", "Bologna 2.650 €")
         res = evaluate_listing(item, RULES)

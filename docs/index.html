@@ -505,7 +505,7 @@
       grid.innerHTML = `
         <div class="kpi"><div class="label">🔥 5070 Ti Priority</div><div class="val green">${c.hot_5070ti}</div><div class="sub">${c.watch_5070ti} trattabili</div></div>
         <div class="kpi"><div class="label">💎 4080S Affaroni</div><div class="val purple">${c.affarone_4080s}</div><div class="sub">solo ≤ 2.200 € PC</div></div>
-        <div class="kpi"><div class="label">📍 Emilia-Romagna</div><div class="val cyan">${c.local}</div><div class="sub">${c.manual} piste manuali</div></div>
+        <div class="kpi"><div class="label">📍 BO / MI / GE</div><div class="val cyan">${c.local}</div><div class="sub">${c.manual} piste manuali</div></div>
         <div class="kpi"><div class="label">🧩 Miglior Ibrido</div><div class="val ${bestHybrid.under_cap ? 'green' : 'amber'}">${fmtEur(bestHybrid.total)}</div><div class="sub">vs cap 2.500 €</div></div>
       `;
     }
@@ -517,7 +517,7 @@
         ["5070ti", `🔥 5070 Ti (${c.hot_5070ti + c.watch_5070ti})`],
         ["4080s", `💎 4080S Affarone (${c.affarone_4080s})`],
         ["hybrid", `🧩 Ibrido AM5 (${c.hybrid})`],
-        ["local", `📍 Emilia-Romagna (${c.local})`],
+        ["local", `📍 BO / MI / GE (${c.local})`],
         ["manual", `📌 Mie Piste (${c.manual})`],
         ["suspect", `⚠️ Sospetti (${c.suspect})`],
         ["archived", `🗄️ Archivio (${c.archived})`]
@@ -574,7 +574,7 @@
             : `<div class="price-delta over">+${fmtEur(diff)} da trattare (cap ${fmtEur(cap)})</div>`;
         }
         const specs = [d.gpu, d.cpu, d.ram, d.storage, d.psu].filter(s => s && s !== "—");
-        const fastMsg = `Ciao! Molto interessato con ritiro a mano in zona Bologna/Emilia e prova rapida a PC acceso prima del pagamento. Riesci a confermarmi modello esatto di RAM/alimentatore, presenza fatture e disponibilità da metà gennaio?`;
+        const fastMsg = `Ciao! Molto interessato con ritiro a mano (zona Bologna/Emilia, Milano o Genova) e prova rapida a PC acceso prima del pagamento. Riesci a confermarmi modello esatto di RAM/alimentatore, presenza fatture e disponibilità da metà gennaio?`;
         const negoTarget = d.category === "pc_4080super" ? "2.000–2.050 €" : "2.350–2.400 €";
         const negoMsg = `Ciao, il PC mi interessa molto per ritiro a mano senza spedizione. Considerando i prezzi attuali dei nuovi preassemblati UE con garanzia 2 anni e l'upgrade SSD/adattatore, riusciremmo a chiudere intorno a ${negoTarget} con pagamento immediato sul posto dopo verifica?`;
 

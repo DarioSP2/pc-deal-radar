@@ -225,14 +225,23 @@ def detect_location(text: str, location_hint: str, rules: dict[str, Any]) -> tup
             display = location_hint or city.title()
             return display, True
 
-    # Tag provincia tipico dei forum italiani: [BO], [BO+sped], [MO+ss], [RE-MO]
+    # Tag provincia tipico dei forum italiani: [BO], [BO+sped], [MI+ss], [GE]
     bracket_tags = re.findall(r"\[([^\]]{2,25})\]", text)
     local_tags = {t.lower() for t in rules.get("local_province_tags", [])}
+    region_by_tag = {
+        "bo": "Emilia-Romagna", "mo": "Emilia-Romagna", "fe": "Emilia-Romagna",
+        "ra": "Emilia-Romagna", "re": "Emilia-Romagna", "pr": "Emilia-Romagna",
+        "pc": "Emilia-Romagna", "fc": "Emilia-Romagna", "rn": "Emilia-Romagna",
+        "mi": "Lombardia", "mb": "Lombardia", "pv": "Lombardia", "lo": "Lombardia",
+        "bg": "Lombardia", "bs": "Lombardia",
+        "ge": "Liguria", "sv": "Liguria", "sp": "Liguria",
+    }
     for tag in bracket_tags:
         tokens = re.findall(r"[a-z]{2,}", tag.lower())
         for tok in tokens:
             if tok in local_tags:
-                return f"{tok.upper()} (Emilia-Romagna)", True
+                reg = region_by_tag.get(tok, "Zona ritiro")
+                return f"{tok.upper()} ({reg})", True
 
     if location_hint:
         return location_hint, False
