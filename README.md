@@ -56,7 +56,7 @@ Invece di fare scraping fragile che viene bloccato da Cloudflare, fai arrivare g
      → azioni: **Applica etichetta `PC-Radar`** + (consigliato) **Ignora la posta in arrivo** così la tua inbox resta pulita!
    * Genera una **Password per le app** di Google (*Account Google → Sicurezza → Verifica in 2 passaggi → Password per le app*) e metti email e password nei segreti GitHub `IMAP_USER` e `IMAP_PASSWORD` (con `IMAP_FOLDER=PC-Radar`).
 2. **Imposta una sola volta questi 5 alert verso la tua Gmail:**
-   * **Subito.it (Emilia-Romagna, Lombardia/Milano, Liguria/Genova):** ricerche salvate `"5070 ti"`, `"4080 super"`, `"7800x3d"`, `"9800x3d"`, `"blocco am5"` (con notifica email attiva).
+   * **Subito.it (Liguria/Savona-Genova, Emilia-Romagna/Bologna, Lombardia/Milano, Piemonte):** ricerche salvate `"5070 ti"`, `"4080 super"`, `"7800x3d"`, `"9800x3d"`, `"blocco am5"` (con notifica email attiva).
    * **eBay (UE, Compralo Subito):** `"rtx 5070 ti"`, `"rtx 4080 super"`.
    * **Idealo.it & Geizhals.eu:** avviso prezzo su RTX 5070 Ti (`< 1.250 €`), 32 GB DDR5-6000 (`< 270 €`), SSD 2 TB NVMe PCIe 4.0 (`< 210 €`).
    * **Keepa:** alert email su Amazon IT/DE/FR/ES (Nuovo + Warehouse) per RTX 5070 Ti (`< 1.250 €`) e kit 32 GB DDR5-6000 (`< 270 €`).
@@ -69,7 +69,7 @@ Da quel momento non dovrai più aprire né Gmail né quei siti: l'Hub legge `PC-
 Puoi creare un **task ricorrente su Meta Muse** (1–2 volte al giorno) usando questo prompt sicuro:
 
 > **Prompt per Meta Muse (copia-incolla):**
-> *"Ogni giorno alle 10:00 e alle 19:00 cerca su Facebook Marketplace nelle zone **Bologna / Emilia-Romagna (raggio 80 km)**, **Milano (raggio 40 km)** e **Genova / Liguria (raggio 50 km)** annunci pubblicati di recente per PC desktop completi o schede video con **RTX 5070 Ti** (fino a 2.800 €) oppure **RTX 4080 Super** (solo se ≤ 2.200 € per PC completo o ≤ 1.050 € per sola GPU). Escludi portatili, RTX 5070 non-Ti, 4070 Ti Super, 4080 non-Super, PC ITX e custom loop. **MODALITÀ SOLA LETTURA: NON scrivere, NON rispondere e NON negoziare MAI con alcun venditore.** Restituiscimi solo un elenco puntato nel formato: `- Titolo | Prezzo € | Città | Link Facebook`."*
+> *"Ogni giorno alle 10:00 e alle 19:00 cerca su Facebook Marketplace nelle zone **Savona / Genova / Liguria (raggio 70 km da Savona)**, **Bologna / Emilia-Romagna (raggio 80 km)** e **Milano (raggio 40 km)** annunci pubblicati di recente per PC desktop completi o schede video con **RTX 5070 Ti** (fino a 2.800 €) oppure **RTX 4080 Super** (solo se ≤ 2.200 € per PC completo o ≤ 1.050 € per sola GPU). Escludi portatili, RTX 5070 non-Ti, 4070 Ti Super, 4080 non-Super, PC ITX e custom loop. **MODALITÀ SOLA LETTURA: NON scrivere, NON rispondere e NON negoziare MAI con alcun venditore.** Restituiscimi solo un elenco puntato nel formato: `- Titolo | Prezzo € | Città | Link Facebook`."*
 
 Quando Muse ti manda l'elenco su app o WhatsApp:
 * **Opzione A (1 secondo):** copia l'intero elenco puntato e incollalo nella chat del tuo **Bot Telegram** → il bot splitta ogni riga, la valuta col motore di scoring, la aggiunge alla Dashboard e ti risponde col verdetto!

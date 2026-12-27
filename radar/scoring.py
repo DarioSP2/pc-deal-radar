@@ -234,7 +234,8 @@ def detect_location(text: str, location_hint: str, rules: dict[str, Any]) -> tup
         "pc": "Emilia-Romagna", "fc": "Emilia-Romagna", "rn": "Emilia-Romagna",
         "mi": "Lombardia", "mb": "Lombardia", "pv": "Lombardia", "lo": "Lombardia",
         "bg": "Lombardia", "bs": "Lombardia",
-        "ge": "Liguria", "sv": "Liguria", "sp": "Liguria",
+        "sv": "Liguria", "ge": "Liguria", "im": "Liguria", "sp": "Liguria",
+        "al": "Piemonte", "at": "Piemonte", "cn": "Piemonte", "to": "Piemonte",
     }
     for tag in bracket_tags:
         tokens = re.findall(r"[a-z]{2,}", tag.lower())
