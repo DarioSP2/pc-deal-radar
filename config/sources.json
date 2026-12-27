@@ -1,0 +1,72 @@
+{
+  "user_agent": "PCDealRadar/1.0 (+personal-hardware-monitor)",
+  "http_timeout_seconds": 15,
+  "rss_sources": [
+    {
+      "id": "toms_hw_vendo",
+      "name": "Tom's Hardware Mercatino",
+      "url": "https://forum.tomshw.it/forums/componenti-hardware.28/index.rss",
+      "enabled": true,
+      "kind": "forum"
+    },
+    {
+      "id": "toms_hw_valutazione",
+      "name": "Tom's Hardware Valutazione Usato",
+      "url": "https://forum.tomshw.it/forums/valutazione-usato.211/index.rss",
+      "enabled": true,
+      "kind": "forum_valuation"
+    },
+    {
+      "id": "drivingitalia_mercatino",
+      "name": "DrivingItalia Mercatino Sim-Racing",
+      "url": "https://www.drivingitalia.net/forums/forum/33-vendo-compro-scambio.xml/",
+      "enabled": true,
+      "kind": "forum"
+    }
+  ],
+  "hwupgrade_sources": [
+    {
+      "id": "hwupgrade_pc",
+      "name": "HWUpgrade Mercatino PC Completi",
+      "url": "https://www.hwupgrade.it/forum/forumdisplay.php?f=44",
+      "enabled": true,
+      "max_detail_fetches": 4
+    },
+    {
+      "id": "hwupgrade_comp",
+      "name": "HWUpgrade Mercatino Componenti",
+      "url": "https://www.hwupgrade.it/forum/forumdisplay.php?f=45",
+      "enabled": true,
+      "max_detail_fetches": 5
+    }
+  ],
+  "telegram_channels": [
+    {
+      "id": "tg_justtrackit",
+      "name": "Telegram @JustTrackIt (Amazon Drop)",
+      "channel": "JustTrackIt",
+      "enabled": true
+    }
+  ],
+  "email_hub": {
+    "enabled": true,
+    "default_imap_host": "imap.gmail.com",
+    "default_imap_port": 993,
+    "default_folder": "PC-Radar",
+    "lookback_days": 14,
+    "max_messages_per_run": 60,
+    "known_sender_domains": {
+      "subito.it": "Subito.it (Alert)",
+      "ebay.it": "eBay Italia (Alert)",
+      "ebay.com": "eBay UE (Alert)",
+      "ebay.de": "eBay DE (Alert)",
+      "idealo.it": "Idealo.it (Alert)",
+      "idealo.de": "Idealo.de (Alert)",
+      "trovaprezzi.it": "Trovaprezzi.it (Alert)",
+      "geizhals.eu": "Geizhals.eu (Alert)",
+      "geizhals.de": "Geizhals.de (Alert)",
+      "keepa.com": "Keepa Amazon (Alert)",
+      "wallapop.com": "Wallapop (Alert)"
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "budget": {
+    "target_min": 2200,
+    "hard_cap": 2500,
+    "psvr2_adapter_cost": 85,
+    "net_pc_cap": 2415,
+    "reference_pcpp_total": 3464.08,
+    "reference_core_2tb": 1219,
+    "reference_core_1tb": 1109
+  },
+  "thresholds": {
+    "pc_5070ti": {
+      "scam_below": 1600,
+      "hot_max": 2450,
+      "watch_max": 2800
+    },
+    "gpu_5070ti": {
+      "scam_below": 1050,
+      "hot_max": 1280,
+      "watch_max": 1380
+    },
+    "pc_4080super": {
+      "scam_below": 1450,
+      "hot_max": 2050,
+      "watch_max": 2200
+    },
+    "gpu_4080super": {
+      "scam_below": 850,
+      "hot_max": 980,
+      "watch_max": 1050
+    },
+    "am5_bundle": {
+      "scam_below": 350,
+      "hot_max": 580,
+      "watch_max": 650
+    },
+    "ram_ddr5_32gb": {
+      "scam_below": 90,
+      "hot_max": 220,
+      "watch_max": 270
+    },
+    "ssd_2tb_pcie4": {
+      "scam_below": 70,
+      "hot_max": 175,
+      "watch_max": 210
+    }
+  },
+  "local_regions": [
+    "bologna",
+    "crevalcore",
+    "imola",
+    "casalecchio",
+    "san lazzaro",
+    "modena",
+    "maranello",
+    "carpi",
+    "sassuolo",
+    "ferrara",
+    "cento",
+    "ravenna",
+    "faenza",
+    "lugo",
+    "reggio emilia",
+    "parma",
+    "forli",
+    "forlì",
+    "cesena",
+    "rimini",
+    "emilia",
+    "romagna"
+  ],
+  "local_province_tags": [
+    "bo",
+    "mo",
+    "fe",
+    "ra",
+    "re",
+    "pr",
+    "fc",
+    "rn"
+  ],
+  "exclude_terms": [
+    "laptop",
+    "notebook",
+    "portatile",
+    "ultrabook",
+    "macbook",
+    "mini pc",
+    "minipc",
+    "egpu",
+    "custom loop",
+    "liquido custom",
+    "tubi rigidi",
+    "xtia",
+    "mini-itx",
+    "mini itx",
+    "case itx",
+    "pc itx",
+    "build itx",
+    "case sff",
+    "pc sff",
+    "build sff",
+    "solo scatola",
+    "box only",
+    "empty box",
+    "non funzionante",
+    "guasta",
+    "guasto",
+    "rotta",
+    "rotto",
+    "per ricambi",
+    "da testare",
+    "for parts",
+    "visto e piaciuto",
+    "[venduto]",
+    "[venduta]",
+    "già venduto",
+    "gia venduto",
+    "venduto altrove",
+    "chiudere",
+    "si può chiudere",
+    "si puo chiudere",
+    "cerco ",
+    "[cerco",
+    "[acquisto",
+    "compro "
+  ],
+  "telegram": {
+    "notify_verdicts": [
+      "HOT_5070TI",
+      "AFFARONE_4080S",
+      "WATCH_5070TI",
+      "HOT_HYBRID",
+      "SUSPECT_SCAM"
+    ],
+    "max_notifications_per_run": 10
+  }
+}

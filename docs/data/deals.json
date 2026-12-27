@@ -1,0 +1,393 @@
+{
+  "meta": {
+    "generated_at_utc": "2026-12-27T20:57:47.313904+00:00",
+    "budget": {
+      "target_min": 2200,
+      "hard_cap": 2500,
+      "psvr2_adapter_cost": 85,
+      "net_pc_cap": 2415,
+      "reference_pcpp_total": 3464.08,
+      "reference_core_2tb": 1219,
+      "reference_core_1tb": 1109
+    },
+    "thresholds": {
+      "pc_5070ti": {
+        "scam_below": 1600,
+        "hot_max": 2450,
+        "watch_max": 2800
+      },
+      "gpu_5070ti": {
+        "scam_below": 1050,
+        "hot_max": 1280,
+        "watch_max": 1380
+      },
+      "pc_4080super": {
+        "scam_below": 1450,
+        "hot_max": 2050,
+        "watch_max": 2200
+      },
+      "gpu_4080super": {
+        "scam_below": 850,
+        "hot_max": 980,
+        "watch_max": 1050
+      },
+      "am5_bundle": {
+        "scam_below": 350,
+        "hot_max": 580,
+        "watch_max": 650
+      },
+      "ram_ddr5_32gb": {
+        "scam_below": 90,
+        "hot_max": 220,
+        "watch_max": 270
+      },
+      "ssd_2tb_pcie4": {
+        "scam_below": 70,
+        "hot_max": 175,
+        "watch_max": 210
+      }
+    },
+    "counts": {
+      "active_total": 6,
+      "hot_5070ti": 2,
+      "watch_5070ti": 3,
+      "affarone_4080s": 0,
+      "hybrid": 0,
+      "local": 3,
+      "manual": 3,
+      "suspect": 0,
+      "archived": 1
+    }
+  },
+  "hybrid_tracker": {
+    "best_parts": {
+      "gpu_5070ti": {
+        "price": 1171.43,
+        "is_live": true,
+        "title": "Gigabyte GeForce RTX 5070 Ti WINDFORCE OC SFF 16G Scheda Grafica - 16GB GDDR7, 256 bit, PCI-E 5.0, 2497 MHz Core Clock, 3 x DP 2.1a, 1 x HDMI 2.1b, NVIDIA DLSS 4, GV-N507TWF3OC-16GD",
+        "url": "https://amzlink.to/az08o0XeIoCVx"
+      },
+      "gpu_4080super": {
+        "price": 1050,
+        "is_live": false,
+        "title": "Stima mercato dic 2026",
+        "url": ""
+      },
+      "am5_bundle": {
+        "price": 580,
+        "is_live": false,
+        "title": "Stima mercato dic 2026",
+        "url": ""
+      },
+      "ram_ddr5_32gb": {
+        "price": 290,
+        "is_live": false,
+        "title": "Stima mercato dic 2026",
+        "url": ""
+      },
+      "ssd_2tb_pcie4": {
+        "price": 240,
+        "is_live": false,
+        "title": "Stima mercato dic 2026",
+        "url": ""
+      }
+    },
+    "scenarios": [
+      {
+        "name": "Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti",
+        "total": 2207.43,
+        "under_cap": true,
+        "delta_vs_pcpp": 1256.65
+      },
+      {
+        "name": "Core AM5 nuovo (1TB provvisorio) + RTX 5070 Ti",
+        "total": 2280.43,
+        "under_cap": true,
+        "delta_vs_pcpp": 1183.65
+      },
+      {
+        "name": "Core AM5 nuovo (2TB) + RTX 4080 Super (solo se affarone)",
+        "total": 2269,
+        "under_cap": true,
+        "delta_vs_pcpp": 1195.08
+      }
+    ]
+  },
+  "source_health": [
+    {
+      "source_id": "toms_hw_vendo",
+      "name": "Tom's Hardware Mercatino",
+      "status": "ok",
+      "fetched": 15,
+      "matched": 0,
+      "message": "15 thread letti",
+      "checked_at": "2026-12-27T20:57:39.169931+00:00"
+    },
+    {
+      "source_id": "toms_hw_valutazione",
+      "name": "Tom's Hardware Valutazione Usato",
+      "status": "ok",
+      "fetched": 10,
+      "matched": 0,
+      "message": "10 thread letti",
+      "checked_at": "2026-12-27T20:57:39.169931+00:00"
+    },
+    {
+      "source_id": "drivingitalia_mercatino",
+      "name": "DrivingItalia Mercatino Sim-Racing",
+      "status": "ok",
+      "fetched": 3,
+      "matched": 0,
+      "message": "3 thread letti",
+      "checked_at": "2026-12-27T20:57:39.169931+00:00"
+    },
+    {
+      "source_id": "hwupgrade_pc",
+      "name": "HWUpgrade Mercatino PC Completi",
+      "status": "ok",
+      "fetched": 25,
+      "matched": 0,
+      "message": "25 thread (4 dettagli letti)",
+      "checked_at": "2026-12-27T20:57:39.863365+00:00"
+    },
+    {
+      "source_id": "hwupgrade_comp",
+      "name": "HWUpgrade Mercatino Componenti",
+      "status": "ok",
+      "fetched": 25,
+      "matched": 1,
+      "message": "25 thread (5 dettagli letti)",
+      "checked_at": "2026-12-27T20:57:39.863365+00:00"
+    },
+    {
+      "source_id": "tg_justtrackit",
+      "name": "Telegram @JustTrackIt (Amazon Drop)",
+      "status": "ok",
+      "fetched": 20,
+      "matched": 2,
+      "message": "20 post pubblici letti da @JustTrackIt",
+      "checked_at": "2026-12-27T20:57:47.005918+00:00"
+    },
+    {
+      "source_id": "email_hub",
+      "name": "Hub Email IMAP",
+      "status": "skipped",
+      "fetched": 0,
+      "matched": 0,
+      "message": "Saltato (--no-email)",
+      "checked_at": ""
+    }
+  ],
+  "deals": [
+    {
+      "id": "tg_justtrackit-c0b61eabf067",
+      "title": "Gigabyte GeForce RTX 5070 Ti WINDFORCE OC SFF 16G Scheda Grafica - 16GB GDDR7, 256 bit, PCI-E 5.0, 2497 MHz Core Clock, 3 x DP 2.1a, 1 x HDMI 2.1b, NVIDIA DLSS 4, GV-N507TWF3OC-16GD",
+      "url": "https://amzlink.to/az08o0XeIoCVx",
+      "source": "Telegram @JustTrackIt (Amazon Drop)",
+      "source_id": "tg_justtrackit",
+      "category": "gpu_5070ti",
+      "verdict": "HOT_5070TI",
+      "score": 86,
+      "price": 1171.43,
+      "location": "Amazon / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "reasons": [
+        "RTX 5070 Ti singola a prezzo ottimo (1171 € ≤ 1280 €)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Con Core AM5 ottimizzato → totale ~2280–2390 €",
+      "published_at": "2026-12-24T14:27:08+00:00",
+      "first_seen_at": "2026-12-27T20:57:47.307101+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "tg_justtrackit-c5494ef942b1",
+      "title": "Gigabyte GeForce RTX 5070 Ti WINDFORCE OC SFF 16G Scheda Grafica - 16GB GDDR7, 256 bit, PCI-E 5.0, 2497 MHz Core Clock, 3 x DP 2.1a, 1 x HDMI 2.1b, NVIDIA DLSS 4, GV-N507TWF3OC-16GD",
+      "url": "https://amzlink.to/az0b6YfweSBmQ",
+      "source": "Telegram @JustTrackIt (Amazon Drop)",
+      "source_id": "tg_justtrackit",
+      "category": "gpu_5070ti",
+      "verdict": "HOT_5070TI",
+      "score": 86,
+      "price": 1171.43,
+      "location": "Amazon / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "reasons": [
+        "RTX 5070 Ti singola a prezzo ottimo (1171 € ≤ 1280 €)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Con Core AM5 ottimizzato → totale ~2280–2390 €",
+      "published_at": "2026-12-24T15:28:47+00:00",
+      "first_seen_at": "2026-12-27T20:57:47.307927+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "lead-bologna-5070ti",
+      "title": "PC Bologna — Ryzen 7 7800X3D + PNY RTX 5070 Ti OC 16GB + 32GB CL38 + RM850e ATX 3.1",
+      "url": "https://www.facebook.com/marketplace/",
+      "source": "Facebook Marketplace (Manuale)",
+      "source_id": "manual",
+      "category": "pc_5070ti",
+      "verdict": "WATCH_5070TI",
+      "score": 95,
+      "price": 2650.0,
+      "location": "Bologna (BO)",
+      "is_local": true,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "Ryzen 7 7800X3D",
+      "ram": "32GB DDR5 6000 CL38",
+      "storage": "1TB NVMe",
+      "psu": "RM850",
+      "reasons": [
+        "PC RTX 5070 Ti trattabile (2650 €, margine -250 €)",
+        "Ritiro a mano fattibile: Bologna (BO)",
+        "CPU ideale VR/sim: Ryzen 7 7800X3D",
+        "Menziona fattura/garanzia"
+      ],
+      "warnings": [
+        "Solo 1TB SSD: calcolare 100–200 € per futura espansione"
+      ],
+      "target_price_hint": "Trattativa target: 2.300 – 2.450 €",
+      "published_at": "2026-12-27T11:50:00+01:00",
+      "first_seen_at": "2026-12-27T20:57:47.313468+00:00",
+      "is_manual": true,
+      "status": "trattativa",
+      "notes": "Sceso da 2.850 € a 2.650 € (fattura Amazon estate 2025). ASRock B850M Pro-A WiFi, 1TB TeamGroup G50. CL38 ha impatto <1% su 7800X3D in VR ma usala come leva con 1TB per chiudere a 2.300–2.350 € (max 2.400 €)."
+    },
+    {
+      "id": "lead-crevalcore-5070ti",
+      "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
+      "url": "https://www.facebook.com/marketplace/",
+      "source": "Facebook Marketplace (Manuale)",
+      "source_id": "manual",
+      "category": "pc_5070ti",
+      "verdict": "WATCH_5070TI",
+      "score": 90,
+      "price": 2800.0,
+      "location": "Crevalcore (BO)",
+      "is_local": true,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "Ryzen 7 9800X3D",
+      "ram": "6400 CL30 (GB da confermare)",
+      "storage": "1TB NVMe",
+      "psu": "850 W",
+      "reasons": [
+        "PC RTX 5070 Ti trattabile (2800 €, margine -400 €)",
+        "Ritiro a mano fattibile: Crevalcore (BO)",
+        "CPU top: Ryzen 7 9800X3D"
+      ],
+      "warnings": [
+        "Solo 1TB SSD: calcolare 100–200 € per futura espansione"
+      ],
+      "target_price_hint": "Trattativa target: 2.300 – 2.450 €",
+      "published_at": "2026-12-27T11:50:00+01:00",
+      "first_seen_at": "2026-12-27T20:57:47.313289+00:00",
+      "is_manual": true,
+      "status": "trattativa",
+      "notes": "Miglior hardware del lotto. RAM 6400 CL30 (capacità da confermare!), SSD 1TB Crucial, PSU MSI 850W Gold, preso ad agosto (anno da verificare). Target trattativa a inizio gennaio: 2.400–2.500 €."
+    },
+    {
+      "id": "lead-maranello-5070ti",
+      "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 2TB SSD",
+      "url": "https://www.facebook.com/marketplace/",
+      "source": "Facebook Marketplace (Manuale)",
+      "source_id": "manual",
+      "category": "pc_5070ti",
+      "verdict": "WATCH_5070TI",
+      "score": 82,
+      "price": 2499.0,
+      "location": "Maranello (MO)",
+      "is_local": true,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "Ryzen 7 7700",
+      "ram": "",
+      "storage": "2TB NVMe",
+      "psu": "",
+      "reasons": [
+        "PC RTX 5070 Ti trattabile (2499 €, margine -99 €)",
+        "Ritiro a mano fattibile: Maranello (MO)",
+        "Storage adeguato (2TB NVMe)",
+        "Menziona fattura/garanzia"
+      ],
+      "warnings": [
+        "CPU non-X3D (Ryzen 7 7700): lasciare margine per eventuale upgrade X3D"
+      ],
+      "target_price_hint": "Trattativa target: 2.300 – 2.450 €",
+      "published_at": "2026-12-27T11:50:00+01:00",
+      "first_seen_at": "2026-12-27T20:57:47.313634+00:00",
+      "is_manual": true,
+      "status": "contattato",
+      "notes": "Fatture 2025. Contattato il 22/12 con offerta a 2.200 €, nessuna risposta. Breve follow-up il 2–3 gennaio a 2.200–2.250 € max (il 7700 non è X3D, serve margine per futuro upgrade CPU)."
+    },
+    {
+      "id": "hwupgrade_comp-c07cf52a6233",
+      "title": "(Ivrea TO + sped) Ryzen 7950X, Ryzen 7950X3D, Asus X670e Hero",
+      "url": "https://www.hwupgrade.it/forum/showthread.php?t=3055430",
+      "source": "HWUpgrade Mercatino Componenti",
+      "source_id": "hwupgrade_comp",
+      "category": "am5_bundle",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 52,
+      "price": 280.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "—",
+      "cpu": "Ryzen 9 7950X3D",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "reasons": [],
+      "warnings": [
+        "Prezzo parziale/singolo pezzo (280 €): verifica se riferito all'intero blocco"
+      ],
+      "target_price_hint": "",
+      "published_at": "2026-12-27T20:57:39.863365+00:00",
+      "first_seen_at": "2026-12-27T20:57:47.294892+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "lead-bologna-4070tis-arch",
+      "title": "PC Bologna MSI White — Ryzen 7 7800X3D + RTX 4070 Ti Super 16GB + 32GB CL30",
+      "url": "https://www.facebook.com/marketplace/",
+      "source": "Facebook Marketplace (Manuale)",
+      "source_id": "manual",
+      "category": "archived",
+      "verdict": "ARCHIVED",
+      "score": 0,
+      "price": 2299.0,
+      "location": "Bologna (BO)",
+      "is_local": true,
+      "gpu": "RTX 4070 Ti Super",
+      "cpu": "Ryzen 7 7800X3D",
+      "ram": "32GB DDR5 6000 CL30",
+      "storage": "1TB NVMe",
+      "psu": "",
+      "reasons": [],
+      "warnings": [
+        "Archiviato manualmente"
+      ],
+      "target_price_hint": "",
+      "published_at": "2026-12-27T11:50:00+01:00",
+      "first_seen_at": "2026-12-27T20:57:47.313771+00:00",
+      "is_manual": true,
+      "status": "archiviato",
+      "notes": "Archiviato: esclusa la 4070 Ti Super per puntare solo a RTX 5070 Ti (o 4080 Super affarone). Fatture solo sulle periferiche."
+    }
+  ]
+}

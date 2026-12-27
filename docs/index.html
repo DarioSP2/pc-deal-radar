@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PC Deal Radar — 5070 Ti &amp; 4080S VR Monitor</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f172a'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='56'>🎯</text></svg>" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #192236;
+      --border: #24304a;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --red: #ef4444;
+      --cyan: #06b6d4;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #162038 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .scan-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .pill-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+    .dot.warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .kpi .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .kpi .sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .val.green { color: #4ade80; }
+    .val.amber { color: #fbbf24; }
+    .val.purple { color: #c084fc; }
+    .val.cyan { color: #38bdf8; }
+
+    .nav-modes {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .mode-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .mode-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: #bae6fd;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #06101e;
+    }
+    .search-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      min-width: 210px;
+      flex: 0 1 260px;
+    }
+    .search-box:focus { outline: none; border-color: var(--accent); }
+
+    .deals-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      position: relative;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: #3b527c; }
+    .card.verdict-HOT_5070TI { border-left: 4px solid var(--green); }
+    .card.verdict-AFFARONE_4080S { border-left: 4px solid var(--purple); }
+    .card.verdict-WATCH_5070TI { border-left: 4px solid var(--amber); }
+    .card.verdict-HOT_HYBRID { border-left: 4px solid var(--cyan); }
+    .card.verdict-SUSPECT_SCAM { border-left: 4px solid var(--red); background: rgba(239, 68, 68, 0.06); }
+    .card.verdict-ARCHIVED { opacity: 0.65; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .b-hot { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .b-4080 { background: rgba(168, 85, 247, 0.2); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.45); }
+    .b-watch { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .b-hybrid { background: rgba(6, 182, 212, 0.18); color: #a5f3fc; border: 1px solid rgba(6, 182, 212, 0.4); }
+    .b-scam { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
+    .b-muted { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+    .b-local { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+
+    .price-block { text-align: right; }
+    .price-main { font-size: 1.35rem; font-weight: 800; color: #fff; }
+    .price-delta { font-size: 0.76rem; color: var(--muted); }
+    .price-delta.ok { color: #86efac; }
+    .price-delta.over { color: #fcd34d; }
+
+    .card-title {
+      margin: 10px 0 8px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .specs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .spec {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      color: #dbeafe;
+    }
+    .meta-list {
+      margin: 8px 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.83rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .meta-list li.reason { color: #bbf7d0; }
+    .meta-list li.warn { color: #fde68a; }
+    .meta-list li.note { color: #cbd5e1; background: rgba(148,163,184,0.08); padding: 6px 9px; border-radius: 8px; margin-top: 4px; }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(36, 48, 74, 0.6);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #06101e; }
+    .btn:active { transform: scale(0.98); }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .panel h2 { margin: 0 0 10px; font-size: 1.05rem; }
+    .panel p.desc { margin: 0 0 12px; color: var(--muted); font-size: 0.84rem; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .field label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+    .field input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .scenario-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .check-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .check-item input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--green); }
+    .check-item.done { opacity: 0.6; text-decoration: line-through; }
+
+    .health-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+    }
+    .health-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+    @media (max-width: 600px) {
+      .scan-meta { align-items: flex-start; }
+      .price-block { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>🎯 PC Deal Radar <span style="font-size:0.75rem;color:var(--accent);font-weight:600;">PSVR2 VR</span></h1>
+        <p>Solo <strong>RTX 5070 Ti</strong> (priorità) · <strong>RTX 4080 Super</strong> (solo affarone ≤ 2.200 €) · Ibrido AM5 · Cap 2.500 €</p>
+      </div>
+      <div class="scan-meta">
+        <span class="pill-live" id="live-pill"><span class="dot"></span> Caricamento…</span>
+        <span id="last-scan">Ultimo aggiornamento: —</span>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <nav class="nav-modes">
+      <button class="mode-btn active" data-view="radar">📡 Radar &amp; Piste</button>
+      <button class="mode-btn" data-view="hybrid">🧩 Calcolatore Ibrido</button>
+      <button class="mode-btn" data-view="checklist">✅ Checklist Ritiro (15 min)</button>
+      <button class="mode-btn" data-view="sources">🩺 Stato Sorgenti</button>
+    </nav>
+
+    <!-- VIEW: RADAR -->
+    <section id="view-radar">
+      <div class="toolbar">
+        <div class="filters" id="filter-chips"></div>
+        <input type="search" id="search-input" class="search-box" placeholder="Cerca Bologna, 9800X3D, Zotac…" />
+      </div>
+      <div class="deals-list" id="deals-list"></div>
+    </section>
+
+    <!-- VIEW: HYBRID CALCULATOR -->
+    <section id="view-hybrid" class="hidden">
+      <div class="panel">
+        <h2>🧩 Calcolatore Build Ibrida Live (vs Cap 2.500 €)</h2>
+        <p class="desc">Precompilato con i prezzi minimi reali rilevati dal radar (o le stime di fine dicembre 2026). Modifica qualsiasi cifra dal telefono per simulare un'offerta al volo.</p>
+        <div class="calc-grid">
+          <div class="field"><label>GPU (5070 Ti / 4080S) €</label><input type="number" id="c-gpu" value="1350" /></div>
+          <div class="field"><label>Blocco AM5 (CPU+Mobo+32GB) €</label><input type="number" id="c-bundle" value="580" /></div>
+          <div class="field"><label>SSD NVMe PCIe 4.0 €</label><input type="number" id="c-ssd" value="240" /></div>
+          <div class="field"><label>PSU 850W + Cooler + Case €</label><input type="number" id="c-rest" value="216" /></div>
+          <div class="field"><label>Adattatore PSVR2 PC €</label><input type="number" id="c-vr" value="85" /></div>
+        </div>
+        <div id="calc-result"></div>
+      </div>
+      <div class="panel">
+        <h2>📊 Scenari Ibridi dal Radar</h2>
+        <div id="hybrid-scenarios"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: CHECKLIST -->
+    <section id="view-checklist" class="hidden">
+      <div class="panel">
+        <h2>✅ Checklist Prova dal Vivo a PC Acceso (15 minuti)</h2>
+        <p class="desc">Porta una chiavetta USB con HWiNFO64, GPU-Z, CrystalDiskInfo e OCCT portable. Le spunte restano salvate sul tuo telefono.</p>
+        <div id="checklist-items"></div>
+        <button class="btn" id="reset-check" style="margin-top:8px;">↺ Azzera checklist</button>
+      </div>
+    </section>
+
+    <!-- VIEW: SOURCES -->
+    <section id="view-sources" class="hidden">
+      <div class="panel">
+        <h2>🩺 Salute Sorgenti Automatiche</h2>
+        <p class="desc">I forum RSS/HTML vengono interrogati ogni 20 min da GitHub Actions; Subito, Idealo, Geizhals, Keepa, eBay e Meta Muse entrano tramite l'Hub Email IMAP e il Bot Telegram.</p>
+        <div class="health-grid" id="health-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Copiato negli appunti!</div>
+
+  <script>
+    const CHECKLIST = [
+      { id: "c1", text: "GPU-Z: verifica chip reale (RTX 5070 Ti / 4080 Super), 16 GB VRAM, bus 256-bit e PCIe x16 attivo" },
+      { id: "c2", text: "HWiNFO64: verifica CPU (7800X3D/9800X3D), 32 GB RAM in dual-channel con profilo EXPO attivo e scheda madre" },
+      { id: "c3", text: "CrystalDiskInfo: salute SSD > 90%, ore di accensione coerenti con la fattura, zero errori critici" },
+      { id: "c4", text: "OCCT (Power o 3D+CPU) per 10 minuti: temp GPU < 75–80 °C, zero artefatti/crash, pompa AIO silenziosa" },
+      { id: "c5", text: "Ispezione fisica connettore 12V-2x6 / 12VHPWR: inserito a fondo, nessun segno di surriscaldamento o piega stretta" },
+      { id: "c6", text: "Etichetta reale alimentatore: confermare 850W Gold ATX 3.0/3.1 (non modello inferiore)" },
+      { id: "c7", text: "Fatture PDF ricevute via email prima del pagamento + controllo seriale GPU/scatola" }
+    ];
+
+    const VERDICT_META = {
+      HOT_5070TI: { label: "🔥 PRIORITÀ 5070 Ti", cls: "b-hot" },
+      WATCH_5070TI: { label: "👀 5070 Ti Trattabile", cls: "b-watch" },
+      AFFARONE_4080S: { label: "💎 4080S AFFARONE", cls: "b-4080" },
+      HOT_HYBRID: { label: "🧩 Ibrido AM5", cls: "b-hybrid" },
+      SUSPECT_SCAM: { label: "⚠️ SOSPETTO TRUFFA", cls: "b-scam" },
+      CHECK_NO_PRICE: { label: "🔎 Senza prezzo", cls: "b-muted" },
+      ARCHIVED: { label: "🗄️ Archiviato", cls: "b-muted" }
+    };
+
+    let DATA = null;
+    let currentFilter = "active";
+    let searchTerm = "";
+
+    const fmtEur = (n) => n == null ? "Prezzo N/D" : new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(n) + " €";
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => showToast("Messaggio copiato! Pronto da incollare")).catch(() => showToast("Copia non supportata"));
+    }
+
+    function renderKPIs() {
+      const c = DATA.meta.counts;
+      const bestHybrid = DATA.hybrid_tracker.scenarios[0];
+      const grid = document.getElementById("kpi-grid");
+      grid.innerHTML = `
+        <div class="kpi"><div class="label">🔥 5070 Ti Priority</div><div class="val green">${c.hot_5070ti}</div><div class="sub">${c.watch_5070ti} trattabili</div></div>
+        <div class="kpi"><div class="label">💎 4080S Affaroni</div><div class="val purple">${c.affarone_4080s}</div><div class="sub">solo ≤ 2.200 € PC</div></div>
+        <div class="kpi"><div class="label">📍 Emilia-Romagna</div><div class="val cyan">${c.local}</div><div class="sub">${c.manual} piste manuali</div></div>
+        <div class="kpi"><div class="label">🧩 Miglior Ibrido</div><div class="val ${bestHybrid.under_cap ? 'green' : 'amber'}">${fmtEur(bestHybrid.total)}</div><div class="sub">vs cap 2.500 €</div></div>
+      `;
+    }
+
+    function renderFilters() {
+      const c = DATA.meta.counts;
+      const defs = [
+        ["active", `Tutti (${c.active_total})`],
+        ["5070ti", `🔥 5070 Ti (${c.hot_5070ti + c.watch_5070ti})`],
+        ["4080s", `💎 4080S Affarone (${c.affarone_4080s})`],
+        ["hybrid", `🧩 Ibrido AM5 (${c.hybrid})`],
+        ["local", `📍 Emilia-Romagna (${c.local})`],
+        ["manual", `📌 Mie Piste (${c.manual})`],
+        ["suspect", `⚠️ Sospetti (${c.suspect})`],
+        ["archived", `🗄️ Archivio (${c.archived})`]
+      ];
+      const box = document.getElementById("filter-chips");
+      box.innerHTML = defs.map(([id, lbl]) =>
+        `<button class="chip ${currentFilter === id ? 'active' : ''}" data-filter="${id}">${lbl}</button>`
+      ).join("");
+      box.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.dataset.filter;
+          renderFilters();
+          renderDeals();
+        });
+      });
+    }
+
+    function matchesFilter(d) {
+      if (currentFilter === "archived") return d.verdict === "ARCHIVED";
+      if (d.verdict === "ARCHIVED") return false;
+      if (currentFilter === "5070ti") return d.category === "pc_5070ti" || d.category === "gpu_5070ti";
+      if (currentFilter === "4080s") return d.verdict === "AFFARONE_4080S";
+      if (currentFilter === "hybrid") return d.verdict === "HOT_HYBRID";
+      if (currentFilter === "local") return d.is_local;
+      if (currentFilter === "manual") return d.is_manual;
+      if (currentFilter === "suspect") return d.verdict === "SUSPECT_SCAM";
+      return true;
+    }
+
+    function renderDeals() {
+      const list = document.getElementById("deals-list");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = DATA.deals.filter(d => {
+        if (!matchesFilter(d)) return false;
+        if (!q) return true;
+        const hay = `${d.title} ${d.source} ${d.location} ${d.gpu} ${d.cpu} ${d.ram} ${d.notes}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty">Nessun annuncio in questa vista.<br><small>Il radar scansiona automaticamente ogni 20 minuti e ti avvisa su Telegram appena esce un match.</small></div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(d => {
+        const vm = VERDICT_META[d.verdict] || { label: d.verdict, cls: "b-muted" };
+        const cap = DATA.meta.budget.hard_cap;
+        const netCap = DATA.meta.budget.net_pc_cap;
+        let deltaHtml = "";
+        if (d.price != null && (d.category === "pc_5070ti" || d.category === "pc_4080super")) {
+          const diff = d.price - netCap;
+          deltaHtml = diff <= 0
+            ? `<div class="price-delta ok">${fmtEur(Math.abs(diff))} sotto cap netto (${fmtEur(netCap)})</div>`
+            : `<div class="price-delta over">+${fmtEur(diff)} da trattare (cap ${fmtEur(cap)})</div>`;
+        }
+        const specs = [d.gpu, d.cpu, d.ram, d.storage, d.psu].filter(s => s && s !== "—");
+        const fastMsg = `Ciao! Molto interessato con ritiro a mano in zona Bologna/Emilia e prova rapida a PC acceso prima del pagamento. Riesci a confermarmi modello esatto di RAM/alimentatore, presenza fatture e disponibilità da metà gennaio?`;
+        const negoTarget = d.category === "pc_4080super" ? "2.000–2.050 €" : "2.350–2.400 €";
+        const negoMsg = `Ciao, il PC mi interessa molto per ritiro a mano senza spedizione. Considerando i prezzi attuali dei nuovi preassemblati UE con garanzia 2 anni e l'upgrade SSD/adattatore, riusciremmo a chiudere intorno a ${negoTarget} con pagamento immediato sul posto dopo verifica?`;
+
+        return `
+          <article class="card verdict-${esc(d.verdict)}">
+            <div class="card-top">
+              <div class="badges">
+                <span class="badge ${vm.cls}">${vm.label}</span>
+                <span class="badge b-muted">Score ${d.score}/100</span>
+                ${d.is_local ? `<span class="badge b-local">📍 ${esc(d.location)}</span>` : `<span class="badge b-muted">🌍 ${esc(d.location)}</span>`}
+                ${d.status && d.status !== "nuovo" ? `<span class="badge b-watch">${esc(d.status.toUpperCase())}</span>` : ""}
+              </div>
+              <div class="price-block">
+                <div class="price-main">${fmtEur(d.price)}</div>
+                ${deltaHtml}
+              </div>
+            </div>
+            <div class="card-title">${esc(d.title)}</div>
+            ${specs.length ? `<div class="specs-row">${specs.map(s => `<span class="spec">${esc(s)}</span>`).join("")}</div>` : ""}
+            <ul class="meta-list">
+              ${(d.reasons || []).map(r => `<li class="reason">✓ ${esc(r)}</li>`).join("")}
+              ${(d.warnings || []).map(w => `<li class="warn">⚠ ${esc(w)}</li>`).join("")}
+              ${d.target_price_hint ? `<li class="reason">🎯 ${esc(d.target_price_hint)}</li>` : ""}
+              ${d.notes ? `<li class="note">📝 ${esc(d.notes)}</li>` : ""}
+            </ul>
+            <div class="card-actions">
+              <span style="font-size:0.76rem;color:var(--muted);">Fonte: <strong>${esc(d.source)}</strong></span>
+              <div class="btn-row">
+                <button class="btn copy-btn" data-msg="${esc(fastMsg)}">💬 Msg veloce</button>
+                <button class="btn copy-btn" data-msg="${esc(negoMsg)}">🤝 Trattativa</button>
+                <a class="btn primary" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Apri ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => copyText(btn.dataset.msg));
+      });
+    }
+
+    function renderHybrid() {
+      const bp = DATA.hybrid_tracker.best_parts;
+      document.getElementById("c-gpu").value = bp.gpu_5070ti.price;
+      document.getElementById("c-bundle").value = bp.am5_bundle.price;
+      document.getElementById("c-ssd").value = bp.ssd_2tb_pcie4.price;
+      updateCalc();
+
+      const box = document.getElementById("hybrid-scenarios");
+      box.innerHTML = DATA.hybrid_tracker.scenarios.map(s => `
+        <div class="scenario-row">
+          <div>
+            <strong>${esc(s.name)}</strong>
+            <div style="font-size:0.78rem;color:var(--muted);">Risparmio vs PCPartPicker (3.464 €): <strong>-${fmtEur(s.delta_vs_pcpp)}</strong></div>
+          </div>
+          <span class="badge ${s.under_cap ? 'b-hot' : 'b-watch'}" style="font-size:0.9rem;padding:6px 12px;">${fmtEur(s.total)}</span>
+        </div>
+      `).join("");
+    }
+
+    function updateCalc() {
+      const gpu = Number(document.getElementById("c-gpu").value) || 0;
+      const bundle = Number(document.getElementById("c-bundle").value) || 0;
+      const ssd = Number(document.getElementById("c-ssd").value) || 0;
+      const rest = Number(document.getElementById("c-rest").value) || 0;
+      const vr = Number(document.getElementById("c-vr").value) || 0;
+      const pcTotal = gpu + bundle + ssd + rest;
+      const grandTotal = pcTotal + vr;
+      const ok = grandTotal <= 2500;
+      document.getElementById("calc-result").innerHTML = `
+        <div class="scenario-row" style="border-color:${ok ? 'var(--green)' : 'var(--amber)'};">
+          <div>
+            <strong>Totale Solo PC: ${fmtEur(pcTotal)}</strong> · Con adattatore PSVR2: <strong>${fmtEur(grandTotal)}</strong>
+            <div style="font-size:0.8rem;color:var(--muted);">${ok ? `✅ Rientri nel tetto di 2.500 € con ${fmtEur(2500 - grandTotal)} di margine!` : `⚠️ Sfori il tetto di 2.500 € di ${fmtEur(grandTotal - 2500)}`}</div>
+          </div>
+          <span class="badge ${ok ? 'b-hot' : 'b-watch'}" style="font-size:0.95rem;padding:6px 12px;">${fmtEur(grandTotal)}</span>
+        </div>
+      `;
+    }
+
+    function renderChecklist() {
+      const saved = JSON.parse(localStorage.getItem("pc_radar_checklist") || "{}");
+      const box = document.getElementById("checklist-items");
+      box.innerHTML = CHECKLIST.map(item => `
+        <label class="check-item ${saved[item.id] ? 'done' : ''}">
+          <input type="checkbox" data-cid="${item.id}" ${saved[item.id] ? 'checked' : ''} />
+          <span>${esc(item.text)}</span>
+        </label>
+      `).join("");
+      box.querySelectorAll("input[type=checkbox]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          saved[cb.dataset.cid] = cb.checked;
+          localStorage.setItem("pc_radar_checklist", JSON.stringify(saved));
+          renderChecklist();
+        });
+      });
+    }
+
+    function renderHealth() {
+      const box = document.getElementById("health-grid");
+      box.innerHTML = (DATA.source_health || []).map(h => {
+        const dotCls = h.status === "ok" ? "" : (h.status === "skipped" ? "warn" : "err");
+        return `
+          <div class="health-card">
+            <div style="display:flex;align-items:center;gap:7px;font-weight:700;margin-bottom:4px;">
+              <span class="dot ${dotCls}"></span> ${esc(h.name)}
+            </div>
+            <div style="color:var(--muted);">${esc(h.message)}</div>
+            <div style="margin-top:4px;font-size:0.76rem;color:#93c5fd;">Letti: ${h.fetched} · Match: ${h.matched}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function boot() {
+      try {
+        const res = await fetch("./data/deals.json?t=" + Date.now());
+        DATA = await res.json();
+        const dt = new Date(DATA.meta.generated_at_utc);
+        document.getElementById("last-scan").textContent = "Aggiornato: " + dt.toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" });
+        const hasErr = (DATA.source_health || []).some(h => h.status === "error");
+        document.getElementById("live-pill").innerHTML = `<span class="dot ${hasErr ? 'warn' : ''}"></span> ${hasErr ? 'Attivo (avvisi sorgenti)' : 'Radar Attivo 24/7'}`;
+        renderKPIs();
+        renderFilters();
+        renderDeals();
+        renderHybrid();
+        renderChecklist();
+        renderHealth();
+      } catch (e) {
+        document.getElementById("deals-list").innerHTML = `<div class="empty">Impossibile caricare <code>data/deals.json</code>.<br><small>Se apri il file direttamente con <code>file://</code>, usa un server locale (es. <code>py -m http.server -d docs 8000</code>) o GitHub Pages.</small></div>`;
+      }
+    }
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const v = btn.dataset.view;
+        ["radar", "hybrid", "checklist", "sources"].forEach(id => {
+          document.getElementById("view-" + id).classList.toggle("hidden", id !== v);
+        });
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      renderDeals();
+    });
+    ["c-gpu", "c-bundle", "c-ssd", "c-rest", "c-vr"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateCalc);
+    });
+    document.getElementById("reset-check").addEventListener("click", () => {
+      localStorage.removeItem("pc_radar_checklist");
+      renderChecklist();
+    });
+
+    boot();
+  </script>
+</body>
+</html>

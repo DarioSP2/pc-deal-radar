@@ -1,0 +1,50 @@
+[
+  {
+    "id": "lead-crevalcore-5070ti",
+    "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
+    "source": "Facebook Marketplace (Manuale)",
+    "url": "https://www.facebook.com/marketplace/",
+    "price": 2800,
+    "location": "Crevalcore (BO)",
+    "status": "trattativa",
+    "notes": "Miglior hardware del lotto. RAM 6400 CL30 (capacità da confermare!), SSD 1TB Crucial, PSU MSI 850W Gold, preso ad agosto (anno da verificare). Target trattativa a inizio gennaio: 2.400–2.500 €.",
+    "raw_text": "Ryzen 7 9800X3D, Zotac RTX 5070 Ti Solid 16 GB, MSI B850 Gaming Plus WiFi, RAM 6400 CL30, 1 TB Crucial, MSI 850 W Gold, AIO MSI 360 mm, Crevalcore Bologna 2800 euro",
+    "added_at": "2026-12-27T11:50:00+01:00"
+  },
+  {
+    "id": "lead-bologna-5070ti",
+    "title": "PC Bologna — Ryzen 7 7800X3D + PNY RTX 5070 Ti OC 16GB + 32GB CL38 + RM850e ATX 3.1",
+    "source": "Facebook Marketplace (Manuale)",
+    "url": "https://www.facebook.com/marketplace/",
+    "price": 2650,
+    "location": "Bologna (BO)",
+    "status": "trattativa",
+    "notes": "Sceso da 2.850 € a 2.650 € (fattura Amazon estate 2025). ASRock B850M Pro-A WiFi, 1TB TeamGroup G50. CL38 ha impatto <1% su 7800X3D in VR ma usala come leva con 1TB per chiudere a 2.300–2.350 € (max 2.400 €).",
+    "raw_text": "Ryzen 7 7800X3D, PNY RTX 5070 Ti 16 GB OC, ASRock B850M Pro-A WiFi, 32 GB DDR5-6000 CL38, 1 TB TeamGroup G50, Corsair RM850e ATX 3.1, fattura Amazon estate 2025, Bologna 2650 euro",
+    "added_at": "2026-12-27T11:50:00+01:00"
+  },
+  {
+    "id": "lead-maranello-5070ti",
+    "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 2TB SSD",
+    "source": "Facebook Marketplace (Manuale)",
+    "url": "https://www.facebook.com/marketplace/",
+    "price": 2499,
+    "location": "Maranello (MO)",
+    "status": "contattato",
+    "notes": "Fatture 2025. Contattato il 22/12 con offerta a 2.200 €, nessuna risposta. Breve follow-up il 2–3 gennaio a 2.200–2.250 € max (il 7700 non è X3D, serve margine per futuro upgrade CPU).",
+    "raw_text": "Ryzen 7 7700, RTX 5070 Ti 16 GB, 2 TB SSD, fatture 2025, Maranello Modena 2499 euro",
+    "added_at": "2026-12-27T11:50:00+01:00"
+  },
+  {
+    "id": "lead-bologna-4070tis-arch",
+    "title": "PC Bologna MSI White — Ryzen 7 7800X3D + RTX 4070 Ti Super 16GB + 32GB CL30",
+    "source": "Facebook Marketplace (Manuale)",
+    "url": "https://www.facebook.com/marketplace/",
+    "price": 2299,
+    "location": "Bologna (BO)",
+    "status": "archiviato",
+    "notes": "Archiviato: esclusa la 4070 Ti Super per puntare solo a RTX 5070 Ti (o 4080 Super affarone). Fatture solo sulle periferiche.",
+    "raw_text": "Ryzen 7 7800X3D, MSI RTX 4070 Ti Super 16 GB, 32 GB DDR5-6000 CL30, Samsung 980 PRO 1 TB, Bologna 2299 euro",
+    "added_at": "2026-12-27T11:50:00+01:00"
+  }
+]
