@@ -155,7 +155,7 @@ def parse_alert_email(
             # Isola il contesto entro i confini tra il link precedente e il link successivo per evitare contaminazioni
             prev_end = anchors[idx - 1].end() if idx > 0 else 0
             next_start = anchors[idx + 1].start() if idx + 1 < len(anchors) else len(html_body)
-            start = max(prev_end, match.start() - 120)
+            start = max(prev_end, match.start() - 220)
             end = min(next_start, match.end() + 220)
             # Taglia al primo contenitore chiuso (</div>, </tr>, </li>) subito dopo il link se contiene gia il testo
             after_chunk = html_body[match.end() : end]
@@ -164,11 +164,17 @@ def parse_alert_email(
                 end = match.end() + block_close.start()
             context = _strip_html(html_body[start:end])
 
+            # Se il testo cliccabile del link e l'URL grezzo (tipico di Muse Mail), ricava il titolo dal contesto!
+            clean_title = anchor_text
+            if clean_title.lower().startswith(("http://", "https://")) or len(clean_title) < 12:
+                ctx_no_url = RE_URL.sub("", context).strip(" -•*|\t:")
+                clean_title = ctx_no_url or subject or anchor_text
+
             seen_urls.add(url)
             extracted.append(
                 RawListing(
                     id=make_stable_id(source_id, url),
-                    title=anchor_text[:200],
+                    title=clean_title[:200],
                     url=url,
                     source=source_name,
                     source_id=source_id,

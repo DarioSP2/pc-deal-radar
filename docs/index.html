@@ -163,17 +163,30 @@
       border-color: var(--accent);
       color: #06101e;
     }
-    .search-box {
+    .search-box, .sort-select {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 8px 12px;
       border-radius: 10px;
-      font-size: 0.86rem;
-      min-width: 210px;
-      flex: 0 1 260px;
+      font-size: 0.85rem;
     }
-    .search-box:focus { outline: none; border-color: var(--accent); }
+    .search-box { min-width: 190px; flex: 0 1 240px; }
+    .sort-select { cursor: pointer; font-weight: 600; }
+    .search-box:focus, .sort-select:focus { outline: none; border-color: var(--accent); }
+    .btn.danger { border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .btn.danger:hover { background: rgba(239, 68, 68, 0.16); }
+    .btn.subtle { color: var(--muted); }
+    .toolbar-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
 
     .deals-list {
       display: grid;
@@ -412,9 +425,18 @@
     <section id="view-radar">
       <div class="toolbar">
         <div class="filters" id="filter-chips"></div>
+        <select id="sort-select" class="sort-select" aria-label="Ordina annunci">
+          <option value="score_desc">⬇️ Score (decrescente)</option>
+          <option value="score_asc">⬆️ Score (crescente)</option>
+          <option value="price_asc">💰 Prezzo (crescente)</option>
+          <option value="price_desc">💎 Prezzo (decrescente)</option>
+          <option value="newest">🕒 Più recenti</option>
+          <option value="verdict">🎯 Priorità verdetto</option>
+        </select>
         <input type="search" id="search-input" class="search-box" placeholder="Cerca Bologna, 9800X3D, Zotac…" />
       </div>
       <div class="deals-list" id="deals-list"></div>
+      <div class="toolbar-footer" id="local-actions-bar"></div>
     </section>
 
     <!-- VIEW: HYBRID CALCULATOR -->
@@ -482,24 +504,68 @@
 
     let DATA = null;
     let currentFilter = "active";
+    let currentSort = localStorage.getItem("pc_radar_sort") || "score_desc";
     let searchTerm = "";
+    let localArchived = new Set(JSON.parse(localStorage.getItem("pc_radar_archived") || "[]"));
+    let localDeleted = new Set(JSON.parse(localStorage.getItem("pc_radar_deleted") || "[]"));
+
+    const VERDICT_ORDER = {
+      HOT_5070TI: 0, AFFARONE_4080S: 1, WATCH_5070TI: 2, HOT_HYBRID: 3, CHECK_NO_PRICE: 4, SUSPECT_SCAM: 5, ARCHIVED: 9
+    };
 
     const fmtEur = (n) => n == null ? "Prezzo N/D" : new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(n) + " €";
     const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+    function saveLocalState() {
+      localStorage.setItem("pc_radar_archived", JSON.stringify([...localArchived]));
+      localStorage.setItem("pc_radar_deleted", JSON.stringify([...localDeleted]));
+    }
+
+    function getEffectiveDeals() {
+      return (DATA.deals || [])
+        .filter(d => !localDeleted.has(d.id))
+        .map(d => {
+          const isArch = d.verdict === "ARCHIVED" || localArchived.has(d.id);
+          return isArch ? { ...d, _effectiveArchived: true } : { ...d, _effectiveArchived: false };
+        });
+    }
+
+    function computeLiveCounts(deals) {
+      const active = deals.filter(d => !d._effectiveArchived);
+      return {
+        active_total: active.length,
+        hot_5070ti: active.filter(d => d.verdict === "HOT_5070TI").length,
+        watch_5070ti: active.filter(d => d.verdict === "WATCH_5070TI").length,
+        affarone_4080s: active.filter(d => d.verdict === "AFFARONE_4080S").length,
+        hybrid: active.filter(d => d.verdict === "HOT_HYBRID").length,
+        local: active.filter(d => d.is_local).length,
+        manual: active.filter(d => d.is_manual).length,
+        suspect: active.filter(d => d.verdict === "SUSPECT_SCAM").length,
+        archived: deals.filter(d => d._effectiveArchived).length
+      };
+    }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2000);
+      setTimeout(() => t.classList.remove("show"), 2200);
     }
 
-    function copyText(text) {
-      navigator.clipboard.writeText(text).then(() => showToast("Messaggio copiato! Pronto da incollare")).catch(() => showToast("Copia non supportata"));
+    function copyText(text, customToast) {
+      navigator.clipboard.writeText(text).then(() => showToast(customToast || "Messaggio copiato! Pronto da incollare")).catch(() => showToast("Copia non supportata"));
     }
 
-    function renderKPIs() {
-      const c = DATA.meta.counts;
+    function renderAllRadar() {
+      const deals = getEffectiveDeals();
+      const counts = computeLiveCounts(deals);
+      renderKPIs(counts);
+      renderFilters(counts);
+      renderDeals(deals);
+      renderLocalActionsBar();
+    }
+
+    function renderKPIs(c) {
       const bestHybrid = DATA.hybrid_tracker.scenarios[0];
       const grid = document.getElementById("kpi-grid");
       grid.innerHTML = `
@@ -510,8 +576,7 @@
       `;
     }
 
-    function renderFilters() {
-      const c = DATA.meta.counts;
+    function renderFilters(c) {
       const defs = [
         ["active", `Tutti (${c.active_total})`],
         ["5070ti", `🔥 5070 Ti (${c.hot_5070ti + c.watch_5070ti})`],
@@ -529,15 +594,14 @@
       box.querySelectorAll(".chip").forEach(btn => {
         btn.addEventListener("click", () => {
           currentFilter = btn.dataset.filter;
-          renderFilters();
-          renderDeals();
+          renderAllRadar();
         });
       });
     }
 
     function matchesFilter(d) {
-      if (currentFilter === "archived") return d.verdict === "ARCHIVED";
-      if (d.verdict === "ARCHIVED") return false;
+      if (currentFilter === "archived") return d._effectiveArchived;
+      if (d._effectiveArchived) return false;
       if (currentFilter === "5070ti") return d.category === "pc_5070ti" || d.category === "gpu_5070ti";
       if (currentFilter === "4080s") return d.verdict === "AFFARONE_4080S";
       if (currentFilter === "hybrid") return d.verdict === "HOT_HYBRID";
@@ -547,23 +611,57 @@
       return true;
     }
 
-    function renderDeals() {
+    function sortDeals(arr) {
+      const copy = [...arr];
+      const numPrice = (d, fallback) => (d.price != null ? d.price : fallback);
+      const ts = (d) => Date.parse(d.first_seen_at || d.published_at || "") || 0;
+      copy.sort((a, b) => {
+        if (currentSort === "score_desc") return (b.score - a.score) || (numPrice(a, 99999) - numPrice(b, 99999));
+        if (currentSort === "score_asc") return (a.score - b.score) || (numPrice(a, 99999) - numPrice(b, 99999));
+        if (currentSort === "price_asc") return (numPrice(a, 99999) - numPrice(b, 99999)) || (b.score - a.score);
+        if (currentSort === "price_desc") return (numPrice(b, -1) - numPrice(a, -1)) || (b.score - a.score);
+        if (currentSort === "newest") return (ts(b) - ts(a)) || (b.score - a.score);
+        return ((VERDICT_ORDER[a.verdict] ?? 8) - (VERDICT_ORDER[b.verdict] ?? 8)) || (b.score - a.score);
+      });
+      return copy;
+    }
+
+    function renderLocalActionsBar() {
+      const bar = document.getElementById("local-actions-bar");
+      const hiddenCount = localDeleted.size;
+      bar.innerHTML = `
+        <span>💡 <strong>Archivia / Elimina</strong> agiscono subito su questo dispositivo. Per rimuovere in modo permanente su tutti i dispositivi invia <code>/del &lt;parola&gt;</code> a <code>@miopcradarbot</code>.</span>
+        ${hiddenCount ? `<button class="btn subtle" id="restore-deleted-btn">↺ Ripristina ${hiddenCount} eliminati</button>` : ""}
+      `;
+      const btn = document.getElementById("restore-deleted-btn");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          localDeleted.clear();
+          saveLocalState();
+          renderAllRadar();
+          showToast("Annunci eliminati ripristinati");
+        });
+      }
+    }
+
+    function renderDeals(allDeals) {
       const list = document.getElementById("deals-list");
       const q = searchTerm.trim().toLowerCase();
-      const filtered = DATA.deals.filter(d => {
+      const filtered = sortDeals(allDeals.filter(d => {
         if (!matchesFilter(d)) return false;
         if (!q) return true;
         const hay = `${d.title} ${d.source} ${d.location} ${d.gpu} ${d.cpu} ${d.ram} ${d.notes}`.toLowerCase();
         return hay.includes(q);
-      });
+      }));
 
       if (!filtered.length) {
-        list.innerHTML = `<div class="empty">Nessun annuncio in questa vista.<br><small>Il radar scansiona automaticamente ogni 20 minuti e ti avvisa su Telegram appena esce un match.</small></div>`;
+        list.innerHTML = `<div class="empty">Nessun annuncio in questa vista.<br><small>Il radar scansiona automaticamente ogni 15 minuti e ti avvisa su Telegram appena esce un match.</small></div>`;
         return;
       }
 
       list.innerHTML = filtered.map(d => {
-        const vm = VERDICT_META[d.verdict] || { label: d.verdict, cls: "b-muted" };
+        const displayVerdict = d._effectiveArchived ? "ARCHIVED" : d.verdict;
+        const vm = VERDICT_META[displayVerdict] || { label: displayVerdict, cls: "b-muted" };
         const cap = DATA.meta.budget.hard_cap;
         const netCap = DATA.meta.budget.net_pc_cap;
         let deltaHtml = "";
@@ -578,8 +676,10 @@
         const negoTarget = d.category === "pc_4080super" ? "2.000–2.050 €" : "2.350–2.400 €";
         const negoMsg = `Ciao, il PC mi interessa molto per ritiro a mano senza spedizione. Considerando i prezzi attuali dei nuovi preassemblati UE con garanzia 2 anni e l'upgrade SSD/adattatore, riusciremmo a chiudere intorno a ${negoTarget} con pagamento immediato sul posto dopo verifica?`;
 
+        const canUnarchive = d._effectiveArchived && localArchived.has(d.id) && d.verdict !== "ARCHIVED";
+
         return `
-          <article class="card verdict-${esc(d.verdict)}">
+          <article class="card verdict-${esc(displayVerdict)}">
             <div class="card-top">
               <div class="badges">
                 <span class="badge ${vm.cls}">${vm.label}</span>
@@ -605,6 +705,10 @@
               <div class="btn-row">
                 <button class="btn copy-btn" data-msg="${esc(fastMsg)}">💬 Msg veloce</button>
                 <button class="btn copy-btn" data-msg="${esc(negoMsg)}">🤝 Trattativa</button>
+                ${!d._effectiveArchived
+                  ? `<button class="btn subtle archive-btn" data-id="${esc(d.id)}" title="Sposta in Archivio">🗄️ Archivia</button>`
+                  : (canUnarchive ? `<button class="btn subtle unarchive-btn" data-id="${esc(d.id)}">↩️ Ripristina</button>` : "")}
+                <button class="btn danger delete-btn" data-id="${esc(d.id)}" title="Elimina annuncio">🗑️ Elimina</button>
                 <a class="btn primary" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Apri ↗</a>
               </div>
             </div>
@@ -614,6 +718,31 @@
 
       list.querySelectorAll(".copy-btn").forEach(btn => {
         btn.addEventListener("click", () => copyText(btn.dataset.msg));
+      });
+      list.querySelectorAll(".archive-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          localArchived.add(btn.dataset.id);
+          saveLocalState();
+          renderAllRadar();
+          showToast("Spostato in 🗄️ Archivio");
+        });
+      });
+      list.querySelectorAll(".unarchive-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          localArchived.delete(btn.dataset.id);
+          saveLocalState();
+          renderAllRadar();
+          showToast("Ripristinato tra gli annunci attivi");
+        });
+      });
+      list.querySelectorAll(".delete-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          localDeleted.add(btn.dataset.id);
+          localArchived.delete(btn.dataset.id);
+          saveLocalState();
+          renderAllRadar();
+          showToast("Annuncio eliminato dalla vista");
+        });
       });
     }
 
@@ -698,9 +827,9 @@
         document.getElementById("last-scan").textContent = "Aggiornato: " + dt.toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" });
         const hasErr = (DATA.source_health || []).some(h => h.status === "error");
         document.getElementById("live-pill").innerHTML = `<span class="dot ${hasErr ? 'warn' : ''}"></span> ${hasErr ? 'Attivo (avvisi sorgenti)' : 'Radar Attivo 24/7'}`;
-        renderKPIs();
-        renderFilters();
-        renderDeals();
+        const sortSel = document.getElementById("sort-select");
+        sortSel.value = currentSort;
+        renderAllRadar();
         renderHybrid();
         renderChecklist();
         renderHealth();
@@ -720,9 +849,14 @@
       });
     });
 
+    document.getElementById("sort-select").addEventListener("change", (e) => {
+      currentSort = e.target.value;
+      localStorage.setItem("pc_radar_sort", currentSort);
+      renderAllRadar();
+    });
     document.getElementById("search-input").addEventListener("input", (e) => {
       searchTerm = e.target.value;
-      renderDeals();
+      renderAllRadar();
     });
     ["c-gpu", "c-bundle", "c-ssd", "c-rest", "c-vr"].forEach(id => {
       document.getElementById(id).addEventListener("input", updateCalc);

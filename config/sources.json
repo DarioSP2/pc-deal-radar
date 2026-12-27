@@ -6,14 +6,14 @@
       "id": "toms_hw_vendo",
       "name": "Tom's Hardware Mercatino",
       "url": "https://forum.tomshw.it/forums/componenti-hardware.28/index.rss",
-      "enabled": true,
+      "enabled": false,
       "kind": "forum"
     },
     {
       "id": "toms_hw_valutazione",
       "name": "Tom's Hardware Valutazione Usato",
       "url": "https://forum.tomshw.it/forums/valutazione-usato.211/index.rss",
-      "enabled": true,
+      "enabled": false,
       "kind": "forum_valuation"
     },
     {
@@ -29,14 +29,14 @@
       "id": "hwupgrade_pc",
       "name": "HWUpgrade Mercatino PC Completi",
       "url": "https://www.hwupgrade.it/forum/forumdisplay.php?f=44",
-      "enabled": true,
+      "enabled": false,
       "max_detail_fetches": 4
     },
     {
       "id": "hwupgrade_comp",
       "name": "HWUpgrade Mercatino Componenti",
       "url": "https://www.hwupgrade.it/forum/forumdisplay.php?f=45",
-      "enabled": true,
+      "enabled": false,
       "max_detail_fetches": 5
     }
   ],

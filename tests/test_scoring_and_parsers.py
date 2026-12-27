@@ -165,6 +165,17 @@ class TestCollectorsAndBot(unittest.TestCase):
         self.assertEqual(len(muse_items), 2)
         self.assertEqual(muse_items[0].source_id, "email_muse")
 
+        # Muse Mail HTML dove il testo del tag <a> e l'URL stesso -> deve usare il testo descrittivo come titolo!
+        muse_html = (
+            "<html><body><p>- PC GAMING HIGH-END – Ryzen 7 7800X3D | RTX 5070 Ti PNY | 32GB DDR5 | 2650 € | Bologna | "
+            '<a href="https://www.facebook.com/marketplace/item/1156867690443405">'
+            "https://www.facebook.com/marketplace/item/1156867690443405</a></p></body></html>"
+        )
+        muse_html_items = parse_alert_email("Muse Marketplace", "dariosp@muse.ai", "", muse_html, "2026-12-27", known)
+        self.assertEqual(len(muse_html_items), 1)
+        self.assertIn("PC GAMING HIGH-END", muse_html_items[0].title)
+        self.assertNotIn("https://", muse_html_items[0].title)
+
     def test_telegram_muse_multiline_paste(self) -> None:
         paste = (
             "1. PC 9800X3D + RTX 5070 Ti 16GB | 2.400 € | Bologna | https://www.facebook.com/marketplace/item/777\n"

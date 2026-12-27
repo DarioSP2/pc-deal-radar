@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-27T22:19:59.050701+00:00",
+    "generated_at_utc": "2026-12-27T22:28:58.994160+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -48,8 +48,8 @@
       }
     },
     "counts": {
-      "active_total": 7,
-      "hot_5070ti": 2,
+      "active_total": 5,
+      "hot_5070ti": 0,
       "watch_5070ti": 4,
       "affarone_4080s": 0,
       "hybrid": 0,
@@ -62,10 +62,10 @@
   "hybrid_tracker": {
     "best_parts": {
       "gpu_5070ti": {
-        "price": 1171.43,
-        "is_live": true,
-        "title": "Gigabyte GeForce RTX 5070 Ti WINDFORCE OC SFF 16G Scheda Grafica - 16GB GDDR7, 256 bit, PCI-E 5.0, 2497 MHz Core Clock, 3 x DP 2.1a, 1 x HDMI 2.1b, NVIDIA DLSS 4, GV-N507TWF3OC-16GD",
-        "url": "https://amzlink.to/az08o0XeIoCVx"
+        "price": 1350,
+        "is_live": false,
+        "title": "Stima mercato dic 2026",
+        "url": ""
       },
       "gpu_4080super": {
         "price": 1050,
@@ -95,15 +95,15 @@
     "scenarios": [
       {
         "name": "Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti",
-        "total": 2207.43,
+        "total": 2386,
         "under_cap": true,
-        "delta_vs_pcpp": 1256.65
+        "delta_vs_pcpp": 1078.08
       },
       {
         "name": "Core AM5 nuovo (1TB provvisorio) + RTX 5070 Ti",
-        "total": 2280.43,
+        "total": 2459,
         "under_cap": true,
-        "delta_vs_pcpp": 1183.65
+        "delta_vs_pcpp": 1005.08
       },
       {
         "name": "Core AM5 nuovo (2TB) + RTX 4080 Super (solo se affarone)",
@@ -117,20 +117,20 @@
     {
       "source_id": "toms_hw_vendo",
       "name": "Tom's Hardware Mercatino",
-      "status": "error",
+      "status": "skipped",
       "fetched": 0,
       "matched": 0,
-      "message": "HTTPError: HTTP Error 403: Forbidden",
-      "checked_at": "2026-12-27T22:19:54.837348+00:00"
+      "message": "Disabilitato in config",
+      "checked_at": "2026-12-27T22:28:58.384414+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
       "name": "Tom's Hardware Valutazione Usato",
-      "status": "error",
+      "status": "skipped",
       "fetched": 0,
       "matched": 0,
-      "message": "HTTPError: HTTP Error 403: Forbidden",
-      "checked_at": "2026-12-27T22:19:54.837348+00:00"
+      "message": "Disabilitato in config",
+      "checked_at": "2026-12-27T22:28:58.384414+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -139,102 +139,46 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-27T22:19:54.837348+00:00"
+      "checked_at": "2026-12-27T22:28:58.384414+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
       "name": "HWUpgrade Mercatino PC Completi",
-      "status": "error",
+      "status": "skipped",
       "fetched": 0,
       "matched": 0,
-      "message": "HTTPError: HTTP Error 403: Forbidden",
-      "checked_at": "2026-12-27T22:19:56.487986+00:00"
+      "message": "Disabilitato in config",
+      "checked_at": "2026-12-27T22:28:58.713532+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
       "name": "HWUpgrade Mercatino Componenti",
-      "status": "error",
+      "status": "skipped",
       "fetched": 0,
       "matched": 0,
-      "message": "HTTPError: HTTP Error 403: Forbidden",
-      "checked_at": "2026-12-27T22:19:56.487986+00:00"
+      "message": "Disabilitato in config",
+      "checked_at": "2026-12-27T22:28:58.713532+00:00"
     },
     {
       "source_id": "tg_justtrackit",
       "name": "Telegram @JustTrackIt (Amazon Drop)",
       "status": "ok",
       "fetched": 20,
-      "matched": 2,
+      "matched": 0,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-27T22:19:56.744846+00:00"
+      "checked_at": "2026-12-27T22:28:58.713552+00:00"
     },
     {
       "source_id": "email_hub",
-      "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
-      "status": "ok",
-      "fetched": 1,
+      "name": "Hub Email IMAP",
+      "status": "skipped",
+      "fetched": 0,
       "matched": 0,
-      "message": "1 email lette da PC-Radar → 1 voci",
-      "checked_at": "2026-12-27T22:19:57.635326+00:00"
+      "message": "Saltato (--no-email)",
+      "checked_at": ""
     }
   ],
   "deals": [
-    {
-      "id": "tg_justtrackit-c0b61eabf067",
-      "title": "Gigabyte GeForce RTX 5070 Ti WINDFORCE OC SFF 16G Scheda Grafica - 16GB GDDR7, 256 bit, PCI-E 5.0, 2497 MHz Core Clock, 3 x DP 2.1a, 1 x HDMI 2.1b, NVIDIA DLSS 4, GV-N507TWF3OC-16GD",
-      "url": "https://amzlink.to/az08o0XeIoCVx",
-      "source": "Telegram @JustTrackIt (Amazon Drop)",
-      "source_id": "tg_justtrackit",
-      "category": "gpu_5070ti",
-      "verdict": "HOT_5070TI",
-      "score": 86,
-      "price": 1171.43,
-      "location": "Amazon / UE",
-      "is_local": false,
-      "gpu": "RTX 5070 Ti 16GB",
-      "cpu": "",
-      "ram": "",
-      "storage": "",
-      "psu": "",
-      "reasons": [
-        "RTX 5070 Ti singola a prezzo ottimo (1171 € ≤ 1280 €)"
-      ],
-      "warnings": [],
-      "target_price_hint": "Con Core AM5 ottimizzato → totale ~2280–2390 €",
-      "published_at": "2026-12-24T14:27:08+00:00",
-      "first_seen_at": "2026-12-27T20:57:47.307101+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
-    {
-      "id": "tg_justtrackit-c5494ef942b1",
-      "title": "Gigabyte GeForce RTX 5070 Ti WINDFORCE OC SFF 16G Scheda Grafica - 16GB GDDR7, 256 bit, PCI-E 5.0, 2497 MHz Core Clock, 3 x DP 2.1a, 1 x HDMI 2.1b, NVIDIA DLSS 4, GV-N507TWF3OC-16GD",
-      "url": "https://amzlink.to/az0b6YfweSBmQ",
-      "source": "Telegram @JustTrackIt (Amazon Drop)",
-      "source_id": "tg_justtrackit",
-      "category": "gpu_5070ti",
-      "verdict": "HOT_5070TI",
-      "score": 86,
-      "price": 1171.43,
-      "location": "Amazon / UE",
-      "is_local": false,
-      "gpu": "RTX 5070 Ti 16GB",
-      "cpu": "",
-      "ram": "",
-      "storage": "",
-      "psu": "",
-      "reasons": [
-        "RTX 5070 Ti singola a prezzo ottimo (1171 € ≤ 1280 €)"
-      ],
-      "warnings": [],
-      "target_price_hint": "Con Core AM5 ottimizzato → totale ~2280–2390 €",
-      "published_at": "2026-12-24T15:28:47+00:00",
-      "first_seen_at": "2026-12-27T20:57:47.307927+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
     {
       "id": "lead-bologna-5070ti",
       "title": "PC Bologna — Ryzen 7 7800X3D + PNY RTX 5070 Ti OC 16GB + 32GB CL38 + RM850e ATX 3.1",
@@ -270,7 +214,7 @@
     },
     {
       "id": "email_muse-584ab1bea893",
-      "title": "https://www.facebook.com/marketplace/item/1156867690443405",
+      "title": "PC GAMING HIGH-END – Ryzen 7 7800X3D | RTX 5070 Ti PNY | 32GB DDR5 | 2650 € | Bologna",
       "url": "https://www.facebook.com/marketplace/item/1156867690443405",
       "source": "Meta Muse (Email)",
       "source_id": "email_muse",

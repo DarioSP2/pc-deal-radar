@@ -169,34 +169,49 @@ def run_radar(
 
     # 4. Valuta tutti gli annunci col motore di scoring rigido
     now_iso = datetime.now(timezone.utc).isoformat()
+    deleted_ids = set(state.get("deleted_ids", []))
+    archived_ids = set(state.get("archived_ids", []))
     matched_by_source: dict[str, int] = {}
     new_matches = 0
 
     for item in raw_listings:
         seen_ids.setdefault(item.id, now_iso)
+        if item.id in deleted_ids:
+            continue
         evaluated = evaluate_listing(item, rules)
         if evaluated is None:
             continue
+
+        if item.id in archived_ids:
+            evaluated.verdict = "ARCHIVED"
+            evaluated.status = "archiviato"
 
         matched_by_source[item.source_id] = matched_by_source.get(item.source_id, 0) + 1
         if item.id in existing_deals:
             prev = existing_deals[item.id]
             evaluated.first_seen_at = prev.first_seen_at or now_iso
             if not evaluated.is_manual:
-                evaluated.status = prev.status
+                if item.id not in archived_ids:
+                    evaluated.status = prev.status
                 evaluated.notes = prev.notes
         else:
             new_matches += 1
         existing_deals[item.id] = evaluated
 
-    # Rimuove eventuali piste manuali cancellate dal JSON manuale
+    # Rimuove eventuali annunci eliminati (manuali o automatici) e applica archiviati
     manual_ids = {m["id"] for m in manual_leads}
     for did in list(existing_deals.keys()):
-        if existing_deals[did].is_manual and did not in manual_ids:
+        if did in deleted_ids or (existing_deals[did].is_manual and did not in manual_ids):
             del existing_deals[did]
+        elif did in archived_ids:
+            existing_deals[did].verdict = "ARCHIVED"
+            existing_deals[did].status = "archiviato"
 
     for h in health_reports:
-        h.matched = matched_by_source.get(h.source_id, 0)
+        if h.source_id == "email_hub":
+            h.matched = sum(v for k, v in matched_by_source.items() if k.startswith("email_"))
+        else:
+            h.matched = matched_by_source.get(h.source_id, 0)
 
     final_deals = _prune_old_deals(existing_deals, max_age_days=21)
 

@@ -2,9 +2,9 @@ name: PC Deal Radar 24/7
 
 on:
   schedule:
-    # Ogni 10 minuti: 100% gratis e illimitato su repository PUBBLICO (con GitHub Pages gratis).
-    # Nota: se preferisci un repository PRIVATO, cambia in "*/30 * * * *" per restare nei 2.000 min/mese gratis!
-    - cron: "*/10 * * * *"
+    # Ogni 15 minuti su minuti fuori picco (:07, :22, :37, :52) per evitare la coda di GitHub ai minuti tondi!
+    # 100% gratis e illimitato su repository PUBBLICO. Su repo privato usare "7,37 * * * *".
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 concurrency:

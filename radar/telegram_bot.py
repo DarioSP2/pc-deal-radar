@@ -198,7 +198,8 @@ def process_incoming_commands(
                 "• Incolla un annuncio FB/Wallapop (o un riepilogo di <b>Meta Muse</b>) oppure usa <code>/add testo + link</code>\n"
                 "• <code>/status</code> — riepilogo piste e ultimi alert\n"
                 "• <code>/note &lt;parola&gt; &lt;nota&gt;</code> — aggiorna note/stato di una pista\n"
-                "• <code>/archive &lt;parola&gt;</code> — archivia una pista venduta/scartata\n"
+                "• <code>/archive &lt;parola&gt;</code> — archivia un annuncio su tutti i dispositivi\n"
+                "• <code>/del &lt;parola&gt;</code> — elimina permanentemente un annuncio su tutti i dispositivi\n"
             )
             if not dry_run:
                 send_message(token, allowed_chat, reply)
@@ -220,15 +221,51 @@ def process_incoming_commands(
         elif low.startswith("/archive "):
             needle = text[9:].strip().lower()
             changed = []
+            archived_ids = set(state.get("archived_ids", []))
             for lead in manual_leads:
                 hay = f"{lead.get('id', '')} {lead.get('title', '')} {lead.get('location', '')}".lower()
                 if needle and needle in hay and lead.get("status") != "archiviato":
                     lead["status"] = "archiviato"
                     changed.append(lead["title"][:60])
+            for deal in active_deals:
+                hay = f"{deal.id} {deal.title} {deal.location} {deal.source}".lower()
+                if needle and needle in hay and not deal.is_manual and deal.id not in archived_ids:
+                    archived_ids.add(deal.id)
+                    changed.append(deal.title[:60])
+            if not dry_run:
+                state["archived_ids"] = sorted(archived_ids)[-1000:]
             msg_out = (
-                "🗄️ Archiviate:\n" + "\n".join(f"• {html.escape(c)}" for c in changed)
+                "🗄️ Archiviati:\n" + "\n".join(f"• {html.escape(c)}" for c in changed)
                 if changed
-                else f"Nessuna pista trovata per <code>{html.escape(needle)}</code>."
+                else f"Nessun annuncio trovato per <code>{html.escape(needle)}</code>."
+            )
+            if not dry_run:
+                send_message(token, allowed_chat, msg_out)
+
+        elif low.startswith("/del ") or low.startswith("/delete "):
+            needle = text.split(" ", 1)[1].strip().lower()
+            removed = []
+            deleted_ids = set(state.get("deleted_ids", []))
+            kept_leads = []
+            for lead in manual_leads:
+                hay = f"{lead.get('id', '')} {lead.get('title', '')} {lead.get('location', '')}".lower()
+                if needle and needle in hay:
+                    removed.append(lead["title"][:60])
+                    deleted_ids.add(lead["id"])
+                else:
+                    kept_leads.append(lead)
+            manual_leads[:] = kept_leads
+            for deal in active_deals:
+                hay = f"{deal.id} {deal.title} {deal.location} {deal.source}".lower()
+                if needle and needle in hay and deal.id not in deleted_ids:
+                    deleted_ids.add(deal.id)
+                    removed.append(deal.title[:60])
+            if not dry_run:
+                state["deleted_ids"] = sorted(deleted_ids)[-1000:]
+            msg_out = (
+                "🗑️ Eliminati permanentemente:\n" + "\n".join(f"• {html.escape(r)}" for r in removed)
+                if removed
+                else f"Nessun annuncio trovato per <code>{html.escape(needle)}</code>."
             )
             if not dry_run:
                 send_message(token, allowed_chat, msg_out)
