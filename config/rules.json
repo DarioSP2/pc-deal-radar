@@ -5,8 +5,8 @@
     "psvr2_adapter_cost": 85,
     "net_pc_cap": 2415,
     "reference_pcpp_total": 3464.08,
-    "reference_core_2tb": 1219,
-    "reference_core_1tb": 1109
+    "reference_core_2tb": 1490,
+    "reference_core_1tb": 1346
   },
   "thresholds": {
     "pc_5070ti": {
@@ -31,18 +31,18 @@
     },
     "am5_bundle": {
       "scam_below": 350,
-      "hot_max": 580,
-      "watch_max": 650
+      "hot_max": 650,
+      "watch_max": 750
     },
     "ram_ddr5_32gb": {
       "scam_below": 90,
-      "hot_max": 220,
-      "watch_max": 270
+      "hot_max": 260,
+      "watch_max": 330
     },
     "ssd_2tb_pcie4": {
       "scam_below": 70,
-      "hot_max": 175,
-      "watch_max": 210
+      "hot_max": 190,
+      "watch_max": 230
     }
   },
   "local_regions": [

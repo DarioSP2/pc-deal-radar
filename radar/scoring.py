@@ -430,12 +430,12 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
                 verdict = "HOT_5070TI"
                 score = 86
                 reasons.append(f"RTX 5070 Ti singola a prezzo ottimo ({price:.0f} € ≤ {hot_max} €)")
-                target_hint = f"Con Core AM5 ottimizzato → totale ~{int(price + 1109)}–{int(price + 1219)} €"
+                target_hint = f"Con blocco AM5 usato (~650 €) → totale ~{int(price + 1150)} € (tutto nuovo ~{int(price + 1490)} €)"
             else:
                 verdict = "WATCH_5070TI"
                 score = 70
                 reasons.append(f"RTX 5070 Ti singola in fascia utile per build ibrida ({price:.0f} €)")
-                target_hint = "Conviene con blocco AM5 usato (target GPU ≤ 1.320 €)"
+                target_hint = "Conviene SOLO con blocco AM5 usato (target GPU ≤ 1.320 €)"
         elif category == "pc_4080super":
             verdict = "AFFARONE_4080S"
             score = 84 if price <= hot_max else 76

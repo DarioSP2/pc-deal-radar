@@ -38,9 +38,9 @@ def compute_hybrid_tracker(deals: list[EvaluatedDeal], rules: dict[str, Any]) ->
 
     best_5070ti = _best_price("gpu_5070ti", 1350)
     best_4080s = _best_price("gpu_4080super", 1050)
-    best_bundle = _best_price("am5_bundle", 580)
-    best_ram = _best_price("ram_ddr5_32gb", 290)
-    best_ssd = _best_price("ssd_2tb_pcie4", 240)
+    best_bundle = _best_price("am5_bundle", 650)
+    best_ram = _best_price("ram_ddr5_32gb", 523)
+    best_ssd = _best_price("ssd_2tb_pcie4", 288)
 
     # Resto fisso (PSU 110 + Cooler 41 + Case 65 = 216) + SSD 2TB
     rest_with_2tb = 216 + best_ssd["price"]

@@ -1,14 +1,14 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-27T22:28:58.994160+00:00",
+    "generated_at_utc": "2026-12-27T23:01:48.745560+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
       "psvr2_adapter_cost": 85,
       "net_pc_cap": 2415,
       "reference_pcpp_total": 3464.08,
-      "reference_core_2tb": 1219,
-      "reference_core_1tb": 1109
+      "reference_core_2tb": 1490,
+      "reference_core_1tb": 1346
     },
     "thresholds": {
       "pc_5070ti": {
@@ -33,26 +33,26 @@
       },
       "am5_bundle": {
         "scam_below": 350,
-        "hot_max": 580,
-        "watch_max": 650
+        "hot_max": 650,
+        "watch_max": 750
       },
       "ram_ddr5_32gb": {
         "scam_below": 90,
-        "hot_max": 220,
-        "watch_max": 270
+        "hot_max": 260,
+        "watch_max": 330
       },
       "ssd_2tb_pcie4": {
         "scam_below": 70,
-        "hot_max": 175,
-        "watch_max": 210
+        "hot_max": 190,
+        "watch_max": 230
       }
     },
     "counts": {
-      "active_total": 5,
+      "active_total": 7,
       "hot_5070ti": 0,
       "watch_5070ti": 4,
       "affarone_4080s": 0,
-      "hybrid": 0,
+      "hybrid": 2,
       "local": 4,
       "manual": 3,
       "suspect": 0,
@@ -74,19 +74,19 @@
         "url": ""
       },
       "am5_bundle": {
-        "price": 580,
+        "price": 650,
         "is_live": false,
         "title": "Stima mercato dic 2026",
         "url": ""
       },
       "ram_ddr5_32gb": {
-        "price": 290,
-        "is_live": false,
-        "title": "Stima mercato dic 2026",
-        "url": ""
+        "price": 313.78,
+        "is_live": true,
+        "title": "Crucial Pro RAM DDR5 32GB Kit (2x16GB) 6000MHz CL36, Overclocking Gaming, Intel XMP 3.0 / AMD EXPO, Memoria PC, Nero - CP2K16G60C36U5B",
+        "url": "https://amzlink.to/az0sSirXZ2jYP"
       },
       "ssd_2tb_pcie4": {
-        "price": 240,
+        "price": 288,
         "is_live": false,
         "title": "Stima mercato dic 2026",
         "url": ""
@@ -95,21 +95,21 @@
     "scenarios": [
       {
         "name": "Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti",
-        "total": 2386,
-        "under_cap": true,
-        "delta_vs_pcpp": 1078.08
+        "total": 2504,
+        "under_cap": false,
+        "delta_vs_pcpp": 960.08
       },
       {
         "name": "Core AM5 nuovo (1TB provvisorio) + RTX 5070 Ti",
-        "total": 2459,
-        "under_cap": true,
-        "delta_vs_pcpp": 1005.08
+        "total": 2696,
+        "under_cap": false,
+        "delta_vs_pcpp": 768.08
       },
       {
         "name": "Core AM5 nuovo (2TB) + RTX 4080 Super (solo se affarone)",
-        "total": 2269,
-        "under_cap": true,
-        "delta_vs_pcpp": 1195.08
+        "total": 2540,
+        "under_cap": false,
+        "delta_vs_pcpp": 924.08
       }
     ]
   },
@@ -121,7 +121,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-27T22:28:58.384414+00:00"
+      "checked_at": "2026-12-27T23:01:45.988128+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -130,7 +130,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-27T22:28:58.384414+00:00"
+      "checked_at": "2026-12-27T23:01:45.988128+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -139,7 +139,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-27T22:28:58.384414+00:00"
+      "checked_at": "2026-12-27T23:01:45.988128+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -148,7 +148,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-27T22:28:58.713532+00:00"
+      "checked_at": "2026-12-27T23:01:48.440612+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -157,16 +157,16 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-27T22:28:58.713532+00:00"
+      "checked_at": "2026-12-27T23:01:48.440612+00:00"
     },
     {
       "source_id": "tg_justtrackit",
       "name": "Telegram @JustTrackIt (Amazon Drop)",
       "status": "ok",
       "fetched": 20,
-      "matched": 0,
+      "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-27T22:28:58.713552+00:00"
+      "checked_at": "2026-12-27T23:01:48.440630+00:00"
     },
     {
       "source_id": "email_hub",
@@ -306,6 +306,62 @@
       "is_manual": true,
       "status": "contattato",
       "notes": "Fatture 2025. Contattato il 22/12 con offerta a 2.200 €, nessuna risposta. Breve follow-up il 2–3 gennaio a 2.200–2.250 € max (il 7700 non è X3D, serve margine per futuro upgrade CPU)."
+    },
+    {
+      "id": "tg_justtrackit-8c010e6d3c28",
+      "title": "Crucial Pro RAM DDR5 32GB Kit (2x16GB) 6000MHz CL36, Overclocking Gaming, Intel XMP 3.0 / AMD EXPO, Memoria PC, Nero - CP2K16G60C36U5B",
+      "url": "https://amzlink.to/az0sSirXZ2jYP",
+      "source": "Telegram @JustTrackIt (Amazon Drop)",
+      "source_id": "tg_justtrackit",
+      "category": "ram_ddr5_32gb",
+      "verdict": "HOT_HYBRID",
+      "score": 69,
+      "price": 313.78,
+      "location": "Amazon / UE",
+      "is_local": false,
+      "gpu": "—",
+      "cpu": "",
+      "ram": "32GB DDR5 6000 CL36",
+      "storage": "",
+      "psu": "",
+      "reasons": [
+        "RAM 32GB DDR5-6000 sotto picco mercato (314 €)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Target ibrido: ≤ 260 €",
+      "published_at": "2026-12-25T23:02:09+00:00",
+      "first_seen_at": "2026-12-27T23:01:48.740140+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "tg_justtrackit-b6feef0ec6c2",
+      "title": "Crucial Pro RAM DDR5 32GB Kit (2x16GB) 6000MHz CL36, Overclocking Gaming, Intel XMP 3.0 / AMD EXPO, Memoria PC, Nero - CP2K16G60C36U5B",
+      "url": "https://amzlink.to/az0JrZaTXmIhu",
+      "source": "Telegram @JustTrackIt (Amazon Drop)",
+      "source_id": "tg_justtrackit",
+      "category": "ram_ddr5_32gb",
+      "verdict": "HOT_HYBRID",
+      "score": 69,
+      "price": 313.78,
+      "location": "Amazon / UE",
+      "is_local": false,
+      "gpu": "—",
+      "cpu": "",
+      "ram": "32GB DDR5 6000 CL36",
+      "storage": "",
+      "psu": "",
+      "reasons": [
+        "RAM 32GB DDR5-6000 sotto picco mercato (314 €)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Target ibrido: ≤ 260 €",
+      "published_at": "2026-12-25T23:52:53+00:00",
+      "first_seen_at": "2026-12-27T23:01:48.741129+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
     },
     {
       "id": "hwupgrade_comp-c07cf52a6233",
