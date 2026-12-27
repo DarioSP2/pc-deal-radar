@@ -311,15 +311,23 @@ def send_new_deal_alerts(
     notify_verdicts = set(rules.get("telegram", {}).get("notify_verdicts", []))
     max_per_run = int(rules.get("telegram", {}).get("max_notifications_per_run", 10))
     notified_set = set(state.get("notified_ids", []))
+    notified_sigs = set(state.get("notified_signatures", []))
 
-    to_send = [
-        d
-        for d in sorted(deals, key=lambda x: (-x.score, x.price or 99999))
-        if not d.is_manual and d.verdict in notify_verdicts and d.id not in notified_set
-    ][:max_per_run]
+    to_send = []
+    for d in sorted(deals, key=lambda x: (-x.score, x.price or 99999)):
+        if d.is_manual or d.verdict not in notify_verdicts or d.id in notified_set:
+            continue
+        sig = f"{d.source_id}|{d.title[:60].lower()}|{round(d.price or 0)}"
+        if sig in notified_sigs:
+            notified_set.add(d.id)
+            continue
+        to_send.append((d, sig))
+        notified_sigs.add(sig)
+        if len(to_send) >= max_per_run:
+            break
 
     sent = 0
-    for deal in to_send:
+    for deal, _sig in to_send:
         msg = format_deal_message(deal, dashboard_url)
         if dry_run:
             print(f"[DRY-RUN Telegram] {deal.verdict} | {deal.title}")
@@ -331,4 +339,5 @@ def send_new_deal_alerts(
 
     if not dry_run:
         state["notified_ids"] = sorted(notified_set)[-1000:]
+        state["notified_signatures"] = sorted(notified_sigs)[-1000:]
     return sent
