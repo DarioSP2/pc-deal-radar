@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from radar.collectors.email_hub import parse_alert_email
+from radar.collectors.email_hub import _find_drafts_folder, parse_alert_email
 from radar.collectors.hwupgrade import parse_hwupgrade_forum_html
 from radar.collectors.rss_forum import parse_rss_xml
 from radar.collectors.telegram_channel import parse_telegram_channel_html
@@ -175,6 +175,16 @@ class TestCollectorsAndBot(unittest.TestCase):
         self.assertEqual(len(muse_html_items), 1)
         self.assertIn("PC GAMING HIGH-END", muse_html_items[0].title)
         self.assertNotIn("https://", muse_html_items[0].title)
+
+        # Rilevamento automatico cartella Bozze Gmail (italiano e inglese)
+        self.assertEqual(
+            _find_drafts_folder([b'(\\HasNoChildren \\Drafts) "/" "[Gmail]/Bozze"']),
+            "[Gmail]/Bozze",
+        )
+        self.assertEqual(
+            _find_drafts_folder([b'(\\HasNoChildren \\Drafts) "/" "[Gmail]/Drafts"']),
+            "[Gmail]/Drafts",
+        )
 
     def test_telegram_muse_multiline_paste(self) -> None:
         paste = (

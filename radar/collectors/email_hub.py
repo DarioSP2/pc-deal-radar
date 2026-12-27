@@ -108,14 +108,35 @@ def _is_useful_link(url: str) -> bool:
     return True
 
 
-def _source_label_for_sender(sender_email: str, known_domains: dict[str, str]) -> tuple[str, str]:
+def _find_drafts_folder(imap_list_lines: list[bytes]) -> str | None:
+    """Trova il nome esatto della cartella Bozze (es. '[Gmail]/Bozze' o '[Gmail]/Drafts') via flag IMAP \\Drafts."""
+    for raw in imap_list_lines:
+        line = raw.decode("utf-8", errors="ignore")
+        if "\\Drafts" in line or "\\drafts" in line.lower():
+            m = re.search(r'"([^"]+)"\s*$', line.strip())
+            if m:
+                return m.group(1)
+            parts = line.strip().split(" ")
+            if parts:
+                return parts[-1].strip('"')
+    return None
+
+
+def _source_label_for_sender(
+    sender_email: str,
+    known_domains: dict[str, str],
+    subject: str = "",
+    from_drafts: bool = False,
+) -> tuple[str, str]:
+    if from_drafts or "muse marketplace" in subject.lower():
+        return "email_muse", "Meta Muse (Marketplace)"
     domain = sender_email.split("@")[-1].lower() if "@" in sender_email else ""
     for k, label in known_domains.items():
         if domain == k or domain.endswith("." + k):
             sid = "email_" + re.sub(r"[^a-z0-9]+", "_", k.split(".")[0])
             return sid, label
     if "muse.ai" in domain:
-        return "email_muse", "Meta Muse (Email)"
+        return "email_muse", "Meta Muse (Marketplace)"
     return "email_hub", "Email Alert"
 
 
@@ -126,9 +147,12 @@ def parse_alert_email(
     html_body: str,
     date_header: str,
     known_domains: dict[str, str],
+    from_drafts: bool = False,
 ) -> list[RawListing]:
     """Estrae uno o piu annunci sanitizzati da una email di alert (Subito, eBay, Idealo, Keepa, Geizhals, Muse)."""
-    source_id, source_name = _source_label_for_sender(sender_email, known_domains)
+    source_id, source_name = _source_label_for_sender(
+        sender_email, known_domains, subject=subject, from_drafts=from_drafts
+    )
     text_body = plain_body.strip() or _strip_html(html_body)
 
     # 1. Prova estrazione multi-annuncio da link HTML significativi (es. digest Subito/eBay/Idealo)
@@ -278,46 +302,69 @@ def fetch_email_hub(sources_cfg: dict[str, Any]) -> tuple[list[RawListing], Sour
 
             since_str = (datetime.now(timezone.utc) - timedelta(days=lookback_days)).strftime("%d-%b-%Y")
             typ, data = imap.search(None, "SINCE", since_str)
-            if typ != "OK" or not data or not data[0]:
-                return [], SourceHealth(
-                    "email_hub",
-                    "Hub Email IMAP",
-                    "ok",
-                    fetched=0,
-                    message=f"0 email negli ultimi {lookback_days} giorni",
-                    checked_at=now_iso,
-                )
-
-            msg_ids = data[0].split()[-max_msgs:]
             emails_read = 0
-            for mid in reversed(msg_ids):
-                typ, msg_data = imap.fetch(mid, "(RFC822)")
-                if typ != "OK" or not msg_data or not isinstance(msg_data[0], tuple):
-                    continue
-                msg = email.message_from_bytes(msg_data[0][1])
-                _, sender_addr = parseaddr(msg.get("From", ""))
-                sender_addr = sender_addr.lower()
-
-                # Se siamo in fallback su INBOX, filtriamo strettamente ai domini alert noti per privacy
-                if used_inbox_fallback:
-                    domain = sender_addr.split("@")[-1] if "@" in sender_addr else ""
-                    if not any(domain == d or domain.endswith("." + d) for d in list(known_domains) + ["muse.ai"]):
+            if typ == "OK" and data and data[0]:
+                msg_ids = data[0].split()[-max_msgs:]
+                for mid in reversed(msg_ids):
+                    typ, msg_data = imap.fetch(mid, "(RFC822)")
+                    if typ != "OK" or not msg_data or not isinstance(msg_data[0], tuple):
                         continue
+                    msg = email.message_from_bytes(msg_data[0][1])
+                    _, sender_addr = parseaddr(msg.get("From", ""))
+                    sender_addr = sender_addr.lower()
 
-                subject = _decode_mime(msg.get("Subject"))
-                date_hdr = _decode_mime(msg.get("Date")) or now_iso
-                plain_body, html_body = _extract_email_parts(msg)
-                parsed = parse_alert_email(subject, sender_addr, plain_body, html_body, date_hdr, known_domains)
-                listings.extend(parsed)
-                emails_read += 1
+                    # Se siamo in fallback su INBOX, filtriamo strettamente ai domini alert noti per privacy
+                    if used_inbox_fallback:
+                        domain = sender_addr.split("@")[-1] if "@" in sender_addr else ""
+                        if not any(domain == d or domain.endswith("." + d) for d in list(known_domains) + ["muse.ai"]):
+                            continue
+
+                    subject = _decode_mime(msg.get("Subject"))
+                    date_hdr = _decode_mime(msg.get("Date")) or now_iso
+                    plain_body, html_body = _extract_email_parts(msg)
+                    parsed = parse_alert_email(subject, sender_addr, plain_body, html_body, date_hdr, known_domains)
+                    listings.extend(parsed)
+                    emails_read += 1
+
+            # 2. Legge anche eventuali Bozze (Drafts) create da Meta Muse senza click di approvazione!
+            drafts_read = 0
+            try:
+                ltyp, ldata = imap.list()
+                drafts_folder = _find_drafts_folder(ldata) if (ltyp == "OK" and ldata) else None
+                candidate_drafts = [f for f in (drafts_folder, "[Gmail]/Bozze", "[Gmail]/Drafts", "Drafts") if f]
+                for dfolder in dict.fromkeys(candidate_drafts):
+                    dstatus, _ = imap.select(f'"{dfolder}"', readonly=True)
+                    if dstatus != "OK":
+                        continue
+                    dtyp, ddata = imap.search(None, "SINCE", since_str)
+                    if dtyp == "OK" and ddata and ddata[0]:
+                        for dmid in reversed(ddata[0].split()[-25:]):
+                            ftyp, fdata = imap.fetch(dmid, "(RFC822)")
+                            if ftyp != "OK" or not fdata or not isinstance(fdata[0], tuple):
+                                continue
+                            dmsg = email.message_from_bytes(fdata[0][1])
+                            dsubj = _decode_mime(dmsg.get("Subject"))
+                            if "muse marketplace" not in dsubj.lower() and "pc-radar" not in dsubj.lower():
+                                continue
+                            ddate = _decode_mime(dmsg.get("Date")) or now_iso
+                            dplain, dhtml = _extract_email_parts(dmsg)
+                            dparsed = parse_alert_email(
+                                dsubj, "draft@muse.ai", dplain, dhtml, ddate, known_domains, from_drafts=True
+                            )
+                            listings.extend(dparsed)
+                            drafts_read += 1
+                    break
+            except Exception:
+                pass
 
         folder_note = "INBOX (filtrata)" if used_inbox_fallback else folder
+        draft_note = f" + {drafts_read} bozze Muse" if drafts_read else ""
         return listings, SourceHealth(
             source_id="email_hub",
             name="Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
             status="ok",
             fetched=len(listings),
-            message=f"{emails_read} email lette da {folder_note} → {len(listings)} voci",
+            message=f"{emails_read} email da {folder_note}{draft_note} → {len(listings)} voci",
             checked_at=now_iso,
         )
     except Exception as exc:
