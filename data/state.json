@@ -194,7 +194,24 @@
     "email_ebay-95f46a8118e5": "2026-12-28T13:31:01.986455+00:00",
     "email_ebay-df4ff77368c1": "2026-12-28T13:31:01.986455+00:00",
     "tg_justtrackit-a2a94cc25c98": "2026-12-28T14:25:00.193585+00:00",
-    "manual-96567b3f50f9": "2026-12-28T14:25:00.193585+00:00"
+    "manual-96567b3f50f9": "2026-12-28T14:25:00.193585+00:00",
+    "tg_justtrackit-be98ffeaa3e6": "2026-12-28T14:40:52.951785+00:00",
+    "email_muse-1ccb134f5f02": "2026-12-28T14:40:52.951785+00:00",
+    "email_muse-2435c02cc83d": "2026-12-28T14:40:52.951785+00:00",
+    "email_muse-ed5f29221a43": "2026-12-28T14:40:52.951785+00:00",
+    "email_muse-dd4f435f5115": "2026-12-28T14:40:52.951785+00:00",
+    "email_muse-0d08fa92431c": "2026-12-28T14:40:52.951785+00:00",
+    "email_muse-61a60724083c": "2026-12-28T14:40:52.951785+00:00",
+    "email_muse-f7b7210f1b52": "2026-12-28T14:40:52.951785+00:00",
+    "email_muse-16441c03dedc": "2026-12-28T14:40:52.951785+00:00",
+    "email_muse-7eba89064b96": "2026-12-28T14:40:52.951785+00:00",
+    "email_muse-c36d11820a7d": "2026-12-28T14:40:52.951785+00:00",
+    "email_muse-eb8ac3db8000": "2026-12-28T14:40:52.951785+00:00",
+    "email_muse-c53b3a18249a": "2026-12-28T14:40:52.951785+00:00",
+    "email_muse-2a744e3b4dbf": "2026-12-28T14:40:52.951785+00:00",
+    "email_muse-744b61090bf7": "2026-12-28T14:40:52.951785+00:00",
+    "email_muse-7692159e2f2a": "2026-12-28T14:40:52.951785+00:00",
+    "email_muse-556f35821888": "2026-12-28T14:40:52.951785+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -205,10 +222,20 @@
     "email_keepa-d17024cfb071",
     "email_ebay-d36ad2c92756",
     "email_ebay-194ce538fbcf",
-    "email_ebay-8bc7587a06ed"
+    "email_ebay-8bc7587a06ed",
+    "email_muse-ed5f29221a43",
+    "email_muse-1ccb134f5f02",
+    "email_muse-61a60724083c",
+    "email_muse-dd4f435f5115",
+    "email_muse-7eba89064b96",
+    "email_muse-744b61090bf7",
+    "email_muse-2a744e3b4dbf",
+    "email_muse-eb8ac3db8000",
+    "email_muse-c53b3a18249a",
+    "email_muse-16441c03dedc"
   ],
   "telegram_offset": 790181159,
-  "last_run_utc": "2026-12-28T14:31:06.666721+00:00",
+  "last_run_utc": "2026-12-28T14:40:52.951785+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -281,7 +308,7 @@
     {
       "id": "lead-maranello-5070ti",
       "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1",
-      "url": "https://www.facebook.com/marketplace/",
+      "url": "https://www.facebook.com/marketplace/item/2066559547358734",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -350,7 +377,7 @@
     {
       "id": "lead-crevalcore-5070ti",
       "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
-      "url": "https://www.facebook.com/marketplace/",
+      "url": "https://www.facebook.com/marketplace/item/1613020753835445",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -413,6 +440,38 @@
       "notes": "Archiviato: esclusa la 4070 Ti Super per puntare solo a RTX 5070 Ti (o 4080 Super affarone). Fatture solo sulle periferiche."
     },
     {
+      "id": "email_muse-ed5f29221a43",
+      "title": "PC GAMING (HIGH END)(RTX 4080 SUPER 16GB, RYZEN 7 7800X3D, 32GB DDR5, 2TB, LIQUIDE COOLED) | AMD Ryzen 7 7800X3D / PNY GeForce RTX 4080 Super XLR8 Gaming VERTO EPIC-X RGB OC 16GB / Kingston FURY Beast",
+      "url": "https://www.facebook.com/marketplace/item/1160379463012024",
+      "source": "Meta Muse (Marketplace)",
+      "source_id": "email_muse",
+      "category": "pc_4080super",
+      "verdict": "AFFARONE_4080S",
+      "score": 96,
+      "price": 1890.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 4080 Super 16GB",
+      "cpu": "Ryzen 7 7800X3D",
+      "ram": "32GB DDR5 6000 CL30",
+      "storage": "2TB NVMe",
+      "psu": "1200W",
+      "effective_price": 1890.0,
+      "discount_pct": null,
+      "reasons": [
+        "Eccezione 4080 Super AFFARONE (TCO 1890 € vs cap netto 2415 €)",
+        "CPU ideale VR/sim: Ryzen 7 7800X3D",
+        "Storage pronto (2TB NVMe)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Target chiusura affarone: ≤ 2.000 – 2.050 €",
+      "published_at": "Mon, 28 Dec 2026 06:38:23 -0800",
+      "first_seen_at": "2026-12-28T14:40:52.988073+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
       "id": "email_ebay-d36ad2c92756",
       "title": "Lexar NM790 2TB 2280 SSD NVM NVME Come…",
       "url": "https://www.ebay.it/itm/960356891880",
@@ -439,6 +498,130 @@
       "target_price_hint": "Target ibrido: ≤ 190 €",
       "published_at": "Mon, 28 Dec 2026 05:34:32 -0700",
       "first_seen_at": "2026-12-28T12:45:53.328670+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_muse-1ccb134f5f02",
+      "title": "PC DA GAMING DI FASCIA ALTA | AMD Ryzen 5 9600X / NVIDIA RTX 4080 Super 16GB / Kingston 32GB DDR5 6000MHz / Lexar NM790 1TB NVMe / Seasonic 850W 80+ Gold | 1500 € | Girifalco (CZ)",
+      "url": "https://www.facebook.com/marketplace/item/1035597789222171",
+      "source": "Meta Muse (Marketplace)",
+      "source_id": "email_muse",
+      "category": "pc_4080super",
+      "verdict": "AFFARONE_4080S",
+      "score": 93,
+      "price": 1500.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 4080 Super 16GB",
+      "cpu": "Ryzen 5 9600X",
+      "ram": "32GB DDR5 6000",
+      "storage": "1TB NVMe",
+      "psu": "850W",
+      "effective_price": 1850.0,
+      "discount_pct": null,
+      "reasons": [
+        "Eccezione 4080 Super AFFARONE (TCO 1850 € vs cap netto 2415 €)"
+      ],
+      "warnings": [
+        "CPU non-X3D (Ryzen 5 9600X): +200 € inclusi nel TCO per eventuale upgrade X3D",
+        "Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe"
+      ],
+      "target_price_hint": "Target chiusura affarone: ≤ 2.000 – 2.050 €",
+      "published_at": "Mon, 28 Dec 2026 06:38:23 -0800",
+      "first_seen_at": "2026-12-28T14:40:52.985888+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_muse-61a60724083c",
+      "title": "PC gaming fascia alta | AMD Ryzen 9 7950X3D / RTX 4080 Super Gaming Trio 16GB / 32GB DDR5 6000MHz Ares / 2TB NVMe / 850W | 2000 € | Ragusa (RG)",
+      "url": "https://www.facebook.com/marketplace/item/1075691091574272",
+      "source": "Meta Muse (Marketplace)",
+      "source_id": "email_muse",
+      "category": "pc_4080super",
+      "verdict": "AFFARONE_4080S",
+      "score": 89,
+      "price": 2000.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 4080 Super 16GB",
+      "cpu": "Ryzen 9 7950X3D",
+      "ram": "32GB DDR5 6000",
+      "storage": "2TB NVMe",
+      "psu": "850W",
+      "effective_price": 2000.0,
+      "discount_pct": null,
+      "reasons": [
+        "Eccezione 4080 Super AFFARONE (TCO 2000 € vs cap netto 2415 €)",
+        "Storage pronto (2TB NVMe)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Target chiusura affarone: ≤ 2.000 – 2.050 €",
+      "published_at": "Mon, 28 Dec 2026 06:38:23 -0800",
+      "first_seen_at": "2026-12-28T14:40:52.991301+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_muse-dd4f435f5115",
+      "title": "Scheda Video Nvidia Geforce RTX 4080 Super 16GB ASUS TUF GAMING | n.d. / ASUS TUF Gaming RTX 4080 Super 16GB / n.d. / n.d. / n.d. | 950 € | Caserta (CE)",
+      "url": "https://www.facebook.com/marketplace/item/1422370915936659",
+      "source": "Meta Muse (Marketplace)",
+      "source_id": "email_muse",
+      "category": "gpu_4080super",
+      "verdict": "AFFARONE_4080S",
+      "score": 86,
+      "price": 950.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 4080 Super 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": 950.0,
+      "discount_pct": 27,
+      "reasons": [
+        "RTX 4080 Super singola AFFARONE (-27% vs ~1.300 €)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Con blocco AM5 usato (~650 €) → totale ~2100 €",
+      "published_at": "Mon, 28 Dec 2026 06:38:23 -0800",
+      "first_seen_at": "2026-12-28T14:40:52.989317+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_muse-7eba89064b96",
+      "title": "Vendo 5080 AERO | n.d. / RTX 5080 Aero / n.d. / n.d. / n.d. | 1300 € | Albano Laziale (RM)",
+      "url": "https://www.facebook.com/marketplace/item/2464757077387165",
+      "source": "Meta Muse (Marketplace)",
+      "source_id": "email_muse",
+      "category": "gpu_5080",
+      "verdict": "HOT_5080",
+      "score": 86,
+      "price": 1300.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5080 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": 1300.0,
+      "discount_pct": 28,
+      "reasons": [
+        "UNICORNO RTX 5080 singola (-28% vs ~1.800 €)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Con blocco AM5 usato (~650 €) → totale ~2450 €",
+      "published_at": "Mon, 28 Dec 2026 06:38:23 -0800",
+      "first_seen_at": "2026-12-28T14:40:52.994404+00:00",
       "is_manual": false,
       "status": "nuovo",
       "notes": ""
@@ -472,6 +655,265 @@
       "is_manual": false,
       "status": "nuovo",
       "notes": ""
+    },
+    {
+      "id": "email_muse-744b61090bf7",
+      "title": "Pc top rtx 5080 r7 7800x3d 32 gb ram ddr5 | AMD Ryzen 7 7800X3D / RTX 5080 / 32GB DDR5 / n.d. / n.d. | 2600 € | L'Aquila (AQ)",
+      "url": "https://www.facebook.com/marketplace/item/1790814635510061",
+      "source": "Meta Muse (Marketplace)",
+      "source_id": "email_muse",
+      "category": "pc_5080",
+      "verdict": "HOT_5080",
+      "score": 83,
+      "price": 2600.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5080 16GB",
+      "cpu": "Ryzen 7 7800X3D",
+      "ram": "32GB DDR5",
+      "storage": "",
+      "psu": "",
+      "effective_price": 2600.0,
+      "discount_pct": null,
+      "reasons": [
+        "PC completo 2TB trattabile — +185 € sul cap netto 2415 €",
+        "CPU ideale VR/sim: Ryzen 7 7800X3D"
+      ],
+      "warnings": [
+        "Capacità SSD non specificata (-3 pt incertezza)"
+      ],
+      "target_price_hint": "Target trattativa: 2.350 – 2.450 €",
+      "published_at": "Mon, 28 Dec 2026 06:38:23 -0800",
+      "first_seen_at": "2026-12-28T14:40:52.998560+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_muse-2a744e3b4dbf",
+      "title": "Pc gaming fascia alta | AMD Ryzen 7 7800X3D / NVIDIA RTX 5070 Ti 16GB / 32GB DDR5 / SSD 1TB / n.d. | 2600 € | Genova (GE)",
+      "url": "https://www.facebook.com/marketplace/item/1345723434325687",
+      "source": "Meta Muse (Marketplace)",
+      "source_id": "email_muse",
+      "category": "pc_5070ti",
+      "verdict": "WATCH_5070TI",
+      "score": 81,
+      "price": 2600.0,
+      "location": "Genova",
+      "is_local": true,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "Ryzen 7 7800X3D",
+      "ram": "32GB DDR5",
+      "storage": "1TB NVMe",
+      "psu": "",
+      "effective_price": 2750.0,
+      "discount_pct": null,
+      "reasons": [
+        "TCO stimato 2750 € (+150 € 2° SSD) — +335 € sul cap netto 2415 €",
+        "Ritiro comodo (Fascia 1 ≤45 min): Genova",
+        "CPU ideale VR/sim: Ryzen 7 7800X3D"
+      ],
+      "warnings": [
+        "Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe"
+      ],
+      "target_price_hint": "Target trattativa: 2.215 – 2.315 €",
+      "published_at": "Mon, 28 Dec 2026 06:38:23 -0800",
+      "first_seen_at": "2026-12-28T14:40:52.997940+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_muse-eb8ac3db8000",
+      "title": "Pc Gaming fascia alta | AMD Ryzen 7 7800X3D / RTX 5070 Ti 16GB / 32GB DDR5 6000MHz / SSD NVMe 1TB / n.d. | 2500 € | Nettuno (RM)",
+      "url": "https://www.facebook.com/marketplace/item/1560235612827899",
+      "source": "Meta Muse (Marketplace)",
+      "source_id": "email_muse",
+      "category": "pc_5070ti",
+      "verdict": "WATCH_5070TI",
+      "score": 80,
+      "price": 2500.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "Ryzen 7 7800X3D",
+      "ram": "32GB DDR5 6000",
+      "storage": "1TB NVMe",
+      "psu": "",
+      "effective_price": 2650.0,
+      "discount_pct": null,
+      "reasons": [
+        "TCO stimato 2650 € (+150 € 2° SSD) — +235 € sul cap netto 2415 €",
+        "CPU ideale VR/sim: Ryzen 7 7800X3D"
+      ],
+      "warnings": [
+        "Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe"
+      ],
+      "target_price_hint": "Target trattativa: 2.215 – 2.315 €",
+      "published_at": "Mon, 28 Dec 2026 06:38:23 -0800",
+      "first_seen_at": "2026-12-28T14:40:52.996054+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_muse-c53b3a18249a",
+      "title": "PC Gaming Bianco RTX 5070 Ti Ryzen 7 7800X3D B850 WIFI6E 1TB NVMe 32gb Ram DDR5 | AMD Ryzen 7 7800X3D / Gigabyte RTX 5070 Ti 16GB / IRDM 32GB DDR5 6400MHz / Lexar NQ790 1TB NVMe Gen4 / Gigabyte 850W 8",
+      "url": "https://www.facebook.com/marketplace/item/1457003302598177",
+      "source": "Meta Muse (Marketplace)",
+      "source_id": "email_muse",
+      "category": "pc_5070ti",
+      "verdict": "WATCH_5070TI",
+      "score": 78,
+      "price": 2550.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "Ryzen 7 7800X3D",
+      "ram": "32GB DDR5 6400",
+      "storage": "1TB NVMe",
+      "psu": "850W",
+      "effective_price": 2700.0,
+      "discount_pct": null,
+      "reasons": [
+        "TCO stimato 2700 € (+150 € 2° SSD) — +285 € sul cap netto 2415 €",
+        "CPU ideale VR/sim: Ryzen 7 7800X3D"
+      ],
+      "warnings": [
+        "Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe"
+      ],
+      "target_price_hint": "Target trattativa: 2.215 – 2.315 €",
+      "published_at": "Mon, 28 Dec 2026 06:38:23 -0800",
+      "first_seen_at": "2026-12-28T14:40:52.996850+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_muse-16441c03dedc",
+      "title": "Pc gaming | AMD Ryzen 7 7800X3D / MSI GeForce RTX 4080 Super Gaming X Trio 16GB / Corsair Vengeance 32GB DDR5 6000MHz / Lexar NM790 1TB / Corsair 850W | 2200 € | Palermo (PA)",
+      "url": "https://www.facebook.com/marketplace/item/1599387501555889",
+      "source": "Meta Muse (Marketplace)",
+      "source_id": "email_muse",
+      "category": "pc_4080super",
+      "verdict": "AFFARONE_4080S",
+      "score": 76,
+      "price": 2200.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 4080 Super 16GB",
+      "cpu": "Ryzen 7 7800X3D",
+      "ram": "32GB DDR5 6000",
+      "storage": "1TB NVMe",
+      "psu": "850W",
+      "effective_price": 2350.0,
+      "discount_pct": null,
+      "reasons": [
+        "Eccezione 4080 Super AFFARONE (TCO 2350 € vs cap netto 2415 €)",
+        "CPU ideale VR/sim: Ryzen 7 7800X3D"
+      ],
+      "warnings": [
+        "Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe"
+      ],
+      "target_price_hint": "Target chiusura affarone: ≤ 2.000 – 2.050 €",
+      "published_at": "Mon, 28 Dec 2026 06:38:23 -0800",
+      "first_seen_at": "2026-12-28T14:40:52.993427+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_muse-f7b7210f1b52",
+      "title": "Vendo pc da gaming fascia alta | Intel Core i7-14700K / ASUS TUF Gaming RTX 4080 Super 16GB / Corsair Dominator Platinum RGB 32GB DDR5 7200MHz CL34 / Samsung 990 PRO 1TB NVMe PCIe 4.0 / Corsair RM850x",
+      "url": "https://www.facebook.com/marketplace/item/2352999708799417",
+      "source": "Meta Muse (Marketplace)",
+      "source_id": "email_muse",
+      "category": "pc_4080super",
+      "verdict": "AFFARONE_4080S",
+      "score": 72,
+      "price": 2000.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 4080 Super 16GB",
+      "cpu": "Intel Core",
+      "ram": "32GB DDR5 CL34",
+      "storage": "1TB NVMe",
+      "psu": "RM850",
+      "effective_price": 2350.0,
+      "discount_pct": null,
+      "reasons": [
+        "Eccezione 4080 Super AFFARONE (TCO 2350 € vs cap netto 2415 €)"
+      ],
+      "warnings": [
+        "CPU non-X3D (Intel Core): +200 € inclusi nel TCO per eventuale upgrade X3D",
+        "Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe"
+      ],
+      "target_price_hint": "Target chiusura affarone: ≤ 2.000 – 2.050 €",
+      "published_at": "Mon, 28 Dec 2026 06:38:23 -0800",
+      "first_seen_at": "2026-12-28T14:40:52.992143+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_muse-2435c02cc83d",
+      "title": "MSI GeForce RTX 5070 Ti 16G SHADOW 3X OC – 16 GB GDDR7 | n.d. / MSI GeForce RTX 5070 Ti Shadow 3X OC 16GB / n.d. / n.d. / n.d. | 850 € | Pagani (SA)",
+      "url": "https://www.facebook.com/marketplace/item/1365409981644025",
+      "source": "Meta Muse (Marketplace)",
+      "source_id": "email_muse",
+      "category": "gpu_5070ti",
+      "verdict": "SUSPECT_SCAM",
+      "score": 15,
+      "price": 850.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": 850.0,
+      "discount_pct": null,
+      "reasons": [],
+      "warnings": [
+        "Prezzo anomalo (850 € < soglia 1050 €): alto rischio truffa/esca — SOLO ritiro a mano, zero acconti"
+      ],
+      "target_price_hint": "",
+      "published_at": "Mon, 28 Dec 2026 06:38:23 -0800",
+      "first_seen_at": "2026-12-28T14:40:52.987011+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_muse-0d08fa92431c",
+      "title": "RTX 5070 TI 16GB white oc edition | n.d. / RTX 5070 Ti OC Aero Edition White 16GB / n.d. / n.d. / n.d. | 1000 € | Tirano (SO)",
+      "url": "https://www.facebook.com/marketplace/item/1112479884440890",
+      "source": "Meta Muse (Marketplace)",
+      "source_id": "email_muse",
+      "category": "gpu_5070ti",
+      "verdict": "SUSPECT_SCAM",
+      "score": 15,
+      "price": 1000.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": 1000.0,
+      "discount_pct": null,
+      "reasons": [],
+      "warnings": [
+        "Prezzo anomalo (1000 € < soglia 1050 €): alto rischio truffa/esca — SOLO ritiro a mano, zero acconti"
+      ],
+      "target_price_hint": "",
+      "published_at": "Mon, 28 Dec 2026 06:38:23 -0800",
+      "first_seen_at": "2026-12-28T14:40:52.990374+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
     }
   ],
   "source_health": [
@@ -482,7 +924,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T14:31:01.261451+00:00"
+      "checked_at": "2026-12-28T14:40:48.182010+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -491,7 +933,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T14:31:01.261451+00:00"
+      "checked_at": "2026-12-28T14:40:48.182010+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -500,7 +942,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T14:31:01.261451+00:00"
+      "checked_at": "2026-12-28T14:40:48.182010+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -509,7 +951,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T14:31:02.419913+00:00"
+      "checked_at": "2026-12-28T14:40:49.093558+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -518,7 +960,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T14:31:02.419913+00:00"
+      "checked_at": "2026-12-28T14:40:49.093558+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -527,16 +969,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T14:31:02.419938+00:00"
+      "checked_at": "2026-12-28T14:40:49.093577+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 23,
-      "matched": 5,
-      "message": "16 email da PC-Radar + 2 bozze Muse → 23 voci",
-      "checked_at": "2026-12-28T14:31:03.236615+00:00"
+      "fetched": 40,
+      "matched": 21,
+      "message": "16 email da PC-Radar + 3 bozze Muse → 40 voci",
+      "checked_at": "2026-12-28T14:40:49.788063+00:00"
     }
   ],
   "notified_signatures": [
@@ -545,7 +987,17 @@
     "email_keepa|zotac gaming geforce rtx 5070 ti solid sff (amazon usat|1250",
     "email_ebay|lexar nm790 2tb 2280 ssd nvm nvme come…|104",
     "email_ebay|ssd lexar nm790 512 gb m.2 n...|144",
-    "email_ebay|lexar eq790 1tb ssd m 2 2280...|199"
+    "email_ebay|lexar eq790 1tb ssd m 2 2280...|199",
+    "email_muse|pc gaming (high end)(rtx 4080 super 16gb, ryzen 7 7800x|1890",
+    "email_muse|pc da gaming di fascia alta | amd ryzen 5 9600x / nvidi|1500",
+    "email_muse|pc gaming fascia alta | amd ryzen 9 7950x3d / rtx 4080 |2000",
+    "email_muse|scheda video nvidia geforce rtx 4080 super 16gb asus tu|950",
+    "email_muse|vendo 5080 aero | n.d. / rtx 5080 aero / n.d. / n.d. / |1300",
+    "email_muse|pc top rtx 5080 r7 7800x3d 32 gb ram ddr5 | amd ryzen 7|2600",
+    "email_muse|pc gaming fascia alta | amd ryzen 7 7800x3d / nvidia rt|2600",
+    "email_muse|pc gaming fascia alta | amd ryzen 7 7800x3d / rtx 5070 |2500",
+    "email_muse|pc gaming bianco rtx 5070 ti ryzen 7 7800x3d b850 wifi6|2550",
+    "email_muse|pc gaming | amd ryzen 7 7800x3d / msi geforce rtx 4080 |2200"
   ],
   "deleted_ids": [
     "tg_justtrackit-c0b61eabf067",
@@ -559,7 +1011,17 @@
     "email_keepa-d17024cfb071": 1249.99,
     "email_ebay-d36ad2c92756": 103.66,
     "email_ebay-194ce538fbcf": 143.99,
-    "email_ebay-8bc7587a06ed": 199.1
+    "email_ebay-8bc7587a06ed": 199.1,
+    "email_muse-ed5f29221a43": 1890.0,
+    "email_muse-1ccb134f5f02": 1500.0,
+    "email_muse-61a60724083c": 2000.0,
+    "email_muse-dd4f435f5115": 950.0,
+    "email_muse-7eba89064b96": 1300.0,
+    "email_muse-744b61090bf7": 2600.0,
+    "email_muse-2a744e3b4dbf": 2600.0,
+    "email_muse-eb8ac3db8000": 2500.0,
+    "email_muse-c53b3a18249a": 2550.0,
+    "email_muse-16441c03dedc": 2200.0
   },
   "notified_verdicts": {
     "email_muse-584ab1bea893": "WATCH_5070TI",
@@ -567,6 +1029,16 @@
     "email_keepa-d17024cfb071": "HOT_5070TI",
     "email_ebay-d36ad2c92756": "HOT_HYBRID",
     "email_ebay-194ce538fbcf": "HOT_HYBRID",
-    "email_ebay-8bc7587a06ed": "HOT_HYBRID"
+    "email_ebay-8bc7587a06ed": "HOT_HYBRID",
+    "email_muse-ed5f29221a43": "AFFARONE_4080S",
+    "email_muse-1ccb134f5f02": "AFFARONE_4080S",
+    "email_muse-61a60724083c": "AFFARONE_4080S",
+    "email_muse-dd4f435f5115": "AFFARONE_4080S",
+    "email_muse-7eba89064b96": "HOT_5080",
+    "email_muse-744b61090bf7": "HOT_5080",
+    "email_muse-2a744e3b4dbf": "WATCH_5070TI",
+    "email_muse-eb8ac3db8000": "WATCH_5070TI",
+    "email_muse-c53b3a18249a": "WATCH_5070TI",
+    "email_muse-16441c03dedc": "AFFARONE_4080S"
   }
 }
