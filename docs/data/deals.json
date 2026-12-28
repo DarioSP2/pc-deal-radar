@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T22:01:13.198430+00:00",
+    "generated_at_utc": "2026-12-28T22:10:15.818968+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,7 +58,7 @@
       }
     },
     "counts": {
-      "active_total": 8,
+      "active_total": 7,
       "hot_5070ti": 0,
       "watch_5070ti": 6,
       "affarone_4080s": 0,
@@ -458,36 +458,6 @@
       "target_price_hint": "Target ibrido: ≤ 190 €",
       "published_at": "Mon, 28 Dec 2026 11:28:02 -0700",
       "first_seen_at": "2026-12-28T18:31:16.195391+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
-    {
-      "id": "mydealz_ram-335985d70338",
-      "title": "Synesto Weihnachts-VPS / vServer – 6 vCPU Ryzen 9, 11,9 GB DDR5, 150 GB NVMe RAID 1, IPv4, Prepaid 8,99 €/30 Tage",
-      "url": "https://www.mydealz.de/deals/synesto-weihnachts-vps-vserver-6-vcpu-ryzen-9-119-gb-ddr5-150-gb-nvme-raid-1-ipv4-prepaid-899-eur30-tage-2903179?utm_source=rss&utm_medium=rss&utm_campaign=group-arbeitsspeicher&utm_content=synesto-weihnachts-vps-vserver-6-vcpu-ryzen-9-119-gb-ddr5-150-gb-nvme-raid-1-ipv4-prepaid-899-eur30-tage-2903179",
-      "source": "MyDealz.de RAM DDR5 (Offerte UE)",
-      "source_id": "mydealz_ram",
-      "category": "am5_bundle",
-      "verdict": "CHECK_NO_PRICE",
-      "score": 52,
-      "price": 99.0,
-      "location": "Italia / UE",
-      "is_local": false,
-      "gpu": "—",
-      "cpu": "Ryzen 9 7950X3D",
-      "ram": "DDR5 (GB da confermare)",
-      "storage": "",
-      "psu": "",
-      "effective_price": 99.0,
-      "discount_pct": null,
-      "reasons": [],
-      "warnings": [
-        "Prezzo parziale/singolo pezzo (99 €): verifica se riferito all'intero blocco"
-      ],
-      "target_price_hint": "",
-      "published_at": "Mon, 28 Dec 2026 21:16:31 +0100",
-      "first_seen_at": "2026-12-28T20:20:50.593040+00:00",
       "is_manual": false,
       "status": "nuovo",
       "notes": ""
