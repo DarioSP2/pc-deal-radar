@@ -11,7 +11,7 @@ from radar.collectors.rss_forum import parse_rss_xml
 from radar.collectors.telegram_channel import parse_telegram_channel_html
 from radar.dashboard import build_dashboard_payload, render_brief_html, render_brief_markdown
 from radar.models import EvaluatedDeal, RawListing, SourceHealth
-from radar.runner import _prune_old_deals, deduplicate_deals
+from radar.runner import _prune_old_deals, apply_dashboard_action, deduplicate_deals
 from radar.scoring import canonicalize_url, evaluate_listing, extract_price
 from radar.telegram_bot import parse_manual_entry_from_text, send_new_deal_alerts, split_pasted_entries
 
@@ -453,6 +453,45 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         self.assertIn("Verificare fatture", md)
         self.assertIn("PC Prato 7800X3D + MSI RTX 5070 Ti", html_out)
         self.assertNotIn("<script", html_out.lower())
+
+    def test_dashboard_sync_actions_delete_archive_unarchive(self) -> None:
+        state: dict = {"deleted_ids": [], "archived_ids": []}
+        manual_leads = [
+            {"id": "lead-a", "title": "PC A", "status": "nuovo"},
+            {"id": "lead-b", "title": "PC B", "status": "nuovo"},
+        ]
+        auto_deal = EvaluatedDeal(
+            id="email_ebay-1", title="SSD 2TB", url="https://www.ebay.it/itm/1",
+            source="eBay", source_id="email_ebay", category="ssd_2tb_pcie4", verdict="HOT_HYBRID",
+            score=85, price=150.0, location="UE", is_local=False, gpu="—", cpu="", ram="", storage="2TB", psu="",
+        )
+        existing = {"email_ebay-1": auto_deal}
+
+        # Archive multi-ID (1 manuale + 1 automatico) -> fast sync senza full scan
+        changed, needs_scan = apply_dashboard_action("archive", "lead-a,email_ebay-1", state, manual_leads, existing)
+        self.assertGreaterEqual(changed, 2)
+        self.assertFalse(needs_scan)
+        self.assertEqual(manual_leads[0]["status"], "archiviato")
+        self.assertIn("email_ebay-1", state["archived_ids"])
+        self.assertEqual(existing["email_ebay-1"].verdict, "ARCHIVED")
+
+        # Unarchive manuale -> fast sync; unarchive automatico -> richiede full scan per ripristinare score
+        _, needs_scan_man = apply_dashboard_action("unarchive", "lead-a", state, manual_leads, existing)
+        self.assertFalse(needs_scan_man)
+        self.assertEqual(manual_leads[0]["status"], "nuovo")
+
+        _, needs_scan_auto = apply_dashboard_action("unarchive", "email_ebay-1", state, manual_leads, existing)
+        self.assertTrue(needs_scan_auto)
+        self.assertNotIn("email_ebay-1", state["archived_ids"])
+
+        # Delete multi-ID (1 manuale + 1 automatico)
+        changed_del, needs_scan_del = apply_dashboard_action("delete", "lead-b,email_ebay-1", state, manual_leads, existing)
+        self.assertGreaterEqual(changed_del, 2)
+        self.assertFalse(needs_scan_del)
+        self.assertEqual([m["id"] for m in manual_leads], ["lead-a"])
+        self.assertNotIn("email_ebay-1", existing)
+        self.assertIn("lead-b", state["deleted_ids"])
+        self.assertIn("email_ebay-1", state["deleted_ids"])
 
     def test_fb_url_canonicalization_and_dedup(self) -> None:
         self.assertEqual(

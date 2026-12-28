@@ -1,9 +1,18 @@
 name: PC Deal Radar 24/7
 
 on:
-  # Trigger gestito puntualmente ogni 15 min via cron-job.org (POST workflow_dispatch)
-  # Rimosso schedule: ridondante per evitare doppi run e sforamenti del limite build GitHub Pages
+  # Trigger gestito puntualmente ogni 10 min via cron-job.org (POST workflow_dispatch)
+  # e su richiesta dalla dashboard web (action: scan / delete / archive / unarchive)
   workflow_dispatch:
+    inputs:
+      action:
+        description: "Azione opzionale (scan, delete, archive, unarchive)"
+        required: false
+        default: "scan"
+      deal_id:
+        description: "ID annuncio (o lista separata da virgole) per delete/archive/unarchive"
+        required: false
+        default: ""
 
 concurrency:
   group: pc-deal-radar
@@ -35,6 +44,8 @@ jobs:
           IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
           IMAP_FOLDER: ${{ secrets.IMAP_FOLDER }}
           DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
+          RADAR_ACTION: ${{ github.event.inputs.action }}
+          RADAR_DEAL_ID: ${{ github.event.inputs.deal_id }}
         run: python -m radar.runner
 
       - name: Commit updated state and dashboard data

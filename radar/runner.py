@@ -212,6 +212,79 @@ def _heartbeat_due(last_run_utc: str | None) -> bool:
         return True
 
 
+def apply_dashboard_action(
+    action: str,
+    raw_deal_ids: str,
+    state: dict[str, Any],
+    manual_leads: list[dict[str, Any]],
+    existing_deals: dict[str, EvaluatedDeal],
+) -> tuple[int, bool]:
+    """Applica delete/archive/unarchive dalla dashboard web su state.json e manual_leads.json.
+
+    Restituisce (numero_modifiche, needs_full_scan).
+    """
+    act = (action or "").strip().lower()
+    if act not in ("delete", "archive", "unarchive"):
+        return 0, False
+    ids = [x.strip() for x in (raw_deal_ids or "").split(",") if x.strip()][:50]
+    if not ids:
+        return 0, False
+
+    deleted_list: list[str] = list(state.get("deleted_ids", []))
+    archived_list: list[str] = list(state.get("archived_ids", []))
+    changed = 0
+    needs_full_scan = False
+    manual_by_id = {m.get("id"): m for m in manual_leads if isinstance(m, dict) and m.get("id")}
+
+    if act == "delete":
+        del_set = set(ids)
+        for did in ids:
+            if did not in deleted_list:
+                deleted_list.append(did)
+                changed += 1
+            if did in archived_list:
+                archived_list.remove(did)
+            if did in existing_deals:
+                del existing_deals[did]
+                changed += 1
+        before_len = len(manual_leads)
+        manual_leads[:] = [m for m in manual_leads if m.get("id") not in del_set]
+        if len(manual_leads) != before_len:
+            changed += before_len - len(manual_leads)
+
+    elif act == "archive":
+        for did in ids:
+            if did in manual_by_id:
+                if manual_by_id[did].get("status") != "archiviato":
+                    manual_by_id[did]["status"] = "archiviato"
+                    changed += 1
+            else:
+                if did not in archived_list:
+                    archived_list.append(did)
+                    changed += 1
+                if did in existing_deals:
+                    existing_deals[did].verdict = "ARCHIVED"
+                    existing_deals[did].status = "archiviato"
+                    changed += 1
+
+    elif act == "unarchive":
+        for did in ids:
+            if did in manual_by_id:
+                if manual_by_id[did].get("status") == "archiviato":
+                    manual_by_id[did]["status"] = "nuovo"
+                    changed += 1
+            if did in archived_list:
+                archived_list.remove(did)
+                changed += 1
+            if did not in manual_by_id:
+                # Per ripristinare score/verdetto originali di un annuncio automatico serve rivalutarlo
+                needs_full_scan = True
+
+    state["deleted_ids"] = list(dict.fromkeys(deleted_list))[-1000:]
+    state["archived_ids"] = list(dict.fromkeys(archived_list))[-1000:]
+    return changed, needs_full_scan
+
+
 def run_radar(
     dry_run: bool = False,
     no_telegram: bool = False,
@@ -237,8 +310,22 @@ def run_radar(
         d["id"]: _deal_from_dict(d) for d in state.get("deals", []) if isinstance(d, dict) and d.get("id")
     }
 
+    # 0. Gestisci eventuale azione diretta dalla dashboard web (delete/archive/unarchive via workflow_dispatch)
+    dash_action = (os.environ.get("RADAR_ACTION") or "").strip().lower()
+    dash_deal_ids = (os.environ.get("RADAR_DEAL_ID") or "").strip()
+    fast_sync_only = False
+    if dash_action in ("delete", "archive", "unarchive") and dash_deal_ids:
+        changed_cnt, needs_full_scan = apply_dashboard_action(
+            dash_action, dash_deal_ids, state, manual_leads, existing_deals
+        )
+        print(f"[Dashboard Sync] Azione={dash_action} | ID={dash_deal_ids} | modifiche={changed_cnt}")
+        if changed_cnt > 0:
+            force_write = True
+        if not needs_full_scan:
+            fast_sync_only = True
+
     # 1. Processa eventuali comandi Telegram (/add, /note, /archive, /del, /status)
-    if not no_telegram and not no_network:
+    if not fast_sync_only and not no_telegram and not no_network:
         manual_leads, cmd_count = process_incoming_commands(
             state=state,
             manual_leads=manual_leads,
@@ -249,11 +336,17 @@ def run_radar(
         if cmd_count:
             print(f"[Telegram] Processati {cmd_count} comandi in ingresso.")
 
-    # 2. Raccogli gli annunci da tutte le sorgenti configurate
+    # 2. Raccogli gli annunci da tutte le sorgenti configurate (saltato in fast_sync_only per risposta in ~4s)
     raw_listings: list[RawListing] = []
     health_reports: list[SourceHealth] = []
 
-    if not no_network:
+    if fast_sync_only:
+        health_reports = [
+            SourceHealth(**h)
+            for h in state.get("source_health", [])
+            if isinstance(h, dict) and h.get("source_id")
+        ]
+    elif not no_network:
         rss_items, rss_health = fetch_rss_sources(sources_cfg)
         raw_listings.extend(rss_items)
         health_reports.extend(rss_health)
@@ -388,17 +481,18 @@ def run_radar(
             if did in deal_statuses:
                 d.status = deal_statuses[did]
 
-    for h in health_reports:
-        if h.source_id == "email_hub":
-            h.matched = sum(v for k, v in matched_by_source.items() if k.startswith("email_"))
-        else:
-            h.matched = matched_by_source.get(h.source_id, 0)
+    if not fast_sync_only:
+        for h in health_reports:
+            if h.source_id == "email_hub":
+                h.matched = sum(v for k, v in matched_by_source.items() if k.startswith("email_"))
+            else:
+                h.matched = matched_by_source.get(h.source_id, 0)
 
     final_deals = deduplicate_deals(_prune_old_deals(existing_deals, max_age_days=21))
 
     # 5. Invia alert push su Telegram per nuovi annunci validi o ribassi >= 5%
     sent_alerts = 0
-    if not no_telegram and not no_network:
+    if not fast_sync_only and not no_telegram and not no_network:
         sent_alerts = send_new_deal_alerts(final_deals, state, rules, dry_run=dry_run)
 
     # 6. Prepara snapshot dashboard e verifica se c'e una variazione sostanziale (evita churn di commit/Pages!)

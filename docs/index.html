@@ -404,6 +404,43 @@
       transition: opacity 0.2s ease;
     }
     .toast.show { opacity: 1; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 460px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .modal-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .modal-card p { margin: 0 0 12px; font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+    .modal-input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+    }
+    .btn.sync-on {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+    }
     .empty {
       text-align: center;
       padding: 36px 16px;
@@ -434,6 +471,8 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
           <button class="btn primary" id="copy-ai-brief-btn" title="Copia l'intero stato live in Markdown per Gemini / Antigravity">🤖 Copia briefing AI</button>
           <a class="btn" href="./brief.html" target="_blank" rel="noopener noreferrer" title="Pagina statica zero-JS leggibile dall'app Gemini e Antigravity Remote">📄 Brief AI</a>
+          <button class="btn" id="trigger-scan-btn" title="Avvia subito una scansione completa su GitHub Actions">🔄 Scansiona ora</button>
+          <button class="btn" id="sync-settings-btn" title="Configura sincronizzazione globale tramite PAT GitHub salvato solo su questo browser">⚙️ Sync: Off</button>
         </div>
       </div>
     </header>
@@ -499,10 +538,23 @@
     <section id="view-sources" class="hidden">
       <div class="panel">
         <h2>🩺 Salute Sorgenti Automatiche</h2>
-        <p class="desc">Scansione ogni 15 min tramite cron-job.org → GitHub Actions (commit/deploy Pages solo se cambiano i dati o heartbeat ogni 2h). Subito, eBay, Idealo, Keepa e Bozze Meta Muse entrano dall'Hub Email IMAP.</p>
+        <p class="desc">Scansione ogni 10 min tramite cron-job.org → GitHub Actions (commit/deploy Pages solo se cambiano i dati o heartbeat ogni 2h). Subito, eBay, Idealo, Keepa e Bozze Meta Muse entrano dall'Hub Email IMAP.</p>
         <div class="health-grid" id="health-grid"></div>
       </div>
     </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="sync-modal">
+    <div class="modal-card">
+      <h3>☁️ Sync Globale Dashboard (GitHub Actions)</h3>
+      <p>Incolla il tuo <strong>Fine-Grained PAT</strong> GitHub (solo permesso <code>Actions: Read and write</code> su <code>pc-deal-radar</code>). Resta salvato <strong>solo nel localStorage di questo dispositivo</strong>, mai nel repository pubblico.</p>
+      <input type="password" id="sync-pat-input" class="modal-input" placeholder="github_pat_..." autocomplete="off" />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+        <button class="btn danger hidden" id="sync-clear-btn">Disattiva Sync</button>
+        <button class="btn" id="sync-cancel-btn">Chiudi</button>
+        <button class="btn primary" id="sync-save-btn">Verifica &amp; Salva</button>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast">Copiato negli appunti!</div>
@@ -535,6 +587,68 @@
     let searchTerm = "";
     let localArchived = new Set(JSON.parse(localStorage.getItem("pc_radar_archived") || "[]"));
     let localDeleted = new Set(JSON.parse(localStorage.getItem("pc_radar_deleted") || "[]"));
+    let localUnarchived = new Set();
+    const GH_OWNER = "DarioSP2";
+    const GH_REPO = "pc-deal-radar";
+    const GH_WORKFLOW = "radar.yml";
+    const getGhPat = () => (localStorage.getItem("pc_radar_gh_pat") || "").trim();
+    const pendingRemote = { delete: new Set(), archive: new Set(), unarchive: new Set() };
+    let pendingRemoteTimer = null;
+
+    function updateSyncButtonUI() {
+      const btn = document.getElementById("sync-settings-btn");
+      if (!btn) return;
+      const active = Boolean(getGhPat());
+      btn.textContent = active ? "☁️ Sync: ON" : "⚙️ Sync: Off";
+      btn.classList.toggle("sync-on", active);
+    }
+
+    async function dispatchGithubWorkflow(action, dealIds) {
+      const pat = getGhPat();
+      if (!pat) return false;
+      const inputs = { action };
+      if (dealIds) inputs.deal_id = dealIds;
+      const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW}/dispatches`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Accept": "application/vnd.github+json",
+          "Authorization": `Bearer ${pat}`,
+          "Content-Type": "application/json",
+          "X-GitHub-Api-Version": "2022-11-28"
+        },
+        body: JSON.stringify({ ref: "main", inputs })
+      });
+      if (!res.ok) {
+        throw new Error(`GitHub HTTP ${res.status}`);
+      }
+      return true;
+    }
+
+    function queueRemoteAction(action, dealId) {
+      if (!getGhPat()) return false;
+      // Rimuove eventuali azioni opposte ancora in coda per lo stesso ID
+      for (const k of ["delete", "archive", "unarchive"]) {
+        if (k !== action) pendingRemote[k].delete(dealId);
+      }
+      pendingRemote[action].add(dealId);
+      if (pendingRemoteTimer) clearTimeout(pendingRemoteTimer);
+      pendingRemoteTimer = setTimeout(async () => {
+        pendingRemoteTimer = null;
+        for (const act of ["delete", "archive", "unarchive"]) {
+          if (!pendingRemote[act].size) continue;
+          const ids = [...pendingRemote[act]];
+          pendingRemote[act].clear();
+          try {
+            await dispatchGithubWorkflow(act, ids.join(","));
+            showToast(`☁️ Sync GitHub (${act}: ${ids.length}) inviato — globale tra ~30s`);
+          } catch (err) {
+            showToast(`⚠️ Errore Sync GitHub (${err.message}): controlla il PAT`);
+          }
+        }
+      }, 1200);
+      return true;
+    }
 
     const VERDICT_ORDER = {
       HOT_5080: 0, HOT_5070TI: 1, AFFARONE_4080S: 2, WATCH_5070TI: 3, HOT_HYBRID: 4, CHECK_NO_PRICE: 5, SUSPECT_SCAM: 6, ARCHIVED: 9
@@ -556,7 +670,7 @@
       return (DATA.deals || [])
         .filter(d => !localDeleted.has(d.id))
         .map(d => {
-          const isArch = d.verdict === "ARCHIVED" || localArchived.has(d.id);
+          const isArch = !localUnarchived.has(d.id) && (d.verdict === "ARCHIVED" || localArchived.has(d.id));
           return isArch ? { ...d, _effectiveArchived: true } : { ...d, _effectiveArchived: false };
         });
     }
@@ -676,11 +790,31 @@
 
     function renderLocalActionsBar() {
       const bar = document.getElementById("local-actions-bar");
+      const syncOn = Boolean(getGhPat());
+      const serverIds = new Set((DATA?.deals || []).map(d => d.id));
+      const unsyncedDeletes = [...localDeleted].filter(id => serverIds.has(id));
       const hiddenCount = localDeleted.size;
+      const msg = syncOn
+        ? `☁️ <strong>Sync GitHub attivo:</strong> Archivia / Elimina si sincronizzano in ~30s su tutti i dispositivi, su <code>brief.md</code> e sul calcolatore.`
+        : `💡 <strong>Archivia / Elimina</strong> agiscono solo su questo dispositivo. Attiva <strong>⚙️ Sync</strong> in alto (col tuo PAT GitHub) per sincronizzare tutti i dispositivi.`;
       bar.innerHTML = `
-        <span>💡 <strong>Archivia / Elimina</strong> agiscono subito su questo dispositivo. Per rimuovere in modo permanente su tutti i dispositivi invia <code>/del &lt;id&gt;</code> al tuo bot Telegram.</span>
-        ${hiddenCount ? `<button class="btn subtle" id="restore-deleted-btn">↺ Ripristina ${hiddenCount} eliminati</button>` : ""}
+        <span>${msg}</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${syncOn && unsyncedDeletes.length ? `<button class="btn primary" id="push-local-deletes-btn">☁️ Sincronizza ${unsyncedDeletes.length} eliminati locali</button>` : ""}
+          ${hiddenCount ? `<button class="btn subtle" id="restore-deleted-btn">↺ Ripristina ${hiddenCount} eliminati locali</button>` : ""}
+        </div>
       `;
+      const pushBtn = document.getElementById("push-local-deletes-btn");
+      if (pushBtn) {
+        pushBtn.addEventListener("click", async () => {
+          try {
+            await dispatchGithubWorkflow("delete", unsyncedDeletes.join(","));
+            showToast(`☁️ Inviati ${unsyncedDeletes.length} eliminati a GitHub (~30s)`);
+          } catch (err) {
+            showToast(`⚠️ Errore Sync (${err.message})`);
+          }
+        });
+      }
       const btn = document.getElementById("restore-deleted-btn");
       if (btn) {
         btn.addEventListener("click", () => {
@@ -714,7 +848,7 @@
       }
 
       if (!filtered.length) {
-        list.innerHTML = bannerHtml + `<div class="empty">Nessun annuncio in questa vista.<br><small>Il radar scansiona automaticamente ogni 15 minuti e ti avvisa su Telegram appena esce un match.</small></div>`;
+        list.innerHTML = bannerHtml + `<div class="empty">Nessun annuncio in questa vista.<br><small>Il radar scansiona automaticamente ogni 10 minuti e ti avvisa su Telegram appena esce un match.</small></div>`;
         const jb = document.getElementById("jump-hot-parts");
         if (jb) jb.addEventListener("click", () => { currentFilter = "parts"; renderAllRadar(); });
         return;
@@ -740,7 +874,7 @@
         const negoTarget = d.category === "pc_4080super" ? "2.000–2.050 €" : "2.350–2.400 €";
         const negoMsg = `Ciao, il PC mi interessa molto per ritiro a mano senza spedizione. Considerando i prezzi attuali dei nuovi preassemblati UE con garanzia 2 anni e l'upgrade SSD/adattatore, riusciremmo a chiudere intorno a ${negoTarget} con pagamento immediato sul posto dopo verifica?`;
 
-        const canUnarchive = d._effectiveArchived && localArchived.has(d.id) && d.verdict !== "ARCHIVED";
+        const canUnarchive = d._effectiveArchived && (Boolean(getGhPat()) || (localArchived.has(d.id) && d.verdict !== "ARCHIVED"));
 
         return `
           <article class="card verdict-${esc(displayVerdict)}">
@@ -792,27 +926,44 @@
       });
       list.querySelectorAll(".archive-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          localArchived.add(btn.dataset.id);
+          const id = btn.dataset.id;
+          localUnarchived.delete(id);
+          localArchived.add(id);
           saveLocalState();
           renderAllRadar();
-          showToast("Spostato in 🗄️ Archivio");
+          if (queueRemoteAction("archive", id)) {
+            showToast("🗄️ Archiviato — invio Sync a GitHub…");
+          } else {
+            showToast("Spostato in 🗄️ Archivio (solo locale)");
+          }
         });
       });
       list.querySelectorAll(".unarchive-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          localArchived.delete(btn.dataset.id);
+          const id = btn.dataset.id;
+          localArchived.delete(id);
+          localUnarchived.add(id);
           saveLocalState();
           renderAllRadar();
-          showToast("Ripristinato tra gli annunci attivi");
+          if (queueRemoteAction("unarchive", id)) {
+            showToast("↩️ Ripristino inviato a GitHub…");
+          } else {
+            showToast("Ripristinato tra gli annunci attivi");
+          }
         });
       });
       list.querySelectorAll(".delete-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          localDeleted.add(btn.dataset.id);
-          localArchived.delete(btn.dataset.id);
+          const id = btn.dataset.id;
+          localDeleted.add(id);
+          localArchived.delete(id);
           saveLocalState();
           renderAllRadar();
-          showToast("Annuncio eliminato dalla vista");
+          if (queueRemoteAction("delete", id)) {
+            showToast("🗑️ Eliminato — invio Sync a GitHub…");
+          } else {
+            showToast("Annuncio eliminato (solo locale)");
+          }
         });
       });
     }
@@ -900,6 +1051,17 @@
         document.getElementById("live-pill").innerHTML = `<span class="dot ${hasErr ? 'warn' : ''}"></span> ${hasErr ? 'Attivo (avvisi sorgenti)' : 'Radar Attivo 24/7'}`;
         const sortSel = document.getElementById("sort-select");
         sortSel.value = currentSort;
+        // Pulisce da localDeleted gli ID gia rimossi definitivamente lato server
+        const currentIds = new Set((DATA.deals || []).map(d => d.id));
+        let cleanedLocal = false;
+        for (const id of [...localDeleted]) {
+          if (!currentIds.has(id)) {
+            localDeleted.delete(id);
+            cleanedLocal = true;
+          }
+        }
+        if (cleanedLocal) saveLocalState();
+        updateSyncButtonUI();
         renderAllRadar();
         renderHybrid();
         renderChecklist();
@@ -973,6 +1135,66 @@
       const txt = buildAiBriefText();
       if (!txt) return showToast("Dati non ancora caricati");
       copyText(txt, "Briefing AI copiato! Incollalo su Gemini o Antigravity");
+    });
+
+    function openSyncModal() {
+      const modal = document.getElementById("sync-modal");
+      const inp = document.getElementById("sync-pat-input");
+      const clr = document.getElementById("sync-clear-btn");
+      const existing = getGhPat();
+      inp.value = existing;
+      clr.classList.toggle("hidden", !existing);
+      modal.classList.remove("hidden");
+      inp.focus();
+    }
+
+    document.getElementById("sync-settings-btn").addEventListener("click", openSyncModal);
+    document.getElementById("sync-cancel-btn").addEventListener("click", () => {
+      document.getElementById("sync-modal").classList.add("hidden");
+    });
+    document.getElementById("sync-modal").addEventListener("click", (e) => {
+      if (e.target.id === "sync-modal") e.target.classList.add("hidden");
+    });
+    document.getElementById("sync-clear-btn").addEventListener("click", () => {
+      localStorage.removeItem("pc_radar_gh_pat");
+      updateSyncButtonUI();
+      renderLocalActionsBar();
+      document.getElementById("sync-modal").classList.add("hidden");
+      showToast("Sync GitHub disattivato su questo dispositivo");
+    });
+    document.getElementById("sync-save-btn").addEventListener("click", async () => {
+      const val = document.getElementById("sync-pat-input").value.trim();
+      if (!val) return showToast("Incolla un Fine-Grained PAT valido");
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW}`, {
+          headers: {
+            "Accept": "application/vnd.github+json",
+            "Authorization": `Bearer ${val}`,
+            "X-GitHub-Api-Version": "2022-11-28"
+          }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        localStorage.setItem("pc_radar_gh_pat", val);
+        updateSyncButtonUI();
+        renderAllRadar();
+        document.getElementById("sync-modal").classList.add("hidden");
+        showToast("☁️ Sync GitHub verificato e attivo!");
+      } catch (err) {
+        showToast(`⚠️ Token non valido o senza permessi Actions (${err.message})`);
+      }
+    });
+    document.getElementById("trigger-scan-btn").addEventListener("click", async () => {
+      if (!getGhPat()) {
+        openSyncModal();
+        showToast("Attiva prima ⚙️ Sync col tuo PAT GitHub");
+        return;
+      }
+      try {
+        await dispatchGithubWorkflow("scan", "");
+        showToast("🔄 Scansione avviata su GitHub Actions (~30–45s)");
+      } catch (err) {
+        showToast(`⚠️ Errore avvio scansione (${err.message})`);
+      }
     });
 
     document.getElementById("reset-check").addEventListener("click", () => {
