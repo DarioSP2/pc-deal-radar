@@ -105,7 +105,15 @@
     "email_muse-584ab1bea893": "2026-12-27T22:19:58.587914+00:00",
     "tg_justtrackit-63c9169349bb": "2026-12-27T23:01:48.725129+00:00",
     "tg_justtrackit-49d2ea06b9b2": "2026-12-28T00:48:59.091614+00:00",
-    "email_subito-0b844bc09202": "2026-12-28T00:48:59.091614+00:00"
+    "email_subito-0b844bc09202": "2026-12-28T00:48:59.091614+00:00",
+    "manual-2617125aefb3": "2026-12-28T01:45:47.248368+00:00",
+    "manual-d27a296fae3f": "2026-12-28T01:45:47.248368+00:00",
+    "manual-3f162d863448": "2026-12-28T01:45:47.248368+00:00",
+    "manual-47ebb5820fd3": "2026-12-28T01:45:47.248368+00:00",
+    "manual-e6c392ee6fd4": "2026-12-28T01:45:47.248368+00:00",
+    "manual-e2dc107409e7": "2026-12-28T01:45:47.248368+00:00",
+    "manual-1ed28a61932b": "2026-12-28T01:45:47.248368+00:00",
+    "manual-c4733cbca51b": "2026-12-28T01:45:47.248368+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -114,8 +122,8 @@
     "tg_justtrackit-c0b61eabf067",
     "tg_justtrackit-c5494ef942b1"
   ],
-  "telegram_offset": 790181156,
-  "last_run_utc": "2026-12-28T01:31:12.763540+00:00",
+  "telegram_offset": 790181157,
+  "last_run_utc": "2026-12-28T01:45:47.248368+00:00",
   "deals": [
     {
       "id": "lead-bologna-5070ti",
@@ -216,6 +224,92 @@
       "notes": "Fatture 2025. Contattato il 22/12 con offerta a 2.200 €, nessuna risposta. Breve follow-up il 2–3 gennaio a 2.200–2.250 € max (il 7700 non è X3D, serve margine per futuro upgrade CPU)."
     },
     {
+      "id": "manual-c4733cbca51b",
+      "title": "SSD: Kingston FURY Renegade PCIe 4.0 NVMe M.2 – 2 TB",
+      "url": "https://www.facebook.com/marketplace/",
+      "source": "Facebook Marketplace (via Bot/Muse)",
+      "source_id": "manual",
+      "category": "ssd_2tb_pcie4",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 49,
+      "price": null,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "—",
+      "cpu": "",
+      "ram": "",
+      "storage": "2TB NVMe",
+      "psu": "",
+      "reasons": [
+        "Storage adeguato (2TB NVMe)"
+      ],
+      "warnings": [
+        "Prezzo non rilevato automaticamente: apri l'annuncio"
+      ],
+      "target_price_hint": "",
+      "published_at": "2026-12-28T01:45:42.989352+00:00",
+      "first_seen_at": "2026-12-28T01:45:47.275309+00:00",
+      "is_manual": true,
+      "status": "nuovo",
+      "notes": "Aggiunto da Telegram"
+    },
+    {
+      "id": "manual-e6c392ee6fd4",
+      "title": "RAM: Corsair Vengeance RGB DDR5 – 32 GB (2×16 GB) – 6000 MHz",
+      "url": "https://www.facebook.com/marketplace/",
+      "source": "Facebook Marketplace (via Bot/Muse)",
+      "source_id": "manual",
+      "category": "ram_ddr5_32gb",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 48,
+      "price": null,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "—",
+      "cpu": "",
+      "ram": "32GB DDR5 6000",
+      "storage": "",
+      "psu": "",
+      "reasons": [],
+      "warnings": [
+        "Prezzo non rilevato automaticamente: apri l'annuncio"
+      ],
+      "target_price_hint": "",
+      "published_at": "2026-12-28T01:45:42.987658+00:00",
+      "first_seen_at": "2026-12-28T01:45:47.273822+00:00",
+      "is_manual": true,
+      "status": "nuovo",
+      "notes": "Aggiunto da Telegram"
+    },
+    {
+      "id": "manual-47ebb5820fd3",
+      "title": "GPU: MSI GeForce RTX 5070 Ti Shadow 3X OC",
+      "url": "https://www.facebook.com/marketplace/",
+      "source": "Facebook Marketplace (via Bot/Muse)",
+      "source_id": "manual",
+      "category": "gpu_5070ti",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 45,
+      "price": null,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "reasons": [],
+      "warnings": [
+        "Prezzo non rilevato automaticamente: apri l'annuncio"
+      ],
+      "target_price_hint": "",
+      "published_at": "2026-12-28T01:45:42.987345+00:00",
+      "first_seen_at": "2026-12-28T01:45:47.273550+00:00",
+      "is_manual": true,
+      "status": "nuovo",
+      "notes": "Aggiunto da Telegram"
+    },
+    {
       "id": "lead-bologna-4070tis-arch",
       "title": "PC Bologna MSI White — Ryzen 7 7800X3D + RTX 4070 Ti Super 16GB + 32GB CL30",
       "url": "https://www.facebook.com/marketplace/",
@@ -310,7 +404,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:31:10.428590+00:00"
+      "checked_at": "2026-12-28T01:45:43.392849+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -319,16 +413,16 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:31:10.428590+00:00"
+      "checked_at": "2026-12-28T01:45:43.392849+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
       "name": "DrivingItalia Mercatino Sim-Racing",
-      "status": "error",
-      "fetched": 0,
+      "status": "ok",
+      "fetched": 3,
       "matched": 0,
-      "message": "ParseError: mismatched tag: line 93, column 2",
-      "checked_at": "2026-12-28T01:31:10.428590+00:00"
+      "message": "3 thread letti",
+      "checked_at": "2026-12-28T01:45:43.392849+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -337,7 +431,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:31:11.140287+00:00"
+      "checked_at": "2026-12-28T01:45:44.848119+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -346,7 +440,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:31:11.140287+00:00"
+      "checked_at": "2026-12-28T01:45:44.848119+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -355,7 +449,7 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T01:31:11.140307+00:00"
+      "checked_at": "2026-12-28T01:45:44.848141+00:00"
     },
     {
       "source_id": "email_hub",
@@ -364,7 +458,7 @@
       "fetched": 3,
       "matched": 2,
       "message": "2 email da PC-Radar + 1 bozze Muse → 3 voci",
-      "checked_at": "2026-12-28T01:31:11.688917+00:00"
+      "checked_at": "2026-12-28T01:45:45.686229+00:00"
     }
   ],
   "notified_signatures": [
