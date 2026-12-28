@@ -72,7 +72,8 @@ RE_NVME = re.compile(
     r"\b(?:nvme|m\.?2|pcie\s*[45](?:\.0)?|gen\s*[45]|nm790|sn850x|sn770|sn580|kc3000|990\s*pro|980\s*pro|p3\s*plus|p310|nv3|exceria|t500|fury\s*renegade)\b",
     re.IGNORECASE,
 )
-RE_PCIE5_SSD = re.compile(r"\b(?:pcie\s*5(?:\.0)?|gen\s*5|nm1090|t700|t705|mp700)\b", re.IGNORECASE)
+# Evita "pcie5" senza ".0" per non confondere PSU "MSI MPG A850G PCIE5" con SSD PCIe 5.0!
+RE_PCIE5_SSD = re.compile(r"\b(?:pcie\s*5\.0|gen\s*5|nm1090|t700|t705|mp700|9100\s*pro)\b", re.IGNORECASE)
 RE_SATA_HDD = re.compile(r"\b(?:hdd|hard\s*disk|sata|2\.5\"|esterno|external|usb\s*3)\b", re.IGNORECASE)
 
 RE_PSU = re.compile(r"\b(750|850|1000|1200)\s*w\b|rm850|a850gl|atx\s*3\.[01]|12v-?2x6", re.IGNORECASE)
@@ -283,8 +284,11 @@ def detect_location(text: str, location_hint: str, rules: dict[str, Any]) -> tup
     region_by_tag = {
         "bo": "Area Bologna",
         "mo": "Area Bologna/Modena",
+        "fe": "Area Bologna/Ferrara",
         "sv": "Savona/Liguria",
         "ge": "Genova/Liguria",
+        "po": "Prato (~55 min da BO)",
+        "fi": "Firenze Nord (~1h da BO)",
         "mi": "Area Milano (Fascia 2)",
         "mb": "Area Milano/Monza (Fascia 2)",
         "al": "Basso Piemonte (Fascia 2)",
@@ -442,23 +446,42 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
 
     budget = rules["budget"]
     core_2tb = int(budget["reference_core_2tb"])
+    net_cap = int(budget["net_pc_cap"])  # 2.415 € (cap netto solo PC, escluso adattatore PSVR2 85 €)
     thresholds = rules["thresholds"][category]
     scam_below = thresholds["scam_below"]
     hot_max = thresholds["hot_max"]
     watch_max = thresholds["watch_max"]
 
-    # Fascia 2 (Milano / Basso Piemonte): soglie leggermente piu strette per PC completi non manuali
+    # Fascia 2 (Milano / Basso Piemonte / Prato): soglia PC leggermente piu stretta su annunci automatici
     if local_tier == 2 and not listing.is_manual:
         if category in ("pc_5070ti", "pc_5080"):
-            watch_max = min(watch_max, 2550)
+            watch_max = min(watch_max, 2600 if "prato" in location.lower() else 2550)
         elif category == "pc_4080super":
             watch_max = min(watch_max, 2050)
 
+    is_pc_cat = category in ("pc_5080", "pc_5070ti", "pc_4080super")
     reasons: list[str] = []
     warnings: list[str] = []
     verdict = ""
     score = 50
     target_hint = ""
+    effective_price: float | None = price
+    discount_pct: int | None = None
+
+    # --- Calcolo TCO effettivo per PC completi (prezzo reale chiavi in mano) ---
+    tco_parts: list[str] = []
+    if is_pc_cat and price is not None:
+        tco = price
+        if "1TB" in storage:
+            tco += 150
+            tco_parts.append("+150 € 2° SSD")
+        if cpu and "X3D" not in cpu:
+            tco += 150
+            tco_parts.append("+150 € upgrade X3D")
+        if "16GB" in ram:
+            tco += 250
+            tco_parts.append("+250 € upgrade 32GB")
+        effective_price = round(tco, 2)
 
     if price is None:
         if category in ("pc_5080", "gpu_5080", "pc_5070ti", "gpu_5070ti", "am5_bundle") or listing.is_manual:
@@ -481,95 +504,126 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
     elif price > watch_max and not listing.is_manual:
         return None
     else:
-        if category == "pc_5080":
-            verdict = "HOT_5080"
-            score = 94 if price <= hot_max else 84
-            reasons.append(f"UNICORNO PC completo RTX 5080 ({price:.0f} € ≤ {watch_max} €)")
-            target_hint = "Verifica subito: 5080 entro budget è un'occasione rarissima!"
-        elif category == "gpu_5080":
-            verdict = "HOT_5080"
-            score = 90 if price <= hot_max else 80
-            reasons.append(f"UNICORNO RTX 5080 singola ({price:.0f} € ≤ {watch_max} €)")
-            target_hint = f"Con blocco AM5 usato (~650 €) → totale ~{int(price + 1150)} €"
-        elif category == "pc_5070ti":
-            if price <= hot_max:
-                verdict = "HOT_5070TI"
-                score = 88
-                reasons.append(f"PC completo RTX 5070 Ti entro budget ({price:.0f} € ≤ {hot_max} €)")
-                target_hint = f"Chiudi subito se ok al test (max {min(int(price), budget['net_pc_cap'])} €)"
+        assert effective_price is not None
+        if category in ("pc_5080", "pc_5070ti"):
+            # Scala calibrata sul TCO rispetto al cap netto 2.415 €:
+            # 90-100 riservati SOLO a veri affari gia pronti (TCO <= 2.415 €); trattabili in fascia 68-85!
+            is_5080 = category == "pc_5080"
+            if effective_price <= net_cap:
+                verdict = "HOT_5080" if is_5080 else "HOT_5070TI"
+                score = 88 + min(8, round((net_cap - effective_price) / 45)) + (4 if is_5080 else 0)
+                reasons.append(f"TCO pronto sotto cap netto ({effective_price:.0f} € ≤ {net_cap} €)")
             else:
-                verdict = "WATCH_5070TI"
-                score = 72
-                reasons.append(f"PC RTX 5070 Ti trattabile ({price:.0f} €, margine -{int(price - 2400)} €)")
-                target_hint = "Trattativa target: 2.300 – 2.415 €"
-        elif category == "gpu_5070ti":
-            if price <= hot_max:
-                verdict = "HOT_5070TI"
-                score = 86
-                reasons.append(f"RTX 5070 Ti singola a prezzo ottimo ({price:.0f} € ≤ {hot_max} €)")
-                target_hint = f"Con blocco AM5 usato (~650 €) → totale ~{int(price + 1150)} € (tutto nuovo ~{int(price + core_2tb)} €)"
+                verdict = "HOT_5080" if is_5080 else "WATCH_5070TI"
+                score = max(62, round(84 - (effective_price - net_cap) / 28)) + (5 if is_5080 else 0)
+                delta = int(effective_price - net_cap)
+                if tco_parts:
+                    reasons.append(f"TCO stimato {effective_price:.0f} € ({', '.join(tco_parts)}) — +{delta} € sul cap netto {net_cap} €")
+                else:
+                    reasons.append(f"PC completo 2TB trattabile — +{delta} € sul cap netto {net_cap} €")
+
+            # Target di trattativa dinamico (coerente con CPU e storage!)
+            t_high = 2450 if ("9800X3D" in cpu or is_5080) else net_cap
+            if "1TB" in storage:
+                t_high -= 100
+            if cpu and "X3D" not in cpu:
+                t_high -= 165
+            t_low = max(1950, t_high - 100)
+            if effective_price <= net_cap:
+                target_hint = f"Già entro cap netto ({net_cap} €): chiudi subito se supera il test!"
             else:
-                verdict = "WATCH_5070TI"
-                score = 70
-                reasons.append(f"RTX 5070 Ti singola in fascia utile per build ibrida ({price:.0f} €)")
-                target_hint = "Conviene SOLO con blocco AM5 usato (target GPU ≤ 1.320 €)"
+                extra_note = " (lascia margine upgrade X3D)" if (cpu and "X3D" not in cpu) else ""
+                target_hint = f"Target trattativa: {t_low:,} – {t_high:,} €{extra_note}".replace(",", ".")
+
         elif category == "pc_4080super":
             verdict = "AFFARONE_4080S"
-            score = 84 if price <= hot_max else 76
-            reasons.append(f"Eccezione 4080 Super AFFARONE ({price:.0f} € ≤ {watch_max} €)")
-            target_hint = "Target chiusura affarone: ≤ 2.050 €"
-        elif category == "gpu_4080super":
-            verdict = "AFFARONE_4080S"
-            score = 82 if price <= hot_max else 74
-            reasons.append(f"RTX 4080 Super singola AFFARONE ({price:.0f} € ≤ {watch_max} €)")
-            target_hint = f"Con blocco AM5 usato (~650 €) → totale ~{int(price + 1150)} € (tutto nuovo ~{int(price + core_2tb)} €)"
-        else:
-            verdict = "HOT_HYBRID"
-            score = 78 if price <= hot_max else 66
-            label_map = {
-                "am5_bundle": "Blocco AM5 per build ibrida",
-                "ram_ddr5_32gb": "RAM 32GB DDR5-6000 sotto picco mercato (nuovo 523 €)",
-                "ssd_2tb_pcie4": "SSD 2TB NVMe PCIe 4.0 a prezzo conveniente (nuovo 288 €)",
-            }
-            reasons.append(f"{label_map[category]} ({price:.0f} €)")
-            target_hint = f"Target ibrido: ≤ {hot_max} €"
+            if effective_price <= 2050:
+                score = 88 + min(6, round((2050 - effective_price) / 40))
+            else:
+                score = max(68, round(84 - (effective_price - 2050) / 25))
+            reasons.append(f"Eccezione 4080 Super AFFARONE (TCO {effective_price:.0f} € vs cap netto {net_cap} €)")
+            target_hint = "Target chiusura affarone: ≤ 2.000 – 2.050 €"
 
-    # --- Bonus e penalita tecniche specifiche per VR sim-racing ---
+        else:
+            # Scala separata per GPU singole & componenti ibridi: basata sullo SCONTO % reale vs nuovo dic 2026!
+            market_baselines = {
+                "gpu_5080": 1800.0,
+                "gpu_5070ti": 1596.0,
+                "gpu_4080super": 1300.0,
+                "am5_bundle": 970.0,
+                "ram_ddr5_32gb": 523.0,
+                "ssd_2tb_pcie4": 288.0,
+            }
+            base_mkt = market_baselines[category]
+            discount_pct = max(0, min(75, round((1.0 - price / base_mkt) * 100)))
+            score = max(55, min(95, round(46 + discount_pct * 1.0)))
+
+            if category == "gpu_5080":
+                verdict = "HOT_5080"
+                reasons.append(f"UNICORNO RTX 5080 singola (-{discount_pct}% vs ~1.800 €)")
+                target_hint = f"Con blocco AM5 usato (~650 €) → totale ~{int(price + 1150)} €"
+            elif category == "gpu_5070ti":
+                verdict = "HOT_5070TI" if price <= hot_max else "WATCH_5070TI"
+                reasons.append(f"RTX 5070 Ti singola (-{discount_pct}% vs nuovo 1.596 €)")
+                target_hint = f"Con blocco AM5 usato (~650 €) → totale ~{int(price + 1150)} € (tutto nuovo ~{int(price + core_2tb)} €)"
+            elif category == "gpu_4080super":
+                verdict = "AFFARONE_4080S"
+                reasons.append(f"RTX 4080 Super singola AFFARONE (-{discount_pct}% vs ~1.300 €)")
+                target_hint = f"Con blocco AM5 usato (~650 €) → totale ~{int(price + 1150)} €"
+            else:
+                verdict = "HOT_HYBRID"
+                label_map = {
+                    "am5_bundle": f"Blocco AM5 usato (-{discount_pct}% vs ~970 € nuovi)",
+                    "ram_ddr5_32gb": f"RAM 32GB DDR5-6000 (-{discount_pct}% vs 523 € su Idealo)",
+                    "ssd_2tb_pcie4": f"SSD 2TB NVMe PCIe 4.0 (-{discount_pct}% vs 288 € su Idealo)",
+                }
+                reasons.append(f"{label_map[category]} ({price:.0f} €)")
+                target_hint = f"Target ibrido: ≤ {hot_max} €"
+
+    # --- Bonus/penalita calibrati (pesi contenuti: la provincia non sovrasta mai l'hardware!) ---
     if local_tier == 1:
-        score += 10
-        reasons.append(f"Ritiro comodo (Fascia 1 SV/GE · BO): {location}")
+        score += 5
+        reasons.append(f"Ritiro comodo (Fascia 1 ≤45 min): {location}")
     elif local_tier == 2:
-        score += 6
-        reasons.append(f"Ritiro possibile (Fascia 2 MI/Piemonte): {location}")
+        score += 3
+        reasons.append(f"Ritiro raggiungibile (Fascia 2 ~1h): {location}")
 
     if "9800X3D" in cpu:
-        score += 8
+        score += 4
         reasons.append("CPU top: Ryzen 7 9800X3D")
     elif "7800X3D" in cpu:
-        score += 6
+        score += 2
         reasons.append("CPU ideale VR/sim: Ryzen 7 7800X3D")
-    elif category in ("pc_5080", "pc_5070ti", "pc_4080super") and cpu and "X3D" not in cpu:
-        score -= 8
-        warnings.append(f"CPU non-X3D ({cpu}): lasciare margine per eventuale upgrade X3D")
+    elif is_pc_cat and cpu and "X3D" not in cpu:
+        warnings.append(f"CPU non-X3D ({cpu}): +150 € inclusi nel TCO per eventuale upgrade X3D")
 
     if "2TB" in storage or "4TB" in storage:
-        score += 4
-        reasons.append(f"Storage adeguato ({storage})")
-    elif category in ("pc_5080", "pc_5070ti", "pc_4080super") and "1TB" in storage:
-        warnings.append("Solo 1TB SSD: calcolare 100–200 € per futura espansione")
+        score += 2
+        reasons.append(f"Storage pronto ({storage})")
+    elif is_pc_cat and "1TB" in storage:
+        warnings.append("Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe")
+    elif is_pc_cat and not storage:
+        score -= 3
+        warnings.append("Capacità SSD non specificata (-3 pt incertezza)")
 
-    if "32GB" in ram or "64GB" in ram:
-        score += 3
-    elif category in ("pc_5080", "pc_5070ti", "pc_4080super") and "16GB" in ram:
-        score -= 10
-        warnings.append("Solo 16GB RAM: insufficiente per BeamNG/VR, serve upgrade")
+    if is_pc_cat:
+        if "16GB" in ram:
+            score -= 6
+            warnings.append("Solo 16GB RAM: +250 € inclusi nel TCO per upgrade a 32GB")
+        elif not ram or "da confermare" in ram:
+            score -= 5
+            warnings.append("Capacità RAM da confermare (-5 pt incertezza)")
 
     if RE_FATTURA.search(full_text):
-        score += 4
+        score += 2
         reasons.append("Menziona fattura/garanzia")
 
     if category == "ssd_2tb_pcie4" and RE_PCIE5_SSD.search(full_text):
         reasons.append("PCIe 5.0 a prezzo da PCIe 4.0!")
+
+    # Per PC trattabili (TCO > cap netto), cap massimo a 87 così 90-100 resta riservato ai veri affari pronti!
+    if is_pc_cat and effective_price is not None and effective_price > net_cap and verdict != "HOT_5080":
+        score = min(87, score)
 
     score = max(0, min(100, score))
 
@@ -583,6 +637,8 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
         verdict=verdict,
         score=score,
         price=price,
+        effective_price=effective_price,
+        discount_pct=discount_pct,
         location=location,
         is_local=is_local,
         gpu=gpu_target or ("—" if category in ("am5_bundle", "ram_ddr5_32gb", "ssd_2tb_pcie4") else ""),

@@ -57,6 +57,8 @@ def _deal_from_dict(d: dict[str, Any]) -> EvaluatedDeal:
         verdict=d["verdict"],
         score=int(d.get("score", 0)),
         price=d.get("price"),
+        effective_price=d.get("effective_price"),
+        discount_pct=d.get("discount_pct"),
         location=d.get("location", ""),
         is_local=bool(d.get("is_local", False)),
         gpu=d.get("gpu", ""),
@@ -91,15 +93,22 @@ def _prune_old_deals(deals_by_id: dict[str, EvaluatedDeal], max_age_days: int = 
     return kept
 
 
+def _normalize_city(location: str) -> str:
+    """Estrae la citta principale in minuscolo (es. 'Bologna (BO)' -> 'bologna')."""
+    base = location.split("(")[0].strip().lower()
+    base = base.replace("area ", "").split("/")[0].strip()
+    return base
+
+
 def deduplicate_deals(deals: list[EvaluatedDeal]) -> list[EvaluatedDeal]:
-    """Collassa duplicati cross-link (es. 2 shortlink @JustTrackIt per stessa RAM+prezzo o stesso URL FB)."""
-    # Ordina in modo da preferire piste manuali > score piu alto > visto prima
+    """Collassa duplicati cross-link (shortlink @JustTrackIt, URL FB canonici, o stesso PC città+GPU+prezzo ±50 €)."""
     ordered = sorted(
         deals,
         key=lambda d: (0 if d.is_manual else 1, -d.score, d.first_seen_at or ""),
     )
     seen_fb_urls: set[str] = set()
     seen_sigs: set[str] = set()
+    kept_pcs: list[EvaluatedDeal] = []
     result: list[EvaluatedDeal] = []
 
     for d in ordered:
@@ -117,6 +126,27 @@ def deduplicate_deals(deals: list[EvaluatedDeal]) -> list[EvaluatedDeal]:
             if sig in seen_sigs:
                 continue
             seen_sigs.add(sig)
+
+        # Deduplicazione cross-source per PC completi: stessa citta + stessa GPU + prezzo entro ±50 €
+        if d.category in ("pc_5080", "pc_5070ti", "pc_4080super") and d.price is not None:
+            city = _normalize_city(d.location)
+            duplicate_of: EvaluatedDeal | None = None
+            if city and city not in ("italia", "ue", "italia / ue"):
+                for prev in kept_pcs:
+                    if (
+                        prev.gpu == d.gpu
+                        and _normalize_city(prev.location) == city
+                        and prev.price is not None
+                        and abs(prev.price - d.price) <= 50
+                    ):
+                        duplicate_of = prev
+                        break
+            if duplicate_of is not None:
+                # Se il duplicato ha un URL piu specifico (es. /marketplace/item/...) lo trasferiamo sulla card principale
+                if duplicate_of.url.rstrip("/").endswith("facebook.com/marketplace") and "/marketplace/item/" in c_url:
+                    duplicate_of.url = c_url
+                continue
+            kept_pcs.append(d)
 
         result.append(d)
     return result

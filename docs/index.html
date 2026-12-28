@@ -507,7 +507,7 @@
     };
 
     let DATA = null;
-    let currentFilter = "active";
+    let currentFilter = "pcs";
     let currentSort = localStorage.getItem("pc_radar_sort") || "score_desc";
     let searchTerm = "";
     let localArchived = new Set(JSON.parse(localStorage.getItem("pc_radar_archived") || "[]"));
@@ -540,8 +540,12 @@
 
     function computeLiveCounts(deals) {
       const active = deals.filter(d => !d._effectiveArchived);
+      const isPc = (d) => ["pc_5080", "pc_5070ti", "pc_4080super"].includes(d.category);
+      const isPart = (d) => ["gpu_5080", "gpu_5070ti", "gpu_4080super", "am5_bundle", "ram_ddr5_32gb", "ssd_2tb_pcie4"].includes(d.category);
       return {
         active_total: active.length,
+        pcs: active.filter(isPc).length,
+        parts: active.filter(isPart).length,
         hot_5070ti: active.filter(d => d.verdict === "HOT_5070TI" || d.verdict === "HOT_5080").length,
         watch_5070ti: active.filter(d => d.verdict === "WATCH_5070TI").length,
         affarone_4080s: active.filter(d => d.verdict === "AFFARONE_4080S").length,
@@ -586,11 +590,12 @@
 
     function renderFilters(c) {
       const defs = [
+        ["pcs", `🖥️ PC Completi (${c.pcs})`],
+        ["parts", `🧩 GPU & Ibrido (${c.parts})`],
         ["active", `Tutti (${c.active_total})`],
-        ["5070ti", `🔥 5070 Ti (${c.hot_5070ti + c.watch_5070ti})`],
-        ["4080s", `💎 4080S Affarone (${c.affarone_4080s})`],
-        ["hybrid", `🧩 Ibrido AM5 (${c.hybrid})`],
-        ["local", `📍 SV/GE · BO · MI (${c.local})`],
+        ["5070ti", `🔥 5070 Ti / 5080 (${c.hot_5070ti + c.watch_5070ti})`],
+        ["4080s", `💎 4080S (${c.affarone_4080s})`],
+        ["local", `📍 Zone ritiro (${c.local})`],
         ["manual", `📌 Mie Piste (${c.manual})`],
         ["suspect", `⚠️ Sospetti (${c.suspect})`],
         ["archived", `🗄️ Archivio (${c.archived})`]
@@ -610,9 +615,10 @@
     function matchesFilter(d) {
       if (currentFilter === "archived") return d._effectiveArchived;
       if (d._effectiveArchived) return false;
+      if (currentFilter === "pcs") return ["pc_5080", "pc_5070ti", "pc_4080super"].includes(d.category);
+      if (currentFilter === "parts") return ["gpu_5080", "gpu_5070ti", "gpu_4080super", "am5_bundle", "ram_ddr5_32gb", "ssd_2tb_pcie4"].includes(d.category);
       if (currentFilter === "5070ti") return ["pc_5080", "gpu_5080", "pc_5070ti", "gpu_5070ti"].includes(d.category);
       if (currentFilter === "4080s") return d.verdict === "AFFARONE_4080S";
-      if (currentFilter === "hybrid") return d.verdict === "HOT_HYBRID";
       if (currentFilter === "local") return d.is_local;
       if (currentFilter === "manual") return d.is_manual;
       if (currentFilter === "suspect") return d.verdict === "SUSPECT_SCAM";
@@ -670,14 +676,17 @@
       list.innerHTML = filtered.map(d => {
         const displayVerdict = d._effectiveArchived ? "ARCHIVED" : d.verdict;
         const vm = VERDICT_META[displayVerdict] || { label: displayVerdict, cls: "b-muted" };
-        const cap = DATA.meta.budget.hard_cap;
         const netCap = DATA.meta.budget.net_pc_cap;
         let deltaHtml = "";
         if (d.price != null && (d.category === "pc_5080" || d.category === "pc_5070ti" || d.category === "pc_4080super")) {
-          const diff = d.price - netCap;
+          const eff = d.effective_price != null ? d.effective_price : d.price;
+          const diff = eff - netCap;
+          const tcoLabel = eff > d.price ? `TCO ${fmtEur(eff)} · ` : "";
           deltaHtml = diff <= 0
-            ? `<div class="price-delta ok">${fmtEur(Math.abs(diff))} sotto cap netto (${fmtEur(netCap)})</div>`
-            : `<div class="price-delta over">+${fmtEur(diff)} da trattare (cap ${fmtEur(cap)})</div>`;
+            ? `<div class="price-delta ok">${tcoLabel}${fmtEur(Math.abs(diff))} sotto cap netto (${fmtEur(netCap)})</div>`
+            : `<div class="price-delta over">${tcoLabel}+${fmtEur(diff)} su cap netto (${fmtEur(netCap)})</div>`;
+        } else if (d.discount_pct != null && d.discount_pct > 0) {
+          deltaHtml = `<div class="price-delta ok">-${d.discount_pct}% vs nuovo</div>`;
         }
         const specs = [d.gpu, d.cpu, d.ram, d.storage, d.psu].filter(s => s && s !== "—");
         const fastMsg = `Ciao! Molto interessato con ritiro a mano (zona Savona/Genova, Bologna/Emilia o Milano) e prova rapida a PC acceso prima del pagamento. Riesci a confermarmi modello esatto di RAM/alimentatore, presenza fatture e disponibilità da metà gennaio?`;

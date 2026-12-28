@@ -42,6 +42,8 @@ class EvaluatedDeal:
     ram: str
     storage: str
     psu: str
+    effective_price: float | None = None  # TCO per PC completi (prezzo + 150€ 1TB + 150€ non-X3D + 250€ 16GB)
+    discount_pct: int | None = None       # Sconto % vs baseline nuovo (per componenti ibridi / GPU)
     reasons: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     target_price_hint: str = ""

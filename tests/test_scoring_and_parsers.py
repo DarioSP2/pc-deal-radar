@@ -69,7 +69,8 @@ class TestScoringRules(unittest.TestCase):
         self.assertEqual(res.category, "pc_5070ti")
         self.assertEqual(res.verdict, "HOT_5070TI")
         self.assertTrue(res.is_local)
-        self.assertGreaterEqual(res.score, 95)
+        self.assertGreaterEqual(res.score, 92)
+        self.assertEqual(res.effective_price, 2380.0)
 
         # Fascia 1 (Genova/Savona/Bologna) accetta trattabile fino a 2.800 €
         ge_high = self._make("[GE] PC Gaming 7800X3D + RTX 5070 Ti 16GB", "2.700 € Genova")
@@ -121,10 +122,72 @@ class TestScoringRules(unittest.TestCase):
         self.assertIsNotNone(res_g)
         assert res_g is not None
         self.assertEqual(res_g.verdict, "AFFARONE_4080S")
-        self.assertIn("2480", res_g.target_price_hint)  # 990 + 1490 (non piu vecchio 1219!)
+        self.assertIn("2140", res_g.target_price_hint)  # 990 + 1150 blocco AM5 usato
 
         gpu_high = self._make("Vendo Gigabyte RTX 4080 Super 16GB", "1.220 €")
         self.assertIsNone(evaluate_listing(gpu_high, RULES))
+
+    def test_tco_ranking_pcie5_psu_fix_and_dynamic_targets(self) -> None:
+        # Prato (2600€ TCO, 2TB, 32GB, 7800X3D + PSU PCIE5) deve stare davanti a Bologna (2800€ TCO) e Crevalcore (2950€ TCO + RAM N/D)!
+        prato = evaluate_listing(
+            self._make(
+                "PC Prato 7800X3D + MSI RTX 5070 Ti Shadow 3X OC",
+                "ASUS ROG STRIX B850-F, 32 GB DDR5 6000, MSI MPG A850G PCIE5 850W, Kingston FURY Renegade PCIe 4.0 NVMe 2 TB, Prato 2.600 €",
+            ),
+            RULES,
+        )
+        bologna = evaluate_listing(
+            self._make(
+                "PC Bologna 7800X3D + PNY RTX 5070 Ti 16GB",
+                "32 GB DDR5 6000 CL38, 1 TB TeamGroup G50, Corsair RM850e, fattura 2025, Bologna 2.650 €",
+            ),
+            RULES,
+        )
+        crevalcore = evaluate_listing(
+            self._make(
+                "PC Crevalcore 9800X3D + Zotac RTX 5070 Ti 16GB",
+                "RAM 6400 CL30, 1 TB Crucial, MSI 850W Gold, Crevalcore 2.800 €",
+            ),
+            RULES,
+        )
+        maranello = evaluate_listing(
+            self._make(
+                "PC Maranello Ryzen 7 7700 + RTX 5070 Ti 16GB",
+                "2 TB SSD, fatture 2025, Maranello Modena 2.499 €",
+            ),
+            RULES,
+        )
+        unicorn = evaluate_listing(
+            self._make(
+                "PC Bologna 9800X3D + RTX 5070 Ti 16GB + 32GB DDR5 + 2TB NVMe",
+                "Fattura 2026, Bologna 2.200 €",
+            ),
+            RULES,
+        )
+        assert prato and bologna and crevalcore and maranello and unicorn
+        # Bug PCIe 5.0: MSI MPG A850G PCIE5 NON deve etichettare l'SSD come PCIe 5.0!
+        self.assertEqual(prato.storage, "2TB NVMe")
+        # TCO esatti
+        self.assertEqual(prato.effective_price, 2600.0)
+        self.assertEqual(bologna.effective_price, 2800.0)
+        self.assertEqual(crevalcore.effective_price, 2950.0)
+        self.assertEqual(maranello.effective_price, 2649.0)
+        # Classifica coerente e anti-inflazione (tutti i trattabili <= 87, unicorno >= 95)
+        self.assertGreater(prato.score, bologna.score)
+        self.assertGreater(bologna.score, crevalcore.score)
+        self.assertLessEqual(prato.score, 87)
+        self.assertGreaterEqual(unicorn.score, 95)
+        # Target dinamico su Maranello (non-X3D) deve stare <= 2.250 €
+        self.assertIn("2.250", maranello.target_price_hint)
+
+        # Sconto % su componente ibrido RAM Crucial 313.78 € vs 523 € Idealo = -40%
+        crucial = evaluate_listing(
+            self._make("Crucial Pro RAM DDR5 32GB (2x16GB) 6000MHz CL36", "313.78 €"),
+            RULES,
+        )
+        assert crucial
+        self.assertEqual(crucial.discount_pct, 40)
+        self.assertGreaterEqual(crucial.score, 82)
 
     def test_excluded_gpus_and_junk(self) -> None:
         rejected_cases = [
@@ -277,6 +340,24 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         )
         deduped = deduplicate_deals([d1, d2])
         self.assertEqual(len(deduped), 1)
+
+        # Deduplicazione cross-source PC: Bologna manuale (URL generico) + Bologna Meta Muse (URL FB reale, stesso prezzo)
+        pc_man = EvaluatedDeal(
+            id="lead-bo", title="PC Bologna manuale", url="https://www.facebook.com/marketplace/",
+            source="Manuale", source_id="manual", category="pc_5070ti", verdict="WATCH_5070TI",
+            score=79, price=2650.0, location="Bologna (BO)", is_local=True, gpu="RTX 5070 Ti 16GB",
+            cpu="Ryzen 7 7800X3D", ram="32GB", storage="1TB", psu="850W", is_manual=True,
+        )
+        pc_muse = EvaluatedDeal(
+            id="muse-bo", title="PC Bologna Muse", url="https://www.facebook.com/marketplace/item/1156867690443405",
+            source="Meta Muse", source_id="email_muse", category="pc_5070ti", verdict="WATCH_5070TI",
+            score=77, price=2650.0, location="Bologna", is_local=True, gpu="RTX 5070 Ti 16GB",
+            cpu="Ryzen 7 7800X3D", ram="32GB", storage="", psu="", is_manual=False,
+        )
+        deduped_pc = deduplicate_deals([pc_man, pc_muse])
+        self.assertEqual(len(deduped_pc), 1)
+        self.assertEqual(deduped_pc[0].id, "lead-bo")
+        self.assertIn("1156867690443405", deduped_pc[0].url)
 
     def test_price_drop_renotification(self) -> None:
         deal = EvaluatedDeal(

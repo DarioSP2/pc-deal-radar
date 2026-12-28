@@ -68,6 +68,7 @@
     "cento",
     "modena",
     "maranello",
+    "ferrara",
     "savona",
     "varazze",
     "albisola",
@@ -83,10 +84,13 @@
   "local_tier1_tags": [
     "bo",
     "mo",
+    "fe",
     "sv",
     "ge"
   ],
   "local_tier2_regions": [
+    "prato",
+    "firenze",
     "milano",
     "monza",
     "sesto san giovanni",
@@ -106,6 +110,8 @@
     "mondovì"
   ],
   "local_tier2_tags": [
+    "po",
+    "fi",
     "mi",
     "mb",
     "al",
