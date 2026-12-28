@@ -4,6 +4,7 @@ import argparse
 import copy
 import json
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -343,13 +344,32 @@ def run_radar(
         d = existing_deals[did]
         low_url = (d.url or "").lower()
         is_service_junk = (
-            any(h in low_url for h in ("deletetracking", "keepa.com/user/", "keepa.com/manage", "keepa.com/channels", "token="))
+            any(
+                h in low_url
+                for h in (
+                    "deletetracking",
+                    "keepa.com/user/",
+                    "keepa.com/manage",
+                    "keepa.com/channels",
+                    "token=",
+                    "assistenza.subito.it",
+                    "/hc/it/articles/",
+                )
+            )
             or low_url.rstrip("/") == "https://keepa.com"
             or (
                 d.source_id == "email_subito"
                 and d.verdict == "CHECK_NO_PRICE"
-                and "per te" in (d.title or "").lower()
-                and "annunc" in (d.title or "").lower()
+                and (
+                    ("per te" in (d.title or "").lower() and "annunc" in (d.title or "").lower())
+                    or (d.title or "").strip().lower() in ("vai all'annuncio", "scopri di più", "scopri di piu")
+                )
+            )
+            or (
+                d.category == "ssd_2tb_pcie4"
+                and not d.is_manual
+                and bool(re.search(r"\b(?:1\s*tb|512\s*gb|500\s*gb|256\s*gb)\b", d.title or "", re.IGNORECASE))
+                and not bool(re.search(r"\b(?:2\s*tb|4\s*tb)\b", d.title or "", re.IGNORECASE))
             )
         )
         if (

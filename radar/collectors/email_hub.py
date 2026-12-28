@@ -40,7 +40,10 @@ RE_KEEPA_SUBJ_PREFIX = re.compile(
     r"^[^\w€$£]*(?:avviso\s+prezzo|price\s+alert)[^:]{0,45}:\s*",
     re.IGNORECASE,
 )
-RE_SUBITO_EMPTY_PING = re.compile(r"\bnuov[oi]\s+annunci[o]?\s+per\s+te\b", re.IGNORECASE)
+RE_SUBITO_EMPTY_PING = re.compile(
+    r"\bnuov[oi]\s+annunci[o]?\s+per\s+te\b|nuovo\s+messaggio|ti\s+ha\s+risposto|messaggio\s+per\s+te",
+    re.IGNORECASE,
+)
 
 KEEPA_AMAZON_DOMAINS: dict[str, tuple[str, str]] = {
     "1": ("www.amazon.com", "Amazon.com"),
@@ -76,6 +79,8 @@ IGNORED_LINK_HINTS = (
     "token=",
     "pricealerts",
     "/myaccount",
+    "assistenza.subito.it",
+    "/hc/it/articles/",
 )
 
 DEAL_URL_HINTS = (
@@ -277,13 +282,28 @@ def parse_alert_email(
     if source_id == "email_keepa":
         return _parse_keepa_email(subject, plain_body, html_body, text_body, date_header, source_id, source_name)
 
+    # 0b. Ignora notifiche di chat Subito ("nuovo messaggio" / "ti ha risposto") che contengono link /vi/ e assistenza
+    if source_id == "email_subito" and not from_drafts and re.search(r"messaggio|ti\s+ha\s+risposto", subject, re.IGNORECASE):
+        return []
+
     extracted: list[RawListing] = []
     seen_urls: set[str] = set()
 
     # 1. Estrazione multi-annuncio da link HTML significativi (Subito/eBay/Idealo/Keepa/Muse)
     if html_body:
         all_anchors = list(RE_ANCHOR.finditer(html_body))
-        cta_labels = {"vedi", "vedi oggetto", "vedi annuncio", "vai all'offerta", "acquista", "apri"}
+        cta_labels = {
+            "vedi",
+            "vedi oggetto",
+            "vedi annuncio",
+            "vai all'annuncio",
+            "vai all'offerta",
+            "scopri di più",
+            "scopri di piu",
+            "acquista",
+            "apri",
+            "rispondi",
+        }
 
         def _anchor_quality(m: re.Match[str]) -> tuple[int, int]:
             txt = _strip_html(m.group(2))

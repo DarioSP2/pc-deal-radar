@@ -431,6 +431,10 @@
       <div class="scan-meta">
         <span class="pill-live" id="live-pill"><span class="dot"></span> Caricamento…</span>
         <span id="last-scan">Ultimo aggiornamento: —</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+          <button class="btn primary" id="copy-ai-brief-btn" title="Copia l'intero stato live in Markdown per Gemini / Antigravity">🤖 Copia briefing AI</button>
+          <a class="btn" href="./brief.html" target="_blank" rel="noopener noreferrer" title="Pagina statica zero-JS leggibile dall'app Gemini e Antigravity Remote">📄 Brief AI</a>
+        </div>
       </div>
     </header>
 
@@ -608,7 +612,7 @@
       `;
       grid.querySelectorAll(".kpi[data-jump]").forEach(card => {
         card.addEventListener("click", () => {
-          document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === "radar"));
+          document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.view === "radar"));
           ["radar", "hybrid", "checklist", "sources"].forEach(m => {
             document.getElementById("view-" + m).classList.toggle("hidden", m !== "radar");
           });
@@ -928,6 +932,49 @@
     ["c-gpu", "c-bundle", "c-ssd", "c-rest", "c-vr"].forEach(id => {
       document.getElementById(id).addEventListener("input", updateCalc);
     });
+    function buildAiBriefText() {
+      if (!DATA) return "";
+      const deals = getEffectiveDeals().filter(d => !d._effectiveArchived);
+      const isPc = (d) => ["pc_5080", "pc_5070ti", "pc_4080super"].includes(d.category);
+      const pcs = deals.filter(isPc).sort((a, b) => (b.score - a.score) || ((a.effective_price || a.price || 99999) - (b.effective_price || b.price || 99999)));
+      const parts = deals.filter(d => !isPc(d)).sort((a, b) => (b.score - a.score) || ((a.price || 99999) - (b.price || 99999)));
+      const netCap = DATA.meta.budget.net_pc_cap;
+      const lines = [
+        `# PC Deal Radar — Stato Live (${DATA.meta.generated_at_utc})`,
+        `Budget: cap netto solo PC ${netCap} € (tetto ${DATA.meta.budget.hard_cap} € con ${DATA.meta.budget.psvr2_adapter_cost} € adattatore PSVR2).`,
+        ``,
+        `## PC Completi (${pcs.length})`
+      ];
+      pcs.forEach((d, i) => {
+        const eff = d.effective_price != null ? d.effective_price : d.price;
+        const specs = [d.gpu, d.cpu, d.ram, d.storage, d.psu].filter(s => s && s !== "—").join(" · ");
+        lines.push(`${i + 1}. [${d.score}/100 ${d.verdict}] ${d.title}`);
+        lines.push(`   Prezzo: ${fmtEur(d.price)} | TCO: ${fmtEur(eff)} | Zona: ${d.location} | Stato: ${d.status || "nuovo"}`);
+        if (specs) lines.push(`   Spec: ${specs}`);
+        if (d.target_price_hint) lines.push(`   ${d.target_price_hint}`);
+        if (d.warnings && d.warnings.length) lines.push(`   Avvisi: ${d.warnings.join("; ")}`);
+        if (d.notes) lines.push(`   Note: ${d.notes}`);
+        lines.push(`   URL: ${d.url}`);
+      });
+      lines.push(``, `## GPU Singole & Componenti Ibridi (${parts.length})`);
+      if (!parts.length) lines.push("Nessuno.");
+      parts.forEach(d => {
+        const disc = d.discount_pct != null ? ` (-${d.discount_pct}%)` : "";
+        lines.push(`- [${d.score}/100 ${d.verdict}] ${d.title} — ${fmtEur(d.price)}${disc} (${d.source}) | ${d.url}`);
+      });
+      lines.push(``, `## Scenari Ibridi (vs cap netto ${netCap} €)`);
+      (DATA.hybrid_tracker.scenarios || []).forEach(s => {
+        lines.push(`- ${s.name}: ${fmtEur(s.total)} (${s.under_cap ? "ENTRO CAP" : "SOPRA CAP"})`);
+      });
+      return lines.join("\n");
+    }
+
+    document.getElementById("copy-ai-brief-btn").addEventListener("click", () => {
+      const txt = buildAiBriefText();
+      if (!txt) return showToast("Dati non ancora caricati");
+      copyText(txt, "Briefing AI copiato! Incollalo su Gemini o Antigravity");
+    });
+
     document.getElementById("reset-check").addEventListener("click", () => {
       localStorage.removeItem("pc_radar_checklist");
       renderChecklist();

@@ -9,7 +9,8 @@ from radar.collectors.email_hub import _find_drafts_folder, parse_alert_email
 from radar.collectors.hwupgrade import parse_hwupgrade_forum_html
 from radar.collectors.rss_forum import parse_rss_xml
 from radar.collectors.telegram_channel import parse_telegram_channel_html
-from radar.models import EvaluatedDeal, RawListing
+from radar.dashboard import build_dashboard_payload, render_brief_html, render_brief_markdown
+from radar.models import EvaluatedDeal, RawListing, SourceHealth
 from radar.runner import _prune_old_deals, deduplicate_deals
 from radar.scoring import canonicalize_url, evaluate_listing, extract_price
 from radar.telegram_bot import parse_manual_entry_from_text, send_new_deal_alerts, split_pasted_entries
@@ -279,6 +280,18 @@ class TestScoringRules(unittest.TestCase):
         ssd_over = self._make("Lexar NM1090 PRO 2TB NVMe PCIe 5.0", "479,99 €")
         self.assertIsNone(evaluate_listing(ssd_over, RULES))
 
+        # SSD 512GB / 1TB suggeriti da eBay dentro un'email con oggetto "2tb nvme" NON devono passare come 2TB!
+        ebay_512 = self._make("SSD Lexar NM790 512 GB M.2 NVMe", "2tb nvme (nm790,sn850x) 143.99 €")
+        ebay_1tb = self._make("Lexar EQ790 1TB SSD M 2 2280", "2tb nvme (nm790,sn850x) 199.10 €")
+        self.assertIsNone(evaluate_listing(ebay_512, RULES))
+        self.assertIsNone(evaluate_listing(ebay_1tb, RULES))
+
+        # eBay URL tracking strip
+        self.assertEqual(
+            canonicalize_url("https://www.ebay.it/itm/960356891880?mkevt=1&trkId=abc&recoPos=1"),
+            "https://www.ebay.it/itm/960356891880",
+        )
+
         am4_sig = self._make("Valutazione build AM4", "Vorrei passare a Ryzen 7 7800X3D + 64GB DDR5 6000")
         self.assertIsNone(evaluate_listing(am4_sig, RULES))
 
@@ -400,6 +413,46 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         self.assertEqual(muse_subito[0].source_id, "email_subito")
         self.assertIn("PC GAMING 5070 Ti", muse_subito[0].title)
         self.assertNotIn("Trovato 1 annuncio", muse_subito[0].title)
+
+        # Notifica chat Subito con link assistenza.subito.it / Phishing -> ignorata
+        chat_subito = parse_alert_email(
+            "Hai ricevuto un nuovo messaggio per PC GAMING 5070 Ti",
+            "noreply@subito.it",
+            "",
+            '<a href="https://www.subito.it/vi/659940202.htm">Vai all\'annuncio</a><a href="https://assistenza.subito.it/hc/it/articles/360001165525-Phishing">Scopri di più</a>',
+            "Mon, 28 Dec 2026 12:33:40 +0000",
+            known,
+        )
+        self.assertEqual(chat_subito, [])
+
+    def test_static_ai_brief_markdown_and_zero_js_html(self) -> None:
+        deal = evaluate_listing(
+            RawListing(
+                id="lead-prato",
+                title="PC Prato 7800X3D + MSI RTX 5070 Ti",
+                url="https://www.subito.it/informatica/pc-5070ti-prato-123.htm",
+                source="Subito.it (Manuale)",
+                source_id="manual",
+                body="32GB DDR5 6000, 2TB NVMe, 850W, Prato 2.600 €",
+                is_manual=True,
+                manual_notes="Verificare fatture",
+            ),
+            RULES,
+        )
+        assert deal is not None
+        payload = build_dashboard_payload(
+            [deal],
+            [SourceHealth("email_hub", "Hub Email IMAP", "ok", fetched=5, matched=2, message="OK")],
+            RULES,
+            generated_at_utc="2026-12-28T13:00:00+00:00",
+        )
+        md = render_brief_markdown(payload)
+        html_out = render_brief_html(payload)
+        self.assertIn("PC Prato 7800X3D + MSI RTX 5070 Ti", md)
+        self.assertIn("2.415 €", md)
+        self.assertIn("Verificare fatture", md)
+        self.assertIn("PC Prato 7800X3D + MSI RTX 5070 Ti", html_out)
+        self.assertNotIn("<script", html_out.lower())
 
     def test_fb_url_canonicalization_and_dedup(self) -> None:
         self.assertEqual(

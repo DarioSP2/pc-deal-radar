@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "pc-deal-radar[bot]"
           git config user.email "pc-deal-radar@users.noreply.github.com"
-          git add data/state.json data/manual_leads.json docs/data/deals.json
+          git add data/state.json data/manual_leads.json docs/data/deals.json docs/brief.md docs/brief.html
           if ! git diff --cached --quiet; then
             git commit -m "radar: update deals $(date -u +'%Y-%m-%d %H:%M UTC')"
             git pull --rebase --autostash origin main
