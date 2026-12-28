@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T18:56:52.868246+00:00",
+    "generated_at_utc": "2026-12-28T19:01:18.839151+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,8 +58,8 @@
       }
     },
     "counts": {
-      "active_total": 7,
-      "hot_5070ti": 0,
+      "active_total": 9,
+      "hot_5070ti": 2,
       "watch_5070ti": 6,
       "affarone_4080s": 0,
       "hybrid": 1,
@@ -72,10 +72,10 @@
   "hybrid_tracker": {
     "best_parts": {
       "gpu_5070ti": {
-        "price": 1350,
-        "is_live": false,
-        "title": "Stima mercato dic 2026",
-        "url": ""
+        "price": 1249.99,
+        "is_live": true,
+        "title": "ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF (Amazon Usato)",
+        "url": "https://www.amazon.it/dp/B0F4359C6F?aod=1"
       },
       "gpu_4080super": {
         "price": 1050,
@@ -105,15 +105,15 @@
     "scenarios": [
       {
         "name": "Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti",
-        "total": 2317.0,
+        "total": 2216.99,
         "under_cap": true,
-        "delta_vs_pcpp": 1147.08
+        "delta_vs_pcpp": 1247.09
       },
       {
         "name": "Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti",
-        "total": 2638.0,
+        "total": 2537.99,
         "under_cap": false,
-        "delta_vs_pcpp": 826.08
+        "delta_vs_pcpp": 926.09
       },
       {
         "name": "Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone)",
@@ -131,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T18:40:45.449327+00:00"
+      "checked_at": "2026-12-28T19:01:10.672172+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -140,7 +140,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T18:40:45.449327+00:00"
+      "checked_at": "2026-12-28T19:01:10.672172+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -149,7 +149,43 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T18:40:45.449327+00:00"
+      "checked_at": "2026-12-28T19:01:10.672172+00:00"
+    },
+    {
+      "source_id": "mydealz_gpu",
+      "name": "MyDealz.de GPU (Offerte UE)",
+      "status": "ok",
+      "fetched": 30,
+      "matched": 2,
+      "message": "30 thread letti",
+      "checked_at": "2026-12-28T19:01:10.672172+00:00"
+    },
+    {
+      "source_id": "mydealz_ram",
+      "name": "MyDealz.de RAM DDR5 (Offerte UE)",
+      "status": "ok",
+      "fetched": 17,
+      "matched": 1,
+      "message": "17 thread letti",
+      "checked_at": "2026-12-28T19:01:10.672172+00:00"
+    },
+    {
+      "source_id": "mydealz_ssd",
+      "name": "MyDealz.de SSD NVMe (Offerte UE)",
+      "status": "ok",
+      "fetched": 30,
+      "matched": 0,
+      "message": "30 thread letti",
+      "checked_at": "2026-12-28T19:01:10.672172+00:00"
+    },
+    {
+      "source_id": "dealabs_gpu",
+      "name": "Dealabs.com GPU (Offerte UE)",
+      "status": "ok",
+      "fetched": 30,
+      "matched": 2,
+      "message": "30 thread letti",
+      "checked_at": "2026-12-28T19:01:10.672172+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -158,7 +194,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T18:40:46.682812+00:00"
+      "checked_at": "2026-12-28T19:01:12.927225+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -167,7 +203,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T18:40:46.682812+00:00"
+      "checked_at": "2026-12-28T19:01:12.927225+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -176,19 +212,82 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T18:40:46.682831+00:00"
+      "checked_at": "2026-12-28T19:01:12.927239+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
       "fetched": 50,
-      "matched": 7,
+      "matched": 8,
       "message": "22 email da PC-Radar + 4 bozze Muse → 50 voci",
-      "checked_at": "2026-12-28T18:40:47.675229+00:00"
+      "checked_at": "2026-12-28T19:01:14.128284+00:00"
     }
   ],
   "deals": [
+    {
+      "id": "dealabs_gpu-266396c9c5f6",
+      "title": "PC Fixe HP Omen GT19-0027nf - Ryzen 9 9900X3D, RTX 5080 16 Go, RAM 32 Go DDR5, SSD 1 To, B850, 1000W 80+ Gold + Tapis de souris",
+      "url": "https://www.dealabs.com/bons-plans/pc-fixe-hp-omen-gt19-0027nf-ryzen-9-9900x3d-rtx-5080-16-go-ram-32-go-ddr5-ssd-1-to-b850-1000w-80-gold-tapis-de-souris-3493007?utm_source=rss&utm_medium=rss&utm_campaign=group-cartes-graphiques&utm_content=pc-fixe-hp-omen-gt19-0027nf-ryzen-9-9900x3d-rtx-5080-16-go-ram-32-go-ddr5-ssd-1-to-b850-1000w-80-gold-tapis-de-souris-3493007",
+      "source": "Dealabs.com GPU (Offerte UE)",
+      "source_id": "dealabs_gpu",
+      "category": "pc_5080",
+      "verdict": "HOT_5080",
+      "score": 99,
+      "price": 2253.57,
+      "location": "UE · HP",
+      "is_local": false,
+      "gpu": "RTX 5080 16GB",
+      "cpu": "Ryzen 9 9900X3D",
+      "ram": "32GB DDR5 6000",
+      "storage": "",
+      "psu": "1000W",
+      "effective_price": 2253.57,
+      "discount_pct": null,
+      "reasons": [
+        "TCO pronto sotto cap netto (2254 € ≤ 2415 €)",
+        "CPU top: Ryzen 9 9900X3D"
+      ],
+      "warnings": [
+        "Capacità SSD non specificata (-3 pt incertezza)"
+      ],
+      "target_price_hint": "Già entro cap netto (2415 €): chiudi subito se supera il test!",
+      "published_at": "Fri, 25 Dec 2026 20:48:42 +0100",
+      "first_seen_at": "2026-12-28T19:01:18.376331+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_keepa-1a6932aada98",
+      "title": "ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF (Amazon Usato)",
+      "url": "https://www.amazon.it/dp/B0F4359C6F?aod=1",
+      "source": "Keepa Amazon (Alert)",
+      "source_id": "email_keepa",
+      "category": "gpu_5070ti",
+      "verdict": "HOT_5070TI",
+      "score": 83,
+      "price": 1249.99,
+      "location": "Amazon.it (Usato)",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": 1249.99,
+      "discount_pct": 22,
+      "reasons": [
+        "RTX 5070 Ti singola (-22% vs nuovo 1.596 €)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Con blocco AM5 usato (~650 €) → totale ~2399 € (tutto nuovo ~2739 €)",
+      "published_at": "Mon, 28 Dec 2026 08:16:15 +0000 (UTC)",
+      "first_seen_at": "2026-12-28T19:01:18.411800+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
     {
       "id": "lead-prato-5070ti",
       "title": "PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade",
@@ -225,7 +324,7 @@
     {
       "id": "lead-maranello-5070ti",
       "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1",
-      "url": "https://www.facebook.com/marketplace/",
+      "url": "https://www.facebook.com/marketplace/item/2066559547358734",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -363,7 +462,7 @@
     {
       "id": "lead-crevalcore-5070ti",
       "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
-      "url": "https://www.facebook.com/marketplace/",
+      "url": "https://www.facebook.com/marketplace/item/1613020753835445",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
