@@ -788,6 +788,16 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         self.assertTrue(dash["hybrid_tracker"]["best_parts"]["gpu_5070ti"]["is_live"])
         self.assertEqual(dash["hybrid_tracker"]["best_parts"]["gpu_5070ti"]["price"], 1249.99)
 
+        # 10. Bozza Muse HTML mista (Subito + HWUpgrade + Tom's): estrae tutti e 3 con la fonte esatta per dominio!
+        mixed_draft_html = """
+        <div>- PC Gaming 5070 Ti | 7800X3D / RTX 5070 Ti / 32GB / 2TB | 2380 € | Bologna (BO) | <a href="https://www.subito.it/informatica/pc-5070ti-bo-999999.htm">link</a></div>
+        <div>- Blocco AM5 | Ryzen 7 7800X3D / B650 / 32GB DDR5 | 590 € | Modena (MO) | <a href="https://www.hwupgrade.it/forum/showthread.php?t=3060123">link</a></div>
+        <div>- PNY RTX 5070 Ti 16GB | 16GB GDDR7 | 1220 € | Milano (MI) | <a href="https://forum.tomshw.it/threads/vendo-rtx-5070-ti.123456/">link</a></div>
+        """
+        mixed = parse_alert_email("PC-Radar Subito", "draft@muse.ai", "", mixed_draft_html, "2026-12-28", known, from_drafts=True)
+        self.assertEqual(len(mixed), 3)
+        self.assertEqual([m.source for m in mixed], ["Subito.it (via Muse)", "HWUpgrade (via Muse)", "Tom's Hardware (via Muse)"])
+
     def test_fb_url_canonicalization_and_dedup(self) -> None:
         self.assertEqual(
             canonicalize_url("https://www.facebook.com/marketplace/item/1156867690443405/?ref=browse"),

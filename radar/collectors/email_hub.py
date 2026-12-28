@@ -37,6 +37,8 @@ RE_EBAY_AUCTION = re.compile(
 RE_PRODUCT_LINK = re.compile(
     r"(?:facebook\.com/marketplace/item/\d+"
     r"|wallapop\.com/item/[^\s\"'<>]+"
+    r"|hwupgrade\.it/forum/showthread\.php\?(?:[^\"'<>]*&)?t=\d+"
+    r"|forum\.tomshw\.it/threads/[^\s\"'<>]+"
     r"|idealo\.[a-z]+/(?:confronta-prezzi|preisvergleich|offer|go)/"
     r"|geizhals\.[a-z]+/.+-a\d+\.html"
     r"|trovaprezzi\.it/(?:fprezzo_|prezzo_|goto/)"
@@ -182,6 +184,8 @@ DEAL_URL_HINTS = (
     "keepa.com",
     "wallapop.com",
     "facebook.com/marketplace",
+    "hwupgrade.it/forum/showthread.php",
+    "forum.tomshw.it/threads/",
     "ldlc.com",
     "bpm-power.com",
 )
@@ -346,6 +350,26 @@ def _find_drafts_folder(imap_list_lines: list[bytes]) -> str | None:
     return None
 
 
+def _resolve_draft_item_source(
+    url: str, default_sid: str, default_name: str, from_drafts: bool
+) -> tuple[str, str]:
+    """Dentro una bozza Muse mista (Subito + HWUpgrade + Tom's + Wallapop), assegna la fonte in base al dominio URL."""
+    if not from_drafts:
+        return default_sid, default_name
+    low = url.lower()
+    if "subito.it" in low:
+        return "email_subito", "Subito.it (via Muse)"
+    if "hwupgrade.it" in low:
+        return "email_hwupgrade", "HWUpgrade (via Muse)"
+    if "tomshw.it" in low:
+        return "email_tomshw", "Tom's Hardware (via Muse)"
+    if "wallapop.com" in low:
+        return "email_wallapop", "Wallapop (via Muse)"
+    if "facebook.com" in low:
+        return "email_muse", "Meta Muse (Marketplace)"
+    return default_sid, default_name
+
+
 def _source_label_for_sender(
     sender_email: str,
     known_domains: dict[str, str],
@@ -486,13 +510,14 @@ def parse_alert_email(
                     continue
 
             seen_urls.add(url)
+            item_sid, item_sname = _resolve_draft_item_source(url, source_id, source_name, from_drafts)
             extracted.append(
                 RawListing(
-                    id=make_stable_id(source_id, url),
+                    id=make_stable_id(item_sid, url),
                     title=clean_title[:200],
                     url=url,
-                    source=source_name,
-                    source_id=source_id,
+                    source=item_sname,
+                    source_id=item_sid,
                     body=f"{subject}\n{context}"[:2500],
                     published_at=date_header,
                     price_hint=ebay_price_hint,
@@ -523,13 +548,14 @@ def parse_alert_email(
                 title = title or subject
             else:
                 title = RE_URL.sub("", ln).strip(" -•*|\t:") or subject
+            item_sid, item_sname = _resolve_draft_item_source(url, source_id, source_name, from_drafts)
             extracted.append(
                 RawListing(
-                    id=make_stable_id(source_id, url),
+                    id=make_stable_id(item_sid, url),
                     title=title[:200],
                     url=url,
-                    source=source_name,
-                    source_id=source_id,
+                    source=item_sname,
+                    source_id=item_sid,
                     body=f"{subject}\n{ln}"[:2000],
                     published_at=date_header,
                     location_hint=loc_hint,
