@@ -1,6 +1,6 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-28T18:36:27.717953+00:00`
+- **Aggiornato (UTC):** `2026-12-28T18:38:53.347447+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.200 €` PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
@@ -18,11 +18,11 @@
 | 6 | 71/100 | `WATCH_5070TI` | 2.800 € | 2.950 € | +535 € | Crevalcore (BO) | PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360 |
 
 ### 1. PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade
-- **Verdetto / Score:** `WATCH_5070TI` · **84/100** · Stato: `contattato` · Fonte: Subito.it (Manuale)
+- **Verdetto / Score:** `WATCH_5070TI` · **84/100** · Stato: `trattativa` · Fonte: Subito.it (Manuale)
 - **Prezzo:** 2.600 € | **TCO stimato:** 2.600 € | **Zona:** Prato (PO)
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 7800X3D · 32GB DDR5 6000 · 2TB NVMe · 850W
 - **Target trattativa radar:** Target trattativa: 2.315 – 2.415 €
-- **Note:** contattato — Ordini Amazon 5–8/05/2025 (mobo/CPU), GPU 5070 Ti 3ª mano da eBay (garanzia non attivabile), altro interessato. Attesa case/date, target rivisto 2'250 – 2'300 €.
+- **Note:** Altro acquirente saltato (28/12 19:36), PC libero. Ordini Amazon 5–8/05/2025 (mobo/CPU), GPU 5070 Ti 3ª mano eBay (garanzia non attivabile). Pronta offerta 2'250 € (max 2'300 € da Bologna metà gennaio).
 - **Link:** https://www.subito.it/informatica/pc-gaming-high-end-5070-ti-prato-659940202.htm
 
 ### 2. PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1

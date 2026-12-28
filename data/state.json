@@ -249,7 +249,7 @@
     "email_ebay-0eaa54c1f286"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-28T18:36:27.713858+00:00",
+  "last_run_utc": "2026-12-28T18:38:53.343899+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -281,8 +281,8 @@
       "published_at": "2026-12-28T02:45:00+01:00",
       "first_seen_at": "2026-12-28T01:48:43.209809+00:00",
       "is_manual": true,
-      "status": "contattato",
-      "notes": "contattato — Ordini Amazon 5–8/05/2025 (mobo/CPU), GPU 5070 Ti 3ª mano da eBay (garanzia non attivabile), altro interessato. Attesa case/date, target rivisto 2'250 – 2'300 €."
+      "status": "trattativa",
+      "notes": "Altro acquirente saltato (28/12 19:36), PC libero. Ordini Amazon 5–8/05/2025 (mobo/CPU), GPU 5070 Ti 3ª mano eBay (garanzia non attivabile). Pronta offerta 2'250 € (max 2'300 € da Bologna metà gennaio)."
     },
     {
       "id": "lead-bologna-5070ti",
