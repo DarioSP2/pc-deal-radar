@@ -1,10 +1,10 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-28T17:20:50.866848+00:00`
+- **Aggiornato (UTC):** `2026-12-28T17:25:08.081257+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.200 €` PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
-- **Conteggi attivi:** `6` PC completi · `1` GPU/componenti ibridi · `0` HOT 5070 Ti/5080 · `6` trattabili.
+- **Conteggi attivi:** `6` PC completi · `0` GPU/componenti ibridi · `0` HOT 5070 Ti/5080 · `6` trattabili.
 
 ## 1. PC Completi Attivi (ordinati per Score TCO)
 
@@ -32,7 +32,7 @@
 - **Target trattativa radar:** Target trattativa: 2.150 – 2.250 € (lascia margine upgrade X3D)
 - **Avvisi:** CPU non-X3D (Ryzen 7 7700): +200 € inclusi nel TCO per eventuale upgrade X3D
 - **Note:** ASUS TUF Gaming B650-E WiFi, 32GB DDR5, Lexar NM790 2TB PCIe 4.0, Thermalright Royal Knight 120, Enermax Revolution III 850W Gold ATX 3.1, fatture 2025. Contattato il 22/12 a 2.200 €, nessuna risposta. Breve follow-up il 2–3 gennaio a 2.200–2.250 € max (margine upgrade X3D).
-- **Link:** https://www.facebook.com/marketplace/item/2066559547358734
+- **Link:** https://www.facebook.com/marketplace/
 
 ### 3. PC Genova (GE) — Ryzen 7 7800X3D + Palit RTX 5070 Ti GamingPro-S + MSI B650 + 32GB DDR5 6000 + 1TB NVMe
 - **Verdetto / Score:** `WATCH_5070TI` · **81/100** · Stato: `trattativa` · Fonte: Facebook Marketplace (via Bot/Muse)
@@ -68,24 +68,23 @@
 - **Target trattativa radar:** Target trattativa: 2.250 – 2.350 €
 - **Avvisi:** Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe; Capacità RAM da confermare (-5 pt incertezza)
 - **Note:** Miglior hardware del lotto. RAM 6400 CL30 (capacità da confermare!), SSD 1TB Crucial, PSU MSI 850W Gold, preso ad agosto (anno da verificare). Target trattativa a inizio gennaio: 2.400–2.500 €.
-- **Link:** https://www.facebook.com/marketplace/item/1613020753835445
+- **Link:** https://www.facebook.com/marketplace/
 
 ## 2. GPU Singole & Componenti Ibridi Attivi
 
-| Score | Verdetto | Categoria | Prezzo | Sconto | Fonte | Titolo | Link |
-|---:|---|---|---:|---:|---|---|---|
-| 95/100 | `HOT_HYBRID` | `ssd_2tb_pcie4` | 103,66 € | -64% | eBay UE (Alert) | Lexar NM790 2TB 2280 SSD NVM NVME Come… | https://www.ebay.it/itm/960356891880 |
+_Nessuna GPU singola o componente ibrido attivo al momento._
 
 ## 3. Calcolatore Ibrido Live (vs Cap netto 2.415 €)
 
-- **Migliori componenti:** 5070 Ti: **1.350 €** (stima) · 4080S: **1.050 €** (stima) · Blocco AM5: **650 €** (stima) · RAM 32GB: **523 €** (stima) · SSD 2TB: **103,66 €** (LIVE)
-- **Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti:** **2.319,66 €** (`ENTRO CAP`, risparmio `1.144,42 €` vs PCPartPicker)
-- **Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti:** **2.640,66 €** (`SOPRA CAP`, risparmio `823,42 €` vs PCPartPicker)
-- **Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone):** **2.340,66 €** (`ENTRO CAP`, risparmio `1.123,42 €` vs PCPartPicker)
+- **Migliori componenti:** 5070 Ti: **1.350 €** (stima) · 4080S: **1.050 €** (stima) · Blocco AM5: **650 €** (stima) · RAM 32GB: **523 €** (stima) · SSD 2TB: **288 €** (stima)
+- **Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti:** **2.504 €** (`SOPRA CAP`, risparmio `960,08 €` vs PCPartPicker)
+- **Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti:** **2.825 €** (`SOPRA CAP`, risparmio `639,08 €` vs PCPartPicker)
+- **Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone):** **2.525 €** (`SOPRA CAP`, risparmio `939,08 €` vs PCPartPicker)
 
 ## 4. Piste Archiviate / Scartate
 
 - ~~PC Bologna (BO) MSI White — Ryzen 7 7800X3D + RTX 4070 Ti Super 16GB + 32GB CL30~~ (2.299 €) — Archiviato: esclusa la 4070 Ti Super per puntare solo a RTX 5070 Ti (o 4080 Super affarone). Fatture solo sulle periferiche.
+- ~~Lexar NM790 2TB 2280 SSD NVM NVME Come…~~ (103,66 €) — Archiviato
 
 ## 5. Stato Sorgenti
 

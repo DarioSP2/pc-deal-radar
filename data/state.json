@@ -239,7 +239,7 @@
     "email_muse-0d08fa92431c"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-28T17:20:50.836635+00:00",
+  "last_run_utc": "2026-12-28T17:25:08.076830+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -312,7 +312,7 @@
     {
       "id": "lead-maranello-5070ti",
       "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1",
-      "url": "https://www.facebook.com/marketplace/item/2066559547358734",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -415,7 +415,7 @@
     {
       "id": "lead-crevalcore-5070ti",
       "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
-      "url": "https://www.facebook.com/marketplace/item/1613020753835445",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -484,7 +484,7 @@
       "source": "eBay UE (Alert)",
       "source_id": "email_ebay",
       "category": "ssd_2tb_pcie4",
-      "verdict": "HOT_HYBRID",
+      "verdict": "ARCHIVED",
       "score": 95,
       "price": 103.66,
       "location": "Italia / UE",
@@ -505,7 +505,7 @@
       "published_at": "Mon, 28 Dec 2026 05:34:32 -0700",
       "first_seen_at": "2026-12-28T12:45:53.328670+00:00",
       "is_manual": false,
-      "status": "nuovo",
+      "status": "archiviato",
       "notes": ""
     }
   ],
@@ -660,5 +660,8 @@
     "email_muse-f7b7210f1b52": "AFFARONE_4080S",
     "email_muse-2435c02cc83d": "SUSPECT_SCAM",
     "email_muse-0d08fa92431c": "SUSPECT_SCAM"
-  }
+  },
+  "archived_ids": [
+    "email_ebay-d36ad2c92756"
+  ]
 }

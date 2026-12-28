@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T17:20:50.866848+00:00",
+    "generated_at_utc": "2026-12-28T17:25:08.081257+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,15 +58,15 @@
       }
     },
     "counts": {
-      "active_total": 7,
+      "active_total": 6,
       "hot_5070ti": 0,
       "watch_5070ti": 6,
       "affarone_4080s": 0,
-      "hybrid": 1,
+      "hybrid": 0,
       "local": 6,
       "manual": 6,
       "suspect": 0,
-      "archived": 1
+      "archived": 2
     }
   },
   "hybrid_tracker": {
@@ -96,30 +96,30 @@
         "url": ""
       },
       "ssd_2tb_pcie4": {
-        "price": 103.66,
-        "is_live": true,
-        "title": "Lexar NM790 2TB 2280 SSD NVM NVME Come…",
-        "url": "https://www.ebay.it/itm/960356891880"
+        "price": 288,
+        "is_live": false,
+        "title": "Stima mercato dic 2026",
+        "url": ""
       }
     },
     "scenarios": [
       {
         "name": "Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti",
-        "total": 2319.66,
-        "under_cap": true,
-        "delta_vs_pcpp": 1144.42
+        "total": 2504,
+        "under_cap": false,
+        "delta_vs_pcpp": 960.08
       },
       {
         "name": "Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti",
-        "total": 2640.66,
+        "total": 2825,
         "under_cap": false,
-        "delta_vs_pcpp": 823.42
+        "delta_vs_pcpp": 639.08
       },
       {
         "name": "Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone)",
-        "total": 2340.66,
-        "under_cap": true,
-        "delta_vs_pcpp": 1123.42
+        "total": 2525,
+        "under_cap": false,
+        "delta_vs_pcpp": 939.08
       }
     ]
   },
@@ -225,7 +225,7 @@
     {
       "id": "lead-maranello-5070ti",
       "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1",
-      "url": "https://www.facebook.com/marketplace/item/2066559547358734",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -363,7 +363,7 @@
     {
       "id": "lead-crevalcore-5070ti",
       "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
-      "url": "https://www.facebook.com/marketplace/item/1613020753835445",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -396,37 +396,6 @@
       "notes": "Miglior hardware del lotto. RAM 6400 CL30 (capacità da confermare!), SSD 1TB Crucial, PSU MSI 850W Gold, preso ad agosto (anno da verificare). Target trattativa a inizio gennaio: 2.400–2.500 €."
     },
     {
-      "id": "email_ebay-d36ad2c92756",
-      "title": "Lexar NM790 2TB 2280 SSD NVM NVME Come…",
-      "url": "https://www.ebay.it/itm/960356891880",
-      "source": "eBay UE (Alert)",
-      "source_id": "email_ebay",
-      "category": "ssd_2tb_pcie4",
-      "verdict": "HOT_HYBRID",
-      "score": 95,
-      "price": 103.66,
-      "location": "Italia / UE",
-      "is_local": false,
-      "gpu": "—",
-      "cpu": "",
-      "ram": "",
-      "storage": "2TB NVMe",
-      "psu": "",
-      "effective_price": 103.66,
-      "discount_pct": 64,
-      "reasons": [
-        "SSD 2TB NVMe PCIe 4.0 (-64% vs 288 € su Idealo) (104 €)",
-        "Storage pronto (2TB NVMe)"
-      ],
-      "warnings": [],
-      "target_price_hint": "Target ibrido: ≤ 190 €",
-      "published_at": "Mon, 28 Dec 2026 05:34:32 -0700",
-      "first_seen_at": "2026-12-28T12:45:53.328670+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
-    {
       "id": "lead-bologna-4070tis-arch",
       "title": "PC Bologna (BO) MSI White — Ryzen 7 7800X3D + RTX 4070 Ti Super 16GB + 32GB CL30",
       "url": "https://www.facebook.com/marketplace/",
@@ -455,6 +424,37 @@
       "is_manual": true,
       "status": "archiviato",
       "notes": "Archiviato: esclusa la 4070 Ti Super per puntare solo a RTX 5070 Ti (o 4080 Super affarone). Fatture solo sulle periferiche."
+    },
+    {
+      "id": "email_ebay-d36ad2c92756",
+      "title": "Lexar NM790 2TB 2280 SSD NVM NVME Come…",
+      "url": "https://www.ebay.it/itm/960356891880",
+      "source": "eBay UE (Alert)",
+      "source_id": "email_ebay",
+      "category": "ssd_2tb_pcie4",
+      "verdict": "ARCHIVED",
+      "score": 95,
+      "price": 103.66,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "—",
+      "cpu": "",
+      "ram": "",
+      "storage": "2TB NVMe",
+      "psu": "",
+      "effective_price": 103.66,
+      "discount_pct": 64,
+      "reasons": [
+        "SSD 2TB NVMe PCIe 4.0 (-64% vs 288 € su Idealo) (104 €)",
+        "Storage pronto (2TB NVMe)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Target ibrido: ≤ 190 €",
+      "published_at": "Mon, 28 Dec 2026 05:34:32 -0700",
+      "first_seen_at": "2026-12-28T12:45:53.328670+00:00",
+      "is_manual": false,
+      "status": "archiviato",
+      "notes": ""
     }
   ]
 }
