@@ -115,7 +115,7 @@
     "tg_justtrackit-c5494ef942b1"
   ],
   "telegram_offset": 790181156,
-  "last_run_utc": "2026-12-28T00:48:59.091614+00:00",
+  "last_run_utc": "2026-12-28T01:01:36.100377+00:00",
   "deals": [
     {
       "id": "hwupgrade_comp-c07cf52a6233",
@@ -273,7 +273,7 @@
     },
     {
       "id": "email_muse-584ab1bea893",
-      "title": "Muse Marketplace",
+      "title": "PC GAMING HIGH-END – Ryzen 7 7800X3D | RTX 5070 Ti PNY | 32GB DDR5 | 2650 € | Bologna",
       "url": "https://www.facebook.com/marketplace/item/1156867690443405",
       "source": "Meta Muse (Marketplace)",
       "source_id": "email_muse",
@@ -366,7 +366,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T00:48:54.251495+00:00"
+      "checked_at": "2026-12-28T01:01:07.460563+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -375,7 +375,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T00:48:54.251495+00:00"
+      "checked_at": "2026-12-28T01:01:07.460563+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -384,7 +384,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T00:48:54.251495+00:00"
+      "checked_at": "2026-12-28T01:01:07.460563+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -393,7 +393,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T00:48:55.174720+00:00"
+      "checked_at": "2026-12-28T01:01:08.593106+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -402,7 +402,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T00:48:55.174720+00:00"
+      "checked_at": "2026-12-28T01:01:08.593106+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -411,7 +411,7 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T00:48:55.174742+00:00"
+      "checked_at": "2026-12-28T01:01:08.593122+00:00"
     },
     {
       "source_id": "email_hub",
@@ -420,7 +420,7 @@
       "fetched": 3,
       "matched": 2,
       "message": "2 email da PC-Radar + 1 bozze Muse → 3 voci",
-      "checked_at": "2026-12-28T00:48:55.827150+00:00"
+      "checked_at": "2026-12-28T01:01:09.563584+00:00"
     }
   ],
   "notified_signatures": [
