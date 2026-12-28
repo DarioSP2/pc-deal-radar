@@ -173,7 +173,9 @@
     "email_ebay-e39d334a68f0": "2026-12-28T12:45:53.303656+00:00",
     "email_ebay-21b51ddce5e4": "2026-12-28T12:45:53.303656+00:00",
     "email_ebay-8be0425c3128": "2026-12-28T12:45:53.303656+00:00",
-    "email_ebay-372f4c541f57": "2026-12-28T12:45:53.303656+00:00"
+    "email_ebay-372f4c541f57": "2026-12-28T12:45:53.303656+00:00",
+    "email_ebay-70308a6eb43b": "2026-12-28T13:01:15.048372+00:00",
+    "email_ebay-4c1e0002790e": "2026-12-28T13:01:15.048372+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -183,10 +185,11 @@
     "tg_justtrackit-c5494ef942b1",
     "email_keepa-d17024cfb071",
     "email_ebay-d36ad2c92756",
-    "email_ebay-194ce538fbcf"
+    "email_ebay-194ce538fbcf",
+    "email_ebay-8bc7587a06ed"
   ],
   "telegram_offset": 790181157,
-  "last_run_utc": "2026-12-28T12:45:53.303656+00:00",
+  "last_run_utc": "2026-12-28T13:01:15.048372+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -552,7 +555,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T12:45:48.989068+00:00"
+      "checked_at": "2026-12-28T13:01:09.783575+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -561,7 +564,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T12:45:48.989068+00:00"
+      "checked_at": "2026-12-28T13:01:09.783575+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -570,7 +573,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T12:45:48.989068+00:00"
+      "checked_at": "2026-12-28T13:01:09.783575+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -579,7 +582,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T12:45:50.389376+00:00"
+      "checked_at": "2026-12-28T13:01:10.692129+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -588,7 +591,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T12:45:50.389376+00:00"
+      "checked_at": "2026-12-28T13:01:10.692129+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -597,16 +600,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T12:45:50.389396+00:00"
+      "checked_at": "2026-12-28T13:01:10.692147+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 54,
+      "fetched": 56,
       "matched": 17,
-      "message": "15 email da PC-Radar + 2 bozze Muse → 54 voci",
-      "checked_at": "2026-12-28T12:45:51.315389+00:00"
+      "message": "16 email da PC-Radar + 2 bozze Muse → 56 voci",
+      "checked_at": "2026-12-28T13:01:11.642509+00:00"
     }
   ],
   "notified_signatures": [
@@ -614,7 +617,8 @@
     "tg_justtrackit|crucial pro ram ddr5 32gb kit (2x16gb) 6000mhz cl36, overclo|314",
     "email_keepa|zotac gaming geforce rtx 5070 ti solid sff (amazon usat|1250",
     "email_ebay|lexar nm790 2tb 2280 ssd nvm nvme come…|104",
-    "email_ebay|ssd lexar nm790 512 gb m.2 n...|144"
+    "email_ebay|ssd lexar nm790 512 gb m.2 n...|144",
+    "email_ebay|lexar eq790 1tb ssd m 2 2280...|199"
   ],
   "deleted_ids": [
     "tg_justtrackit-c0b61eabf067",
@@ -627,13 +631,15 @@
     "tg_justtrackit-8c010e6d3c28": 313.78,
     "email_keepa-d17024cfb071": 1249.99,
     "email_ebay-d36ad2c92756": 103.66,
-    "email_ebay-194ce538fbcf": 143.99
+    "email_ebay-194ce538fbcf": 143.99,
+    "email_ebay-8bc7587a06ed": 199.1
   },
   "notified_verdicts": {
     "email_muse-584ab1bea893": "WATCH_5070TI",
     "tg_justtrackit-8c010e6d3c28": "HOT_HYBRID",
     "email_keepa-d17024cfb071": "HOT_5070TI",
     "email_ebay-d36ad2c92756": "HOT_HYBRID",
-    "email_ebay-194ce538fbcf": "HOT_HYBRID"
+    "email_ebay-194ce538fbcf": "HOT_HYBRID",
+    "email_ebay-8bc7587a06ed": "HOT_HYBRID"
   }
 }
