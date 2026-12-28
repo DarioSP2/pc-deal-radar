@@ -238,7 +238,7 @@
     "email_muse-0d08fa92431c"
   ],
   "telegram_offset": 790181162,
-  "last_run_utc": "2026-12-28T15:20:48.528001+00:00",
+  "last_run_utc": "2026-12-28T15:31:23.502884+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -546,7 +546,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T15:20:43.706094+00:00"
+      "checked_at": "2026-12-28T15:31:17.963559+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -555,16 +555,16 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T15:20:43.706094+00:00"
+      "checked_at": "2026-12-28T15:31:17.963559+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
       "name": "DrivingItalia Mercatino Sim-Racing",
-      "status": "ok",
-      "fetched": 3,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": "3 thread letti",
-      "checked_at": "2026-12-28T15:20:43.706094+00:00"
+      "message": "ParseError: mismatched tag: line 93, column 2",
+      "checked_at": "2026-12-28T15:31:17.963559+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -573,7 +573,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T15:20:44.583174+00:00"
+      "checked_at": "2026-12-28T15:31:19.002071+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -582,7 +582,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T15:20:44.583174+00:00"
+      "checked_at": "2026-12-28T15:31:19.002071+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -591,7 +591,7 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T15:20:44.583193+00:00"
+      "checked_at": "2026-12-28T15:31:19.002092+00:00"
     },
     {
       "source_id": "email_hub",
@@ -600,7 +600,7 @@
       "fetched": 40,
       "matched": 9,
       "message": "21 email da PC-Radar + 3 bozze Muse → 40 voci",
-      "checked_at": "2026-12-28T15:20:45.335906+00:00"
+      "checked_at": "2026-12-28T15:31:20.049472+00:00"
     }
   ],
   "notified_signatures": [
