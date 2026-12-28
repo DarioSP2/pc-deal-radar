@@ -119,6 +119,23 @@ def _prune_old_deals(deals_by_id: dict[str, EvaluatedDeal], max_age_days: int = 
     return kept
 
 
+CORE_HEALTH_SOURCES = {"email_hub", "tg_justtrackit"}
+RE_SUBITO_AD_ID = re.compile(r"subito\.it/.+?(\d{6,})\.htm", re.IGNORECASE)
+RE_FB_AD_ID = re.compile(r"facebook\.com/marketplace/item/(\d+)", re.IGNORECASE)
+RE_EBAY_AD_ID = re.compile(r"ebay\.[a-z.]+/itm/(\d+)", re.IGNORECASE)
+
+
+def _extract_platform_item_key(url: str) -> tuple[str, str] | None:
+    c = canonicalize_url(url)
+    if m := RE_FB_AD_ID.search(c):
+        return ("fb", m.group(1))
+    if m := RE_SUBITO_AD_ID.search(c):
+        return ("subito", m.group(1))
+    if m := RE_EBAY_AD_ID.search(c):
+        return ("ebay", m.group(1))
+    return None
+
+
 def _normalize_city(location: str) -> str:
     """Estrae la citta principale in minuscolo (es. 'Bologna (BO)' -> 'bologna')."""
     base = location.split("(")[0].strip().lower()
@@ -127,7 +144,7 @@ def _normalize_city(location: str) -> str:
 
 
 def deduplicate_deals(deals: list[EvaluatedDeal]) -> list[EvaluatedDeal]:
-    """Collassa duplicati cross-link (shortlink @JustTrackIt, URL FB canonici, o stesso PC città+GPU+prezzo ±50 €)."""
+    """Collassa duplicati cross-link (shortlink @JustTrackIt, URL FB canonici, o stesso PC città+GPU+CPU+prezzo ±50 €)."""
     ordered = sorted(
         deals,
         key=lambda d: (0 if d.is_manual else 1, -d.score, d.first_seen_at or ""),
@@ -153,20 +170,28 @@ def deduplicate_deals(deals: list[EvaluatedDeal]) -> list[EvaluatedDeal]:
                 continue
             seen_sigs.add(sig)
 
-        # Deduplicazione cross-source per PC completi: stessa citta + stessa GPU + prezzo entro ±50 €
+        # Deduplicazione cross-source per PC completi: stessa citta + stessa GPU + prezzo ±50 €,
+        # MAI collassando due PC con CPU diverse o due item ID diversi sulla stessa piattaforma!
         if d.category in ("pc_5080", "pc_5070ti", "pc_4080super") and d.price is not None:
             city = _normalize_city(d.location)
+            d_key = _extract_platform_item_key(c_url)
             duplicate_of: EvaluatedDeal | None = None
             if city and city not in ("italia", "ue", "italia / ue"):
                 for prev in kept_pcs:
-                    if (
+                    if not (
                         prev.gpu == d.gpu
                         and _normalize_city(prev.location) == city
                         and prev.price is not None
                         and abs(prev.price - d.price) <= 50
                     ):
-                        duplicate_of = prev
-                        break
+                        continue
+                    if prev.cpu and d.cpu and prev.cpu.lower() != d.cpu.lower():
+                        continue
+                    p_key = _extract_platform_item_key(prev.url)
+                    if p_key and d_key and p_key[0] == d_key[0] and p_key[1] != d_key[1]:
+                        continue
+                    duplicate_of = prev
+                    break
             if duplicate_of is not None:
                 # Se il duplicato ha un URL piu specifico (es. /marketplace/item/...) lo trasferiamo sulla card principale
                 if duplicate_of.url.rstrip("/").endswith("facebook.com/marketplace") and "/marketplace/item/" in c_url:
@@ -179,7 +204,7 @@ def deduplicate_deals(deals: list[EvaluatedDeal]) -> list[EvaluatedDeal]:
 
 
 def _semantic_snapshot(state: dict[str, Any], deals_payload: dict[str, Any]) -> dict[str, Any]:
-    """Estrae solo lo stato sostanziale (esclusi timestamp volatili) per evitare commit inutili ogni 15 min."""
+    """Estrae solo lo stato sostanziale (esclusi timestamp volatili e flapping di sorgenti secondarie come RSS forum)."""
     deals_clean = [
         {k: v for k, v in d.items() if k not in ("first_seen_at", "published_at")}
         for d in deals_payload.get("deals", [])
@@ -187,6 +212,7 @@ def _semantic_snapshot(state: dict[str, Any], deals_payload: dict[str, Any]) -> 
     health_clean = [
         {"id": h.get("source_id"), "status": h.get("status"), "matched": h.get("matched")}
         for h in deals_payload.get("source_health", [])
+        if h.get("source_id") in CORE_HEALTH_SOURCES or int(h.get("matched") or 0) > 0
     ]
     return {
         "telegram_offset": state.get("telegram_offset", 0),
@@ -295,6 +321,38 @@ def apply_dashboard_action(
     Restituisce (numero_modifiche, needs_full_scan).
     """
     act = (action or "").strip().lower()
+    if act == "batch":
+        try:
+            ops = json.loads(payload_text or "[]")
+        except Exception:
+            return 0, False
+        if not isinstance(ops, list):
+            return 0, False
+        total_changed = 0
+        any_full_scan = False
+        for op in ops[:30]:
+            if not isinstance(op, dict):
+                continue
+            sub_act = str(op.get("action") or "").strip().lower()
+            if sub_act == "batch":
+                continue
+            sub_payload = op.get("payload", "")
+            if isinstance(sub_payload, dict):
+                sub_payload = json.dumps(sub_payload, ensure_ascii=False)
+            c, scan = apply_dashboard_action(
+                sub_act,
+                str(op.get("deal_id") or ""),
+                state,
+                manual_leads,
+                existing_deals,
+                note_text=str(op.get("note") or ""),
+                status_value=str(op.get("status") or ""),
+                payload_text=str(sub_payload or ""),
+            )
+            total_changed += c
+            any_full_scan = any_full_scan or scan
+        return total_changed, any_full_scan
+
     if act not in ("add", "delete", "archive", "unarchive", "note"):
         return 0, False
 
@@ -445,7 +503,7 @@ def run_radar(
     dash_payload = os.environ.get("RADAR_PAYLOAD") or ""
     fast_sync_only = False
     if (dash_action in ("delete", "archive", "unarchive", "note") and dash_deal_ids) or (
-        dash_action == "add" and dash_payload
+        dash_action in ("add", "batch") and dash_payload
     ):
         changed_cnt, needs_full_scan = apply_dashboard_action(
             dash_action,

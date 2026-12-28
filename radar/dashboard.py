@@ -333,7 +333,8 @@ def render_brief_html(payload: dict[str, Any]) -> str:
     body {{ font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 20px; line-height: 1.5; }}
     .wrap {{ max-width: 1000px; margin: 0 auto; }}
     a {{ color: #38bdf8; }}
-    table {{ width: 100%; border-collapse: collapse; margin: 12px 0 24px; background: #1e293b; border-radius: 8px; overflow: hidden; }}
+    .table-wrap {{ overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 24px; border-radius: 8px; }}
+    table {{ width: 100%; border-collapse: collapse; margin: 0; background: #1e293b; border-radius: 8px; overflow: hidden; }}
     th, td {{ border-bottom: 1px solid #334155; padding: 10px; text-align: left; vertical-align: top; font-size: 0.9rem; }}
     th {{ background: #0b1220; color: #94a3b8; font-size: 0.8rem; text-transform: uppercase; }}
     small {{ color: #94a3b8; }}
@@ -348,16 +349,16 @@ def render_brief_html(payload: dict[str, Any]) -> str:
     </p>
 
     <h2>1. PC Completi Attivi ({len(active_pcs)})</h2>
-    <table>
+    <div class="table-wrap"><table>
       <thead><tr><th>Score</th><th>Prezzo / TCO</th><th>Zona</th><th>Annuncio, Specifiche &amp; Note</th></tr></thead>
       <tbody>{''.join(pc_rows) or '<tr><td colspan="4">Nessun PC attivo</td></tr>'}</tbody>
-    </table>
+    </table></div>
 
     <h2>2. GPU Singole &amp; Componenti Ibridi ({len(active_parts)})</h2>
-    <table>
+    <div class="table-wrap"><table>
       <thead><tr><th>Score</th><th>Prezzo</th><th>Fonte</th><th>Offerta</th></tr></thead>
       <tbody>{''.join(part_rows) or '<tr><td colspan="4">Nessun componente attivo</td></tr>'}</tbody>
-    </table>
+    </table></div>
 
     <h2>3. Calcolatore Ibrido Live</h2>
     <ul>{sc_items}</ul>

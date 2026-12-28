@@ -660,16 +660,24 @@
       if (pendingRemoteTimer) clearTimeout(pendingRemoteTimer);
       pendingRemoteTimer = setTimeout(async () => {
         pendingRemoteTimer = null;
+        const ops = [];
         for (const act of ["delete", "archive", "unarchive"]) {
           if (!pendingRemote[act].size) continue;
           const ids = [...pendingRemote[act]];
           pendingRemote[act].clear();
-          try {
-            await dispatchGithubWorkflow(act, ids.join(","));
-            showToast(`☁️ Sync GitHub (${act}: ${ids.length}) inviato — globale tra ~30s`);
-          } catch (err) {
-            showToast(`⚠️ Errore Sync GitHub (${err.message}): controlla il PAT`);
+          ops.push({ action: act, deal_id: ids.join(",") });
+        }
+        if (!ops.length) return;
+        try {
+          if (ops.length === 1) {
+            await dispatchGithubWorkflow(ops[0].action, ops[0].deal_id);
+            showToast(`☁️ Sync GitHub (${ops[0].action}) inviato — globale tra ~30s`);
+          } else {
+            await dispatchGithubWorkflow("batch", "", { payload: JSON.stringify(ops) });
+            showToast(`☁️ Sync batch (${ops.length} azioni) inviato — globale tra ~30s`);
           }
+        } catch (err) {
+          showToast(`⚠️ Errore Sync GitHub (${err.message}): controlla il PAT`);
         }
       }, 1200);
       return true;

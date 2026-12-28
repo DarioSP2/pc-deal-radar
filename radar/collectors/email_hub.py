@@ -12,7 +12,7 @@ from email.utils import parseaddr
 from typing import Any
 
 from radar.models import RawListing, SourceHealth
-from radar.scoring import canonicalize_url, extract_price, make_stable_id
+from radar.scoring import canonicalize_url, extract_all_currency_prices, extract_price, make_stable_id
 
 RE_ANCHOR = re.compile(r'<a[^>]+href=["\'](https?://[^"\']+)["\'][^>]*>(.*?)</a>', re.S | re.I)
 RE_URL = re.compile(r"https?://[^\s<>\"'\)\]]+")
@@ -24,8 +24,10 @@ RE_SUBITO_ITEM = re.compile(
 )
 RE_EBAY_ITEM = re.compile(r"ebay\.[a-z]+/(?:itm|clk)/|rover\.ebay\.com|ebay\.us/", re.IGNORECASE)
 RE_EBAY_BUY_NOW = re.compile(
-    r"(?:(?:compralo\s+subito|buy\s+it\s+now|sofort[- ]?kaufen)[^€\d]{0,24}(?:€|\beur\b)?[ \t]*[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?(?:[ \t]*(?:€|\beur\b))?"
-    r"|(?:€|\beur\b)?[ \t]*[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?[ \t]*(?:€|\beur\b)?[^a-zA-Z]{0,16}(?:compralo\s+subito|buy\s+it\s+now|sofort[- ]?kaufen))",
+    r"(?:(?:compralo\s+subito|buy\s+it\s+now|sofort[- ]?kaufen)[^€\d]{0,24}(?:€|\beur\b|\beuro\b)[ \t]*[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?"
+    r"|(?:compralo\s+subito|buy\s+it\s+now|sofort[- ]?kaufen)[^€\d]{0,24}[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?[ \t]*(?:€|\beur\b|\beuro\b)"
+    r"|(?:€|\beur\b|\beuro\b)[ \t]*[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?[^a-zA-Z]{0,16}(?:compralo\s+subito|buy\s+it\s+now|sofort[- ]?kaufen)"
+    r"|[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?[ \t]*(?:€|\beur\b|\beuro\b)[^a-zA-Z]{0,16}(?:compralo\s+subito|buy\s+it\s+now|sofort[- ]?kaufen))",
     re.IGNORECASE,
 )
 RE_EBAY_AUCTION = re.compile(
@@ -57,6 +59,14 @@ RE_HW_TOKEN = re.compile(
     r"\b(?:rtx|rx|geforce|ryzen|intel|core|ddr[45]|nvme|ssd|hdd|aio|psu|b650|b850|x670|x870|mhz|cl\d{2}|[124]\s*tb|(?:16|32|64)\s*gb|\d{3,4}\s*w)\b",
     re.IGNORECASE,
 )
+RE_KEEPA_USED_PRICE = re.compile(
+    r"(?:usato|used|attuale|current|warehouse|seconda\s+mano|sceso\s+(?:a|sotto)|buy\s+box)[^€\d\n]{0,30}"
+    r"(?:(?:€|\beur\b|\beuro\b)[ \t]*[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?|[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?[ \t]*(?:€|\beur\b|\beuro\b))",
+    re.IGNORECASE,
+)
+RE_BUNDLE_PREFIX = re.compile(r"\b(?:blocco|bundle|kit\s+upgrade|combo)\b", re.IGNORECASE)
+
+
 RE_GENERIC_PC_PREFIX = re.compile(
     r"^(?:pc(?:\s+da)?\s+gaming(?:\s+high[- ]?end)?|pc\s+(?:fisso|completo|assemblato|desktop)|computer(?:\s+gaming)?|build(?:\s+gaming)?)(?:\s+(?:rtx\s*)?(?:5080|5070\s*ti|4080\s*super))?\s*[–—:\-]*\s*",
     re.IGNORECASE,
@@ -115,7 +125,7 @@ def _format_muse_pipe_line(raw_line: str) -> tuple[str, str]:
 
     is_pc_line = bool(
         re.search(r"\b(?:pc|computer|build|7800x3d|9800x3d|9850x3d|9950x3d|7700|9700x|aio)\b", no_url, re.IGNORECASE)
-    )
+    ) and not bool(RE_BUNDLE_PREFIX.search(no_url))
     if city:
         if is_pc_line:
             return f"PC {city} — {specs_str}", city
@@ -285,7 +295,13 @@ def _parse_keepa_email(
 
     price_hint = extract_price(subject)
     if price_hint is None:
-        price_hint = extract_price(text_body)
+        # In corpi Keepa multi-prezzo (es. Listino 1.599 / Nuovo 1.499 / Usato 1.199) cerca prima il prezzo Usato/attuale o il minimo!
+        used_m = RE_KEEPA_USED_PRICE.search(text_body)
+        if used_m:
+            price_hint = extract_price(used_m.group(0))
+        if price_hint is None:
+            all_cur = extract_all_currency_prices(text_body)
+            price_hint = min(all_cur) if all_cur else extract_price(text_body)
 
     if not clean_title:
         return []
@@ -365,6 +381,7 @@ def parse_alert_email(
 
     extracted: list[RawListing] = []
     seen_urls: set[str] = set()
+    skipped_ebay_auctions = False
 
     # 1. Estrazione multi-annuncio da link HTML significativi (Subito/eBay/Idealo/Keepa/Muse)
     if html_body:
@@ -446,13 +463,15 @@ def parse_alert_email(
             if len(clean_title) < 8:
                 continue
 
-            # Su eBay: esclude le aste pure ("0 offerte" / "3 bids") e preferisce il prezzo Compralo Subito se presente
+            # Su eBay: esclude le aste pure ("0 offerte" / "3 bids") e preferisce il prezzo Compralo Subito valido
             ebay_price_hint: float | None = None
             if source_id == "email_ebay":
                 bn_m = RE_EBAY_BUY_NOW.search(context)
-                if bn_m:
-                    ebay_price_hint = extract_price(bn_m.group(0))
+                bn_price = extract_price(bn_m.group(0)) if bn_m else None
+                if bn_price is not None:
+                    ebay_price_hint = bn_price
                 elif RE_EBAY_AUCTION.search(context):
+                    skipped_ebay_auctions = True
                     continue
 
             seen_urls.add(url)
@@ -472,6 +491,8 @@ def parse_alert_email(
 
     if extracted:
         return extracted[:20]
+    if skipped_ebay_auctions:
+        return []
 
     # 2. Digest testuali multi-riga o bozze Muse (anche a 1 sola riga con eventuale preambolo)
     lines = [ln.strip() for ln in text_body.splitlines() if ln.strip()]

@@ -11,7 +11,7 @@ from radar.collectors.rss_forum import parse_rss_xml
 from radar.collectors.telegram_channel import parse_telegram_channel_html
 from radar.dashboard import build_dashboard_payload, render_brief_html, render_brief_markdown
 from radar.models import EvaluatedDeal, RawListing, SourceHealth
-from radar.runner import _prune_old_deals, apply_dashboard_action, deduplicate_deals
+from radar.runner import _prune_old_deals, _semantic_snapshot, apply_dashboard_action, deduplicate_deals
 from radar.scoring import canonicalize_url, evaluate_listing, extract_price
 from radar.telegram_bot import parse_manual_entry_from_text, send_new_deal_alerts, split_pasted_entries
 
@@ -577,6 +577,101 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         payload = build_dashboard_payload([caserta], [], RULES)
         self.assertFalse(payload["hybrid_tracker"]["best_parts"]["gpu_4080super"]["is_live"])
         self.assertEqual(payload["hybrid_tracker"]["best_parts"]["gpu_4080super"]["price"], 1050)
+
+    def test_v3_review_fixes_dedup_keepa_batch_ebay_slug_and_churn(self) -> None:
+        known = SOURCES["email_hub"]["known_sender_domains"]
+
+        # 1. Bug #1 v3: deduplicate_deals() NON deve collassare due PC diversi nella stessa citta (CPU diversa o FB item ID diverso!)
+        bo_manual = EvaluatedDeal(
+            id="lead-bologna", title="PC Bologna 7800X3D", url="https://www.facebook.com/marketplace/item/1156867690443405",
+            source="Manuale", source_id="manual", category="pc_5070ti", verdict="WATCH_5070TI",
+            score=81, price=2650.0, location="Bologna (BO)", is_local=True, gpu="RTX 5070 Ti 16GB",
+            cpu="Ryzen 7 7800X3D", ram="32GB", storage="1TB", psu="850W", is_manual=True,
+        )
+        bo_new_cpu = EvaluatedDeal(
+            id="muse-bo-9800", title="PC Bologna 9800X3D", url="https://www.facebook.com/marketplace/item/9999999999999999",
+            source="Meta Muse", source_id="email_muse", category="pc_5070ti", verdict="WATCH_5070TI",
+            score=85, price=2600.0, location="Bologna (BO)", is_local=True, gpu="RTX 5070 Ti 16GB",
+            cpu="Ryzen 7 9800X3D", ram="32GB", storage="2TB", psu="850W", is_manual=False,
+        )
+        bo_same_cpu_diff_id = EvaluatedDeal(
+            id="muse-bo-other", title="PC Bologna 7800X3D Altro", url="https://www.facebook.com/marketplace/item/8888888888888888",
+            source="Meta Muse", source_id="email_muse", category="pc_5070ti", verdict="WATCH_5070TI",
+            score=82, price=2620.0, location="Bologna (BO)", is_local=True, gpu="RTX 5070 Ti 16GB",
+            cpu="Ryzen 7 7800X3D", ram="32GB", storage="2TB", psu="850W", is_manual=False,
+        )
+        deduped = deduplicate_deals([bo_manual, bo_new_cpu, bo_same_cpu_diff_id])
+        self.assertEqual(len(deduped), 3)
+
+        # 2. Bug #2 v3: Keepa body multi-prezzo senza prezzo nell'oggetto -> prende 1199.99 (Usato/min), NON 1599.0!
+        keepa_multi = parse_alert_email(
+            "Avviso prezzo: ZOTAC GAMING GeForce RTX 5070 Ti SOLID",
+            "alerts@keepa.com",
+            "Prezzo di listino: € 1,599.00\nNuovo: € 1,499.00\nUsato su Amazon.it: € 1,199.99\nhttps://dyn-2.keepa.com/r/?domain=8&asin=B0F4359C6F&path=USED",
+            "",
+            "Mon, 28 Dec 2026 12:00:00 +0000",
+            known,
+        )
+        self.assertEqual(len(keepa_multi), 1)
+        self.assertEqual(keepa_multi[0].price_hint, 1199.99)
+        ev_k = evaluate_listing(keepa_multi[0], RULES)
+        self.assertIsNotNone(ev_k)
+        assert ev_k is not None
+        self.assertEqual(ev_k.verdict, "HOT_5070TI")
+
+        # 3. Bug #3 v3: flapping di drivingitalia_mercatino (matched=0) non cambia _semantic_snapshot!
+        snap1 = _semantic_snapshot({}, {"deals": [], "source_health": [
+            {"source_id": "email_hub", "status": "ok", "matched": 2},
+            {"source_id": "drivingitalia_mercatino", "status": "ok", "matched": 0},
+        ]})
+        snap2 = _semantic_snapshot({}, {"deals": [], "source_health": [
+            {"source_id": "email_hub", "status": "ok", "matched": 2},
+            {"source_id": "drivingitalia_mercatino", "status": "error", "matched": 0},
+        ]})
+        self.assertEqual(snap1, snap2)
+
+        # 4. Bug #4 v3: eBay URL con slug + guardia bn_price is not None su aste spurie
+        self.assertEqual(
+            canonicalize_url("https://www.ebay.it/itm/Lexar-NM790-2TB-NVMe/960356891880?hash=xyz&mkevt=1"),
+            "https://www.ebay.it/itm/960356891880",
+        )
+        spurious_auction = """
+        <html><body><table><tr><td>
+          <a href="https://www.ebay.it/itm/DDR5-32GB/333333333">Corsair 32GB DDR5 6000 - Compralo Subito</a>
+          <div>Asta · 2 offerte · EUR 150,00</div>
+        </td></tr></table></body></html>
+        """
+        self.assertEqual(parse_alert_email("Nuovi oggetti", "ebay@ebay.it", "", spurious_auction, "2026-12-28", known), [])
+
+        # 5. Blocco AM5 da Muse NON deve prendere prefisso "PC Savona —"
+        am5_muse = parse_alert_email(
+            "Muse Marketplace", "draft@muse.ai",
+            "- Blocco AM5 | Ryzen 7 7800X3D / B650 / 32GB DDR5 | 620 € | Savona (SV) | https://www.facebook.com/marketplace/item/777777",
+            "", "2026-12-28", known, from_drafts=True,
+        )
+        self.assertEqual(len(am5_muse), 1)
+        self.assertFalse(am5_muse[0].title.startswith("PC "))
+        self.assertIn("(Savona (SV))", am5_muse[0].title)
+
+        # 6. Action=batch atomico (note + delete + add in un solo dispatch!)
+        st: dict = {"deleted_ids": [], "archived_ids": []}
+        leads = [{"id": "lead-1", "title": "PC 1", "status": "nuovo", "url": "https://www.facebook.com/marketplace/item/1"}]
+        ex = {"auto-9": bo_new_cpu}
+        batch_ops = json.dumps([
+            {"action": "note", "deal_id": "lead-1", "status": "trattativa", "note": "Nota batch"},
+            {"action": "delete", "deal_id": "auto-9"},
+            {"action": "add", "payload": {"title": "PC Savona (SV) — 9800X3D + 5070 Ti", "url": "https://www.facebook.com/marketplace/item/2", "price": 2350}},
+        ])
+        ch, need_scan = apply_dashboard_action("batch", "", st, leads, ex, payload_text=batch_ops)
+        self.assertGreaterEqual(ch, 3)
+        self.assertFalse(need_scan)
+        self.assertEqual(leads[0]["notes"], "Nota batch")
+        self.assertNotIn("auto-9", ex)
+        self.assertEqual(len(leads), 2)
+
+        # 7. brief.html avvolge le tabelle in .table-wrap per mobile 390px
+        html_brief = render_brief_html(build_dashboard_payload([bo_manual], [], RULES))
+        self.assertIn('class="table-wrap"', html_brief)
 
     def test_fb_url_canonicalization_and_dedup(self) -> None:
         self.assertEqual(

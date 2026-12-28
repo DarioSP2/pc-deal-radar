@@ -122,20 +122,20 @@ RE_GPU_VRAM = re.compile(
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 RE_FB_ITEM_ID = re.compile(r"facebook\.com/marketplace/item/(\d+)", re.IGNORECASE)
-RE_EBAY_ITM_ID = re.compile(r"(ebay\.[a-z.]+/itm/\d+)", re.IGNORECASE)
+RE_EBAY_ITM_ID = re.compile(r"(ebay\.[a-z.]+/itm/)(?:[^/?#]+/)?(\d+)", re.IGNORECASE)
 RE_SMALL_SSD = re.compile(r"\b(?:1\s*tb|1000\s*gb|512\s*gb|500\s*gb|256\s*gb|250\s*gb)\b", re.IGNORECASE)
 RE_SMALL_RAM = re.compile(r"\b(?:16\s*gb|8\s*gb|2\s*[x×]\s*8\s*(?:gb)?)\b", re.IGNORECASE)
 
 
 def canonicalize_url(url: str) -> str:
-    """Normalizza URL Facebook Marketplace, eBay /itm/<id> e rimuove parametri tracking volatili su Subito."""
+    """Normalizza URL Facebook Marketplace, eBay /itm/[slug/]<id> e rimuove parametri tracking volatili su Subito."""
     clean = url.strip()
     m = RE_FB_ITEM_ID.search(clean)
     if m:
         return f"https://www.facebook.com/marketplace/item/{m.group(1)}"
     em = RE_EBAY_ITM_ID.search(clean)
     if em:
-        return f"https://www.{em.group(1).lower()}"
+        return f"https://www.{em.group(1).lower()}{em.group(2)}"
     low = clean.lower()
     if "subito.it/" in low and "?" in clean:
         parts = urlsplit(clean)
@@ -179,6 +179,18 @@ def _parse_italian_number(raw: str) -> float | None:
     if val < 70 or val > 9500:
         return None
     return round(val, 2)
+
+
+def extract_all_currency_prices(text: str) -> list[float]:
+    """Restituisce tutti gli importi validi con valuta esplicita (€ / EUR / euro) ordinati per posizione."""
+    found: list[tuple[int, float]] = []
+    for regex in (RE_PRICE_AFTER_CUR, RE_PRICE_BEFORE_CUR):
+        for match in regex.finditer(text):
+            val = _parse_italian_number(match.group(1))
+            if val is not None:
+                found.append((match.start(), val))
+    found.sort(key=lambda x: x[0])
+    return [v for _, v in found]
 
 
 def extract_price(text: str, price_hint: float | None = None) -> float | None:

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "Azione opzionale (scan, add, delete, archive, unarchive, note)"
+        description: "Azione opzionale (scan, add, batch, delete, archive, unarchive, note)"
         required: false
         default: "scan"
       deal_id:
@@ -22,7 +22,7 @@ on:
         required: false
         default: ""
       payload:
-        description: "Testo o JSON annuncio (solo per action=add)"
+        description: "Testo o JSON annuncio (per action=add) oppure array JSON di operazioni (per action=batch)"
         required: false
         default: ""
 
