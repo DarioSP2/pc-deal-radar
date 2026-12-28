@@ -211,7 +211,8 @@
     "email_muse-2a744e3b4dbf": "2026-12-28T14:40:52.951785+00:00",
     "email_muse-744b61090bf7": "2026-12-28T14:40:52.951785+00:00",
     "email_muse-7692159e2f2a": "2026-12-28T14:40:52.951785+00:00",
-    "email_muse-556f35821888": "2026-12-28T14:40:52.951785+00:00"
+    "email_muse-556f35821888": "2026-12-28T14:40:52.951785+00:00",
+    "manual-5f8318ba8c94": "2026-12-28T17:10:53.499458+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -237,8 +238,8 @@
     "email_muse-2435c02cc83d",
     "email_muse-0d08fa92431c"
   ],
-  "telegram_offset": 790181162,
-  "last_run_utc": "2026-12-28T17:01:12.267507+00:00",
+  "telegram_offset": 790181167,
+  "last_run_utc": "2026-12-28T17:10:53.499458+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -270,8 +271,8 @@
       "published_at": "2026-12-28T02:45:00+01:00",
       "first_seen_at": "2026-12-28T01:48:43.209809+00:00",
       "is_manual": true,
-      "status": "nuovo",
-      "notes": "Componentistica eccellente: ASUS ROG STRIX B850-F ATX, 2TB Kingston FURY Renegade PCIe 4.0, MSI MPG A850G 850W Gold ATX 3.0, AIO Thermalright 360 LCD, scatole originali, prova dal vivo OK. ~55 min da Bologna: verificare presenza fatture, target trattativa 2.350–2.450 €."
+      "status": "contattato",
+      "notes": "contattato — Ordini Amazon 5–8/05/2025 (mobo/CPU), GPU 5070 Ti 3ª mano da eBay (garanzia non attivabile), altro interessato. Attesa case/date, target rivisto 2'250 – 2'300 €."
     },
     {
       "id": "lead-bologna-5070ti",
@@ -342,6 +343,40 @@
       "is_manual": true,
       "status": "contattato",
       "notes": "ASUS TUF Gaming B650-E WiFi, 32GB DDR5, Lexar NM790 2TB PCIe 4.0, Thermalright Royal Knight 120, Enermax Revolution III 850W Gold ATX 3.1, fatture 2025. Contattato il 22/12 a 2.200 €, nessuna risposta. Breve follow-up il 2–3 gennaio a 2.200–2.250 € max (margine upgrade X3D)."
+    },
+    {
+      "id": "manual-5f8318ba8c94",
+      "title": "PC Genova (GE) — Ryzen 7 7800X3D + Palit RTX 5070 Ti GamingPro-S + MSI B650 + 32GB DDR5 6000 + 1TB NVMe",
+      "url": "https://www.facebook.com/marketplace/item/1345723434325687",
+      "source": "Facebook Marketplace (via Bot/Muse)",
+      "source_id": "manual",
+      "category": "pc_5070ti",
+      "verdict": "WATCH_5070TI",
+      "score": 81,
+      "price": 2600.0,
+      "location": "Genova",
+      "is_local": true,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "Ryzen 7 7800X3D",
+      "ram": "32GB DDR5 6000",
+      "storage": "1TB NVMe",
+      "psu": "",
+      "effective_price": 2750.0,
+      "discount_pct": null,
+      "reasons": [
+        "TCO stimato 2750 € (+150 € 2° SSD) — +335 € sul cap netto 2415 €",
+        "Ritiro comodo (Fascia 1 ≤45 min): Genova",
+        "CPU ideale VR/sim: Ryzen 7 7800X3D"
+      ],
+      "warnings": [
+        "Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe"
+      ],
+      "target_price_hint": "Target trattativa: 2.215 – 2.315 €",
+      "published_at": "2026-12-28T17:10:43.548924+00:00",
+      "first_seen_at": "2026-12-28T17:10:53.529414+00:00",
+      "is_manual": true,
+      "status": "trattativa",
+      "notes": "trattativa — Titano V7 (25/06/2025), MSI B650, Palit 5070 Ti GamingPro-S, 1TB, no scatola PSU, sigillo vetro. Attesa modello PSU, target 2'200 – 2'250 € (max 2'300 €)."
     },
     {
       "id": "manual-96567b3f50f9",
@@ -472,70 +507,6 @@
       "is_manual": false,
       "status": "nuovo",
       "notes": ""
-    },
-    {
-      "id": "email_keepa-d17024cfb071",
-      "title": "ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF (Amazon Usato)",
-      "url": "https://www.amazon.it/dp/B0F4359C6F?aod=1",
-      "source": "Keepa Amazon (Alert)",
-      "source_id": "email_keepa",
-      "category": "gpu_5070ti",
-      "verdict": "HOT_5070TI",
-      "score": 84,
-      "price": 1249.99,
-      "location": "Amazon.it (Usato)",
-      "is_local": false,
-      "gpu": "RTX 5070 Ti 16GB",
-      "cpu": "",
-      "ram": "",
-      "storage": "",
-      "psu": "",
-      "effective_price": 1249.99,
-      "discount_pct": 22,
-      "reasons": [
-        "RTX 5070 Ti singola (-22% vs nuovo 1.596 €)"
-      ],
-      "warnings": [],
-      "target_price_hint": "Con blocco AM5 usato (~650 €) → totale ~2399 € (tutto nuovo ~2739 €)",
-      "published_at": "Mon, 28 Dec 2026 08:16:15 +0000 (UTC)",
-      "first_seen_at": "2026-12-28T11:01:12.115793+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
-    {
-      "id": "email_muse-2a744e3b4dbf",
-      "title": "Pc gaming fascia alta | AMD Ryzen 7 7800X3D / NVIDIA RTX 5070 Ti 16GB / 32GB DDR5 / SSD 1TB / n.d. | 2600 € | Genova (GE)",
-      "url": "https://www.facebook.com/marketplace/item/1345723434325687",
-      "source": "Meta Muse (Marketplace)",
-      "source_id": "email_muse",
-      "category": "pc_5070ti",
-      "verdict": "WATCH_5070TI",
-      "score": 81,
-      "price": 2600.0,
-      "location": "Genova",
-      "is_local": true,
-      "gpu": "RTX 5070 Ti 16GB",
-      "cpu": "Ryzen 7 7800X3D",
-      "ram": "32GB DDR5",
-      "storage": "1TB NVMe",
-      "psu": "",
-      "effective_price": 2750.0,
-      "discount_pct": null,
-      "reasons": [
-        "TCO stimato 2750 € (+150 € 2° SSD) — +335 € sul cap netto 2415 €",
-        "Ritiro comodo (Fascia 1 ≤45 min): Genova",
-        "CPU ideale VR/sim: Ryzen 7 7800X3D"
-      ],
-      "warnings": [
-        "Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe"
-      ],
-      "target_price_hint": "Target trattativa: 2.215 – 2.315 €",
-      "published_at": "Mon, 28 Dec 2026 06:38:23 -0800",
-      "first_seen_at": "2026-12-28T14:40:52.997940+00:00",
-      "is_manual": false,
-      "status": "trattativa",
-      "notes": "trattativa — Titano V7 (25/06/2025), MSI B650 Gaming Plus WiFi, Palit 5070 Ti GamingPro-S, 1TB, no scatola PSU, sigillo vetro. Attesa modello PSU, target 2'200 – 2'250 € (max 2'300 €)."
     }
   ],
   "source_health": [
@@ -546,7 +517,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T17:01:07.206818+00:00"
+      "checked_at": "2026-12-28T17:10:45.280294+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -555,7 +526,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T17:01:07.206818+00:00"
+      "checked_at": "2026-12-28T17:10:45.280294+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -564,7 +535,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T17:01:07.206818+00:00"
+      "checked_at": "2026-12-28T17:10:45.280294+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -573,7 +544,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T17:01:08.576167+00:00"
+      "checked_at": "2026-12-28T17:10:46.312287+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -582,7 +553,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T17:01:08.576167+00:00"
+      "checked_at": "2026-12-28T17:10:46.312287+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -591,16 +562,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T17:01:08.576183+00:00"
+      "checked_at": "2026-12-28T17:10:46.312305+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
       "fetched": 40,
-      "matched": 9,
+      "matched": 7,
       "message": "21 email da PC-Radar + 3 bozze Muse → 40 voci",
-      "checked_at": "2026-12-28T17:01:09.536736+00:00"
+      "checked_at": "2026-12-28T17:10:47.080289+00:00"
     }
   ],
   "notified_signatures": [
@@ -638,10 +609,12 @@
     "email_muse-16441c03dedc",
     "email_muse-f7b7210f1b52",
     "email_muse-2435c02cc83d",
-    "email_muse-0d08fa92431c"
+    "email_muse-0d08fa92431c",
+    "email_muse-2a744e3b4dbf",
+    "email_keepa-d17024cfb071"
   ],
   "deal_notes": {
-    "email_muse-2a744e3b4dbf": "trattativa — Titano V7 (25/06/2025), MSI B650 Gaming Plus WiFi, Palit 5070 Ti GamingPro-S, 1TB, no scatola PSU, sigillo vetro. Attesa modello PSU, target 2'200 – 2'250 € (max 2'300 €)."
+    "email_muse-2a744e3b4dbf": "trattativa — Titano V7 (25/06/2025), MSI B650, Palit 5070 Ti GamingPro-S, 1TB, no scatola PSU, sigillo vetro. Attesa modello PSU, target 2'200 – 2'250 € (max 2'300 €)."
   },
   "deal_statuses": {
     "email_muse-2a744e3b4dbf": "trattativa"
