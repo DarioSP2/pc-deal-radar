@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T04:45:48.380484+00:00",
+    "generated_at_utc": "2026-12-28T06:15:45.208491+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,7 +58,7 @@
       }
     },
     "counts": {
-      "active_total": 5,
+      "active_total": 6,
       "hot_5070ti": 0,
       "watch_5070ti": 4,
       "affarone_4080s": 0,
@@ -131,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T04:45:45.334623+00:00"
+      "checked_at": "2026-12-28T06:15:41.921736+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -140,7 +140,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T04:45:45.334623+00:00"
+      "checked_at": "2026-12-28T06:15:41.921736+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -149,7 +149,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T04:45:45.334623+00:00"
+      "checked_at": "2026-12-28T06:15:41.921736+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -158,7 +158,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T04:45:46.758104+00:00"
+      "checked_at": "2026-12-28T06:15:42.832505+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -167,7 +167,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T04:45:46.758104+00:00"
+      "checked_at": "2026-12-28T06:15:42.832505+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -176,16 +176,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T04:45:46.758121+00:00"
+      "checked_at": "2026-12-28T06:15:42.832523+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 3,
-      "matched": 2,
-      "message": "2 email da PC-Radar + 1 bozze Muse → 3 voci",
-      "checked_at": "2026-12-28T04:45:47.726889+00:00"
+      "fetched": 8,
+      "matched": 3,
+      "message": "7 email da PC-Radar + 1 bozze Muse → 8 voci",
+      "checked_at": "2026-12-28T06:15:43.727591+00:00"
     }
   ],
   "deals": [
@@ -353,6 +353,36 @@
       "target_price_hint": "Target ibrido: ≤ 260 €",
       "published_at": "2026-12-25T23:02:09+00:00",
       "first_seen_at": "2026-12-27T23:01:48.740140+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_subito-1489b9050787",
+      "title": "5070 Ti in Tutta Italia ha 3 nuovi annunci per te",
+      "url": "https://www.subito.it/annunci-italia/vendita/elettronica/?kxconfid=u2p484vrw&order=datedesc&ps=1000&q=5070+ti&utm_campaign=free-engagement-saved_searches_email&utm_content=20261228&utm_medium=transactional_mail&utm_source=knocker&utm_term=060138_A",
+      "source": "Subito.it (Alert)",
+      "source_id": "email_subito",
+      "category": "gpu_5070ti",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 45,
+      "price": null,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": null,
+      "discount_pct": null,
+      "reasons": [],
+      "warnings": [
+        "Prezzo non rilevato automaticamente: apri l'annuncio"
+      ],
+      "target_price_hint": "",
+      "published_at": "Mon, 28 Dec 2026 06:01:38 +0000 (UTC)",
+      "first_seen_at": "2026-12-28T06:15:45.203032+00:00",
       "is_manual": false,
       "status": "nuovo",
       "notes": ""
