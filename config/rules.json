@@ -9,6 +9,16 @@
     "reference_core_1tb": 1346
   },
   "thresholds": {
+    "pc_5080": {
+      "scam_below": 1700,
+      "hot_max": 2500,
+      "watch_max": 2800
+    },
+    "gpu_5080": {
+      "scam_below": 1000,
+      "hot_max": 1300,
+      "watch_max": 1380
+    },
     "pc_5070ti": {
       "scam_below": 1600,
       "hot_max": 2450,
@@ -45,7 +55,7 @@
       "watch_max": 230
     }
   },
-  "local_regions": [
+  "local_tier1_regions": [
     "bologna",
     "crevalcore",
     "imola",
@@ -58,16 +68,6 @@
     "cento",
     "modena",
     "maranello",
-    "ferrara",
-    "milano",
-    "monza",
-    "sesto san giovanni",
-    "cinisello",
-    "pioltello",
-    "rho",
-    "segrate",
-    "san donato",
-    "corsico",
     "savona",
     "varazze",
     "albisola",
@@ -78,8 +78,24 @@
     "cairo montenotte",
     "arenzano",
     "cogoleto",
-    "genova",
-    "imperia",
+    "genova"
+  ],
+  "local_tier1_tags": [
+    "bo",
+    "mo",
+    "sv",
+    "ge"
+  ],
+  "local_tier2_regions": [
+    "milano",
+    "monza",
+    "sesto san giovanni",
+    "cinisello",
+    "pioltello",
+    "rho",
+    "segrate",
+    "san donato",
+    "corsico",
     "acqui terme",
     "ovada",
     "alessandria",
@@ -87,18 +103,11 @@
     "cuneo",
     "alba",
     "mondovi",
-    "mondovì",
-    "liguria"
+    "mondovì"
   ],
-  "local_province_tags": [
-    "bo",
-    "mo",
-    "fe",
+  "local_tier2_tags": [
     "mi",
     "mb",
-    "sv",
-    "ge",
-    "im",
     "al",
     "at",
     "cn"
@@ -128,12 +137,9 @@
     "box only",
     "empty box",
     "non funzionante",
-    "guasta",
-    "guasto",
-    "rotta",
-    "rotto",
+    "non testato",
+    "non testata",
     "per ricambi",
-    "da testare",
     "for parts",
     "visto e piaciuto",
     "[venduto]",
@@ -141,16 +147,14 @@
     "già venduto",
     "gia venduto",
     "venduto altrove",
-    "chiudere",
     "si può chiudere",
     "si puo chiudere",
-    "cerco ",
     "[cerco",
-    "[acquisto",
-    "compro "
+    "[acquisto"
   ],
   "telegram": {
     "notify_verdicts": [
+      "HOT_5080",
       "HOT_5070TI",
       "AFFARONE_4080S",
       "WATCH_5070TI",

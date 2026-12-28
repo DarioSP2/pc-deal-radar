@@ -115,35 +115,40 @@
     "tg_justtrackit-c5494ef942b1"
   ],
   "telegram_offset": 790181156,
-  "last_run_utc": "2026-12-28T01:01:36.100377+00:00",
+  "last_run_utc": "2026-12-28T01:09:43.088853+00:00",
   "deals": [
     {
-      "id": "hwupgrade_comp-c07cf52a6233",
-      "title": "(Ivrea TO + sped) Ryzen 7950X, Ryzen 7950X3D, Asus X670e Hero",
-      "url": "https://www.hwupgrade.it/forum/showthread.php?t=3055430",
-      "source": "HWUpgrade Mercatino Componenti",
-      "source_id": "hwupgrade_comp",
-      "category": "am5_bundle",
-      "verdict": "CHECK_NO_PRICE",
-      "score": 52,
-      "price": 280.0,
-      "location": "Italia / UE",
-      "is_local": false,
-      "gpu": "—",
-      "cpu": "Ryzen 9 7950X3D",
-      "ram": "",
-      "storage": "",
-      "psu": "",
-      "reasons": [],
-      "warnings": [
-        "Prezzo parziale/singolo pezzo (280 €): verifica se riferito all'intero blocco"
+      "id": "lead-bologna-5070ti",
+      "title": "PC Bologna — Ryzen 7 7800X3D + PNY RTX 5070 Ti OC 16GB + 32GB CL38 + RM850e ATX 3.1",
+      "url": "https://www.facebook.com/marketplace/",
+      "source": "Facebook Marketplace (Manuale)",
+      "source_id": "manual",
+      "category": "pc_5070ti",
+      "verdict": "WATCH_5070TI",
+      "score": 95,
+      "price": 2650.0,
+      "location": "Bologna (BO)",
+      "is_local": true,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "Ryzen 7 7800X3D",
+      "ram": "32GB DDR5 6000 CL38",
+      "storage": "1TB NVMe",
+      "psu": "RM850",
+      "reasons": [
+        "PC RTX 5070 Ti trattabile (2650 €, margine -250 €)",
+        "Ritiro comodo (Fascia 1 SV/GE · BO): Bologna (BO)",
+        "CPU ideale VR/sim: Ryzen 7 7800X3D",
+        "Menziona fattura/garanzia"
       ],
-      "target_price_hint": "",
-      "published_at": "2026-12-27T20:57:39.863365+00:00",
-      "first_seen_at": "2026-12-27T20:57:47.294892+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
+      "warnings": [
+        "Solo 1TB SSD: calcolare 100–200 € per futura espansione"
+      ],
+      "target_price_hint": "Trattativa target: 2.300 – 2.415 €",
+      "published_at": "2026-12-27T11:50:00+01:00",
+      "first_seen_at": "2026-12-27T20:57:47.313468+00:00",
+      "is_manual": true,
+      "status": "trattativa",
+      "notes": "Sceso da 2.850 € a 2.650 € (fattura Amazon estate 2025). ASRock B850M Pro-A WiFi, 1TB TeamGroup G50. CL38 ha impatto <1% su 7800X3D in VR ma usala come leva con 1TB per chiudere a 2.300–2.350 € (max 2.400 €)."
     },
     {
       "id": "lead-crevalcore-5070ti",
@@ -164,51 +169,18 @@
       "psu": "850 W",
       "reasons": [
         "PC RTX 5070 Ti trattabile (2800 €, margine -400 €)",
-        "Ritiro a mano fattibile: Crevalcore (BO)",
+        "Ritiro comodo (Fascia 1 SV/GE · BO): Crevalcore (BO)",
         "CPU top: Ryzen 7 9800X3D"
       ],
       "warnings": [
         "Solo 1TB SSD: calcolare 100–200 € per futura espansione"
       ],
-      "target_price_hint": "Trattativa target: 2.300 – 2.450 €",
+      "target_price_hint": "Trattativa target: 2.300 – 2.415 €",
       "published_at": "2026-12-27T11:50:00+01:00",
       "first_seen_at": "2026-12-27T20:57:47.313289+00:00",
       "is_manual": true,
       "status": "trattativa",
       "notes": "Miglior hardware del lotto. RAM 6400 CL30 (capacità da confermare!), SSD 1TB Crucial, PSU MSI 850W Gold, preso ad agosto (anno da verificare). Target trattativa a inizio gennaio: 2.400–2.500 €."
-    },
-    {
-      "id": "lead-bologna-5070ti",
-      "title": "PC Bologna — Ryzen 7 7800X3D + PNY RTX 5070 Ti OC 16GB + 32GB CL38 + RM850e ATX 3.1",
-      "url": "https://www.facebook.com/marketplace/",
-      "source": "Facebook Marketplace (Manuale)",
-      "source_id": "manual",
-      "category": "pc_5070ti",
-      "verdict": "WATCH_5070TI",
-      "score": 95,
-      "price": 2650.0,
-      "location": "Bologna (BO)",
-      "is_local": true,
-      "gpu": "RTX 5070 Ti 16GB",
-      "cpu": "Ryzen 7 7800X3D",
-      "ram": "32GB DDR5 6000 CL38",
-      "storage": "1TB NVMe",
-      "psu": "RM850",
-      "reasons": [
-        "PC RTX 5070 Ti trattabile (2650 €, margine -250 €)",
-        "Ritiro a mano fattibile: Bologna (BO)",
-        "CPU ideale VR/sim: Ryzen 7 7800X3D",
-        "Menziona fattura/garanzia"
-      ],
-      "warnings": [
-        "Solo 1TB SSD: calcolare 100–200 € per futura espansione"
-      ],
-      "target_price_hint": "Trattativa target: 2.300 – 2.450 €",
-      "published_at": "2026-12-27T11:50:00+01:00",
-      "first_seen_at": "2026-12-27T20:57:47.313468+00:00",
-      "is_manual": true,
-      "status": "trattativa",
-      "notes": "Sceso da 2.850 € a 2.650 € (fattura Amazon estate 2025). ASRock B850M Pro-A WiFi, 1TB TeamGroup G50. CL38 ha impatto <1% su 7800X3D in VR ma usala come leva con 1TB per chiudere a 2.300–2.350 € (max 2.400 €)."
     },
     {
       "id": "lead-maranello-5070ti",
@@ -229,14 +201,14 @@
       "psu": "",
       "reasons": [
         "PC RTX 5070 Ti trattabile (2499 €, margine -99 €)",
-        "Ritiro a mano fattibile: Maranello (MO)",
+        "Ritiro comodo (Fascia 1 SV/GE · BO): Maranello (MO)",
         "Storage adeguato (2TB NVMe)",
         "Menziona fattura/garanzia"
       ],
       "warnings": [
         "CPU non-X3D (Ryzen 7 7700): lasciare margine per eventuale upgrade X3D"
       ],
-      "target_price_hint": "Trattativa target: 2.300 – 2.450 €",
+      "target_price_hint": "Trattativa target: 2.300 – 2.415 €",
       "published_at": "2026-12-27T11:50:00+01:00",
       "first_seen_at": "2026-12-27T20:57:47.313634+00:00",
       "is_manual": true,
@@ -319,40 +291,12 @@
       "storage": "",
       "psu": "",
       "reasons": [
-        "RAM 32GB DDR5-6000 sotto picco mercato (314 €)"
+        "RAM 32GB DDR5-6000 sotto picco mercato (nuovo 523 €) (314 €)"
       ],
       "warnings": [],
       "target_price_hint": "Target ibrido: ≤ 260 €",
       "published_at": "2026-12-25T23:02:09+00:00",
       "first_seen_at": "2026-12-27T23:01:48.740140+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
-    {
-      "id": "tg_justtrackit-b6feef0ec6c2",
-      "title": "Crucial Pro RAM DDR5 32GB Kit (2x16GB) 6000MHz CL36, Overclocking Gaming, Intel XMP 3.0 / AMD EXPO, Memoria PC, Nero - CP2K16G60C36U5B",
-      "url": "https://amzlink.to/az0JrZaTXmIhu",
-      "source": "Telegram @JustTrackIt (Amazon Drop)",
-      "source_id": "tg_justtrackit",
-      "category": "ram_ddr5_32gb",
-      "verdict": "HOT_HYBRID",
-      "score": 69,
-      "price": 313.78,
-      "location": "Amazon / UE",
-      "is_local": false,
-      "gpu": "—",
-      "cpu": "",
-      "ram": "32GB DDR5 6000 CL36",
-      "storage": "",
-      "psu": "",
-      "reasons": [
-        "RAM 32GB DDR5-6000 sotto picco mercato (314 €)"
-      ],
-      "warnings": [],
-      "target_price_hint": "Target ibrido: ≤ 260 €",
-      "published_at": "2026-12-25T23:52:53+00:00",
-      "first_seen_at": "2026-12-27T23:01:48.741129+00:00",
       "is_manual": false,
       "status": "nuovo",
       "notes": ""
@@ -366,7 +310,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:01:07.460563+00:00"
+      "checked_at": "2026-12-28T01:09:42.401380+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -375,7 +319,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:01:07.460563+00:00"
+      "checked_at": "2026-12-28T01:09:42.401380+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -384,7 +328,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T01:01:07.460563+00:00"
+      "checked_at": "2026-12-28T01:09:42.401380+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -393,7 +337,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:01:08.593106+00:00"
+      "checked_at": "2026-12-28T01:09:42.786576+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -402,7 +346,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:01:08.593106+00:00"
+      "checked_at": "2026-12-28T01:09:42.786576+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -411,16 +355,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T01:01:08.593122+00:00"
+      "checked_at": "2026-12-28T01:09:42.786609+00:00"
     },
     {
       "source_id": "email_hub",
-      "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
-      "status": "ok",
-      "fetched": 3,
-      "matched": 2,
-      "message": "2 email da PC-Radar + 1 bozze Muse → 3 voci",
-      "checked_at": "2026-12-28T01:01:09.563584+00:00"
+      "name": "Hub Email IMAP",
+      "status": "skipped",
+      "fetched": 0,
+      "matched": 0,
+      "message": "Saltato (--no-email)",
+      "checked_at": ""
     }
   ],
   "notified_signatures": [

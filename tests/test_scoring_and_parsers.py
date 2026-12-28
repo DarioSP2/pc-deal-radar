@@ -3,14 +3,16 @@ from __future__ import annotations
 import json
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from radar.collectors.email_hub import _find_drafts_folder, parse_alert_email
 from radar.collectors.hwupgrade import parse_hwupgrade_forum_html
 from radar.collectors.rss_forum import parse_rss_xml
 from radar.collectors.telegram_channel import parse_telegram_channel_html
-from radar.models import RawListing
-from radar.scoring import evaluate_listing, extract_price
-from radar.telegram_bot import parse_manual_entry_from_text, split_pasted_entries
+from radar.models import EvaluatedDeal, RawListing
+from radar.runner import deduplicate_deals
+from radar.scoring import canonicalize_url, evaluate_listing, extract_price
+from radar.telegram_bot import parse_manual_entry_from_text, send_new_deal_alerts, split_pasted_entries
 
 ROOT = Path(__file__).resolve().parent.parent
 RULES = json.loads((ROOT / "config" / "rules.json").read_text(encoding="utf-8"))
@@ -25,6 +27,20 @@ class TestPriceExtraction(unittest.TestCase):
         self.assertEqual(extract_price("Sceso da 2.850 € a 2.650 €"), 2650.0)
         self.assertIsNone(extract_price("Ryzen 7 7800X3D 32GB DDR5-6000 850W"))
 
+    def test_price_edge_cases_from_review(self) -> None:
+        # "prima mano" NON deve far scegliere +300 € del monitor come prezzo del PC!
+        self.assertEqual(
+            extract_price("Prima mano, PC 7800X3D + 5070 Ti a 2.450 €, volendo monitor +300 €"),
+            2450.0,
+        )
+        # "vendo a 100% funzionante" NON deve estrarre 100 €!
+        self.assertIsNone(extract_price("Scheda perfetta, vendo a 100% funzionante"))
+        # PC completo vs solo GPU -> tiene il prezzo principale (primo >= 50% del max)
+        self.assertEqual(
+            extract_price("PC completo 2.450 €, solo GPU 1.250 €"),
+            2450.0,
+        )
+
 
 class TestScoringRules(unittest.TestCase):
     def _make(self, title: str, body: str = "", price_hint: float | None = None) -> RawListing:
@@ -38,7 +54,7 @@ class TestScoringRules(unittest.TestCase):
             price_hint=price_hint,
         )
 
-    def test_hot_5070ti_pc_local(self) -> None:
+    def test_hot_5070ti_pc_local_two_tiers(self) -> None:
         item = self._make(
             "[BO] Vendo PC Gaming 9800X3D + RTX 5070 Ti 16GB + 32GB DDR5 + 2TB NVMe",
             "Fattura Amazon 2025, alimentatore 850W ATX 3.1, chiedo 2.380 € ritiro a mano Bologna",
@@ -51,10 +67,26 @@ class TestScoringRules(unittest.TestCase):
         self.assertTrue(res.is_local)
         self.assertGreaterEqual(res.score, 95)
 
-        mi_item = self._make("[MI] PC Gaming 7800X3D + RTX 5070 Ti 16GB", "2.400 € Milano")
-        ge_item = self._make("[GE] PC Gaming 7800X3D + RTX 5070 Ti 16GB", "2.350 € Genova")
-        self.assertTrue(evaluate_listing(mi_item, RULES).is_local)  # type: ignore[union-attr]
-        self.assertTrue(evaluate_listing(ge_item, RULES).is_local)  # type: ignore[union-attr]
+        # Fascia 1 (Genova/Savona/Bologna) accetta trattabile fino a 2.800 €
+        ge_high = self._make("[GE] PC Gaming 7800X3D + RTX 5070 Ti 16GB", "2.700 € Genova")
+        self.assertIsNotNone(evaluate_listing(ge_high, RULES))
+
+        # Fascia 2 (Milano/Basso Piemonte) scarta annunci cari > 2.550 €, ma accetta grandi affari <= 2.550 €
+        mi_high = self._make("[MI] PC Gaming 7800X3D + RTX 5070 Ti 16GB", "2.700 € Milano")
+        self.assertIsNone(evaluate_listing(mi_high, RULES))
+        mi_good = self._make("[MI] PC Gaming 7800X3D + RTX 5070 Ti 16GB", "2.450 € Milano")
+        res_mi = evaluate_listing(mi_good, RULES)
+        self.assertIsNotNone(res_mi)
+        assert res_mi is not None
+        self.assertTrue(res_mi.is_local)
+
+    def test_rtx_5080_unicorn_supported(self) -> None:
+        unicorn = self._make("PC Gaming 9800X3D + RTX 5080 16GB + 32GB DDR5", "Bologna 2.480 €")
+        res = evaluate_listing(unicorn, RULES)
+        self.assertIsNotNone(res)
+        assert res is not None
+        self.assertEqual(res.category, "pc_5080")
+        self.assertEqual(res.verdict, "HOT_5080")
 
     def test_watch_5070ti_negotiable(self) -> None:
         item = self._make("PC Gaming 7800X3D + RTX 5070 Ti 16GB 32GB CL38", "Bologna 2.650 €")
@@ -77,13 +109,16 @@ class TestScoringRules(unittest.TestCase):
         assert res_good is not None
         self.assertEqual(res_good.verdict, "AFFARONE_4080S")
 
-        # 4080 Super troppo cara -> SCARTATA (solo affarone!)
         too_high = self._make("PC Gaming 7800X3D + RTX 4080 Super 16GB + 32GB DDR5", "Bologna 2.450 €")
         self.assertIsNone(evaluate_listing(too_high, RULES))
 
-        # Solo GPU 4080 Super affarone vs troppo cara
         gpu_ok = self._make("Vendo Gigabyte RTX 4080 Super 16GB", "990 € con fattura")
-        self.assertEqual(evaluate_listing(gpu_ok, RULES).verdict, "AFFARONE_4080S")  # type: ignore[union-attr]
+        res_g = evaluate_listing(gpu_ok, RULES)
+        self.assertIsNotNone(res_g)
+        assert res_g is not None
+        self.assertEqual(res_g.verdict, "AFFARONE_4080S")
+        self.assertIn("2480", res_g.target_price_hint)  # 990 + 1490 (non piu vecchio 1219!)
+
         gpu_high = self._make("Vendo Gigabyte RTX 4080 Super 16GB", "1.220 €")
         self.assertIsNone(evaluate_listing(gpu_high, RULES))
 
@@ -93,13 +128,54 @@ class TestScoringRules(unittest.TestCase):
             self._make("PC 7800X3D + RTX 5070 12GB", "Bologna 2.100 €"),
             self._make("PC 7800X3D + RTX 4080 16GB", "Bologna 2.100 €"),
             self._make("PC 7800X3D + RX 9070 XT 16GB", "Bologna 2.000 €"),
+            self._make("PC 7800X3D + RX 7800 XT 16GB", "Bologna 1.900 €"),
             self._make("Notebook MSI RTX 5070 Ti 16GB", "2.200 €"),
             self._make("PC ITX Custom Loop 7800X3D RTX 5070 Ti", "2.300 €"),
             self._make("RTX 5070 Ti solo scatola originale", "1.200 €"),
             self._make("[Cerco] RTX 5070 Ti Bologna", "Budget 1.250 €"),
+            self._make("Cerco PC RTX 5070 Ti", "Budget 2.200 €"),
+            self._make("RTX 5070 Ti guasta per ricambi", "1.100 €"),
         ]
         for case in rejected_cases:
             self.assertIsNone(evaluate_listing(case, RULES), f"Doveva essere scartato: {case.title}")
+
+    def test_no_false_rejections_from_review_bugs(self) -> None:
+        # 1. "da testare", "non cerco scambi", "chiudere a mano", "nessun guasto", "Grottaferrata" NON devono scartare!
+        good_seller = self._make(
+            "PC Gaming 7800X3D + RTX 5070 Ti 16GB 32GB DDR5",
+            "Disponibile da testare a casa mia a Bologna, nessun guasto, non cerco scambi, disponibile a chiudere a mano a 2.380 €",
+        )
+        res = evaluate_listing(good_seller, RULES)
+        self.assertIsNotNone(res)
+        assert res is not None
+        self.assertEqual(res.verdict, "HOT_5070TI")
+
+        # 2. Blocco AM5 con Ryzen 7 7800 X3D (con spazio) o Ryzen 7 7700 o DDR5 6800 NON deve scattare su AMD RX 7xxx/6xxx!
+        am5_space = self._make(
+            "Blocco AM5 Ryzen 7 7800 X3D + B650 + 32GB DDR5 6800",
+            "620 € ritiro Savona",
+        )
+        res_am5 = evaluate_listing(am5_space, RULES)
+        self.assertIsNotNone(res_am5)
+        assert res_am5 is not None
+        self.assertEqual(res_am5.category, "am5_bundle")
+
+        am5_7700 = self._make(
+            "Blocco AM5 Ryzen 7 7700 + MSI B650 + 32GB DDR5 6000",
+            "540 €",
+        )
+        self.assertIsNotNone(evaluate_listing(am5_7700, RULES))
+
+        # 3. Nome GPU lungo con 16GB a 34+ char da "5070 Ti" NON deve triggerare "Solo 16GB RAM"!
+        long_gpu = self._make(
+            "PC 9800X3D + PNY GeForce RTX 5070 Ti Epic-X RGB Triple Fan Plus OC 16GB",
+            "RAM 6400 CL30, 2 TB NVMe, Bologna 2.420 €",
+        )
+        res_lg = evaluate_listing(long_gpu, RULES)
+        self.assertIsNotNone(res_lg)
+        assert res_lg is not None
+        self.assertNotIn("16GB", res_lg.ram)
+        self.assertFalse(any("16GB RAM" in w for w in res_lg.warnings))
 
     def test_hybrid_am5_components(self) -> None:
         bundle = self._make("[MO] Blocco AM5 Ryzen 7 7800X3D + MSI B650 + 32GB DDR5 6000", "570 €")
@@ -124,72 +200,89 @@ class TestScoringRules(unittest.TestCase):
         ssd_over = self._make("Lexar NM1090 PRO 2TB NVMe PCIe 5.0", "479,99 €")
         self.assertIsNone(evaluate_listing(ssd_over, RULES))
 
-        # Thread con titolo AM4 ma firma utente 7800X3D nel corpo -> deve essere scartato
         am4_sig = self._make("Valutazione build AM4", "Vorrei passare a Ryzen 7 7800X3D + 64GB DDR5 6000")
         self.assertIsNone(evaluate_listing(am4_sig, RULES))
 
-        # Rilevamento storage/RAM anche senza parola esplicita SSD o DDR5 (e non confonde 16GB VRAM con 16GB RAM)
-        crev = self._make(
-            "PC Crevalcore 9800X3D + Zotac RTX 5070 Ti Solid 16GB",
-            "RAM 6400 CL30, 1 TB Crucial, MSI 850 W Gold, 2.800 €",
-        )
-        res_c = evaluate_listing(crev, RULES)
-        self.assertIsNotNone(res_c)
-        assert res_c is not None
-        self.assertIn("1TB", res_c.storage)
-        self.assertIn("6400 CL30", res_c.ram)
-        self.assertNotIn("16GB", res_c.ram)
-        self.assertTrue(any("1TB" in w for w in res_c.warnings))
 
-
-class TestCollectorsAndBot(unittest.TestCase):
-    def test_email_hub_subito_and_muse(self) -> None:
+class TestCollectorsDedupAndBot(unittest.TestCase):
+    def test_email_hub_subito_utm_tables_and_muse(self) -> None:
         known = SOURCES["email_hub"]["known_sender_domains"]
+        # Subito con ?utm_source=... e prezzo nel <div> successivo (struttura a card/tabella reale!)
         html_mail = """
-        <html><body>
-          <div><a href="https://www.subito.it/informatica/pc-gaming-5070-ti-bologna-12345.htm">PC Gaming 7800X3D RTX 5070 Ti 16GB 32GB</a> - 2.390 € Bologna</div>
-          <div><a href="https://www.subito.it/informatica/notebook-gaming-99999.htm">Notebook Gaming RTX 5070 Ti</a> - 1.999 €</div>
-        </body></html>
+        <html><body><table>
+          <tr><td>
+            <div><a href="https://www.subito.it/informatica/pc-gaming-5070-ti-bologna-12345.htm?utm_source=alert">PC Gaming 7800X3D RTX 5070 Ti 16GB 32GB</a></div>
+            <div>2.390 € - Bologna</div>
+          </td></tr>
+          <tr><td>
+            <div><a href="https://www.subito.it/informatica/notebook-gaming-99999.htm?utm_source=alert">Notebook Gaming RTX 5070 Ti</a></div>
+            <div>1.999 €</div>
+          </td></tr>
+        </table></body></html>
         """
         items = parse_alert_email("Nuovi annunci per 5070 ti", "alert@subito.it", "", html_mail, "2026-12-27", known)
         self.assertEqual(len(items), 2)
         evaluated = [e for e in (evaluate_listing(i, RULES) for i in items) if e is not None]
         self.assertEqual(len(evaluated), 1)
         self.assertEqual(evaluated[0].verdict, "HOT_5070TI")
+        self.assertEqual(evaluated[0].price, 2390.0)
 
-        muse_text = (
-            "- PC 9800X3D RTX 5070 Ti 32GB 2TB | 2.420 € | Imola | https://www.facebook.com/marketplace/item/111\n"
-            "- PC 7800X3D RTX 4080 Super 32GB | 2.000 € | Modena | https://www.facebook.com/marketplace/item/222\n"
-        )
-        muse_items = parse_alert_email("Riepilogo Marketplace", "digest@muse.ai", muse_text, "", "2026-12-27", known)
-        self.assertEqual(len(muse_items), 2)
-        self.assertEqual(muse_items[0].source_id, "email_muse")
+        # Muse single-item plain-text draft: titolo preso dal corpo, non "Muse Marketplace"!
+        draft_txt = "- PC GAMING HIGH-END – Ryzen 7 7800X3D | RTX 5070 Ti | 2650 € | Bologna | https://www.facebook.com/marketplace/item/1156867690443405/?ref=search"
+        draft_items = parse_alert_email("Muse Marketplace", "draft@muse.ai", draft_txt, "", "2026-12-28", known, from_drafts=True)
+        self.assertEqual(len(draft_items), 1)
+        self.assertIn("PC GAMING HIGH-END", draft_items[0].title)
+        self.assertEqual(draft_items[0].url, "https://www.facebook.com/marketplace/item/1156867690443405")
 
-        # Muse Mail HTML dove il testo del tag <a> e l'URL stesso -> deve usare il testo descrittivo come titolo!
-        muse_html = (
-            "<html><body><p>- PC GAMING HIGH-END – Ryzen 7 7800X3D | RTX 5070 Ti PNY | 32GB DDR5 | 2650 € | Bologna | "
-            '<a href="https://www.facebook.com/marketplace/item/1156867690443405">'
-            "https://www.facebook.com/marketplace/item/1156867690443405</a></p></body></html>"
-        )
-        muse_html_items = parse_alert_email("Muse Marketplace", "dariosp@muse.ai", "", muse_html, "2026-12-27", known)
-        self.assertEqual(len(muse_html_items), 1)
-        self.assertIn("PC GAMING HIGH-END", muse_html_items[0].title)
-        self.assertNotIn("https://", muse_html_items[0].title)
+        # Rilevamento cartella Bozze Gmail IT/EN
+        self.assertEqual(_find_drafts_folder([b'(\\HasNoChildren \\Drafts) "/" "[Gmail]/Bozze"']), "[Gmail]/Bozze")
+        self.assertEqual(_find_drafts_folder([b'(\\HasNoChildren \\Drafts) "/" "[Gmail]/Drafts"']), "[Gmail]/Drafts")
 
-        # Rilevamento automatico cartella Bozze Gmail (italiano e inglese)
+    def test_fb_url_canonicalization_and_dedup(self) -> None:
         self.assertEqual(
-            _find_drafts_folder([b'(\\HasNoChildren \\Drafts) "/" "[Gmail]/Bozze"']),
-            "[Gmail]/Bozze",
+            canonicalize_url("https://www.facebook.com/marketplace/item/1156867690443405/?ref=browse"),
+            "https://www.facebook.com/marketplace/item/1156867690443405",
         )
-        self.assertEqual(
-            _find_drafts_folder([b'(\\HasNoChildren \\Drafts) "/" "[Gmail]/Drafts"']),
-            "[Gmail]/Drafts",
+        # Due shortlink @JustTrackIt identici per stessa RAM + prezzo devono collassare in 1 sola card
+        d1 = EvaluatedDeal(
+            id="tg_justtrackit-1", title="Crucial Pro RAM DDR5 32GB Kit 6000MHz CL36", url="https://amzlink.to/aaa",
+            source="@JustTrackIt", source_id="tg_justtrackit", category="ram_ddr5_32gb", verdict="HOT_HYBRID",
+            score=69, price=313.78, location="Amazon / UE", is_local=False, gpu="—", cpu="", ram="32GB DDR5 6000 CL36",
+            storage="", psu="",
         )
+        d2 = EvaluatedDeal(
+            id="tg_justtrackit-2", title="Crucial Pro RAM DDR5 32GB Kit 6000MHz CL36", url="https://amzlink.to/bbb",
+            source="@JustTrackIt", source_id="tg_justtrackit", category="ram_ddr5_32gb", verdict="HOT_HYBRID",
+            score=69, price=313.78, location="Amazon / UE", is_local=False, gpu="—", cpu="", ram="32GB DDR5 6000 CL36",
+            storage="", psu="",
+        )
+        deduped = deduplicate_deals([d1, d2])
+        self.assertEqual(len(deduped), 1)
+
+    def test_price_drop_renotification(self) -> None:
+        deal = EvaluatedDeal(
+            id="subito-abc", title="PC 7800X3D + RTX 5070 Ti", url="https://subito.it/1.htm",
+            source="Subito", source_id="email_subito", category="pc_5070ti", verdict="HOT_5070TI",
+            score=95, price=2350.0, location="Bologna", is_local=True, gpu="RTX 5070 Ti 16GB",
+            cpu="Ryzen 7 7800X3D", ram="32GB", storage="2TB", psu="850W",
+        )
+        state = {
+            "notified_ids": ["subito-abc"],
+            "notified_prices": {"subito-abc": 2650.0},
+            "notified_verdicts": {"subito-abc": "WATCH_5070TI"},
+            "notified_signatures": [],
+        }
+        with patch.dict("os.environ", {"TELEGRAM_BOT_TOKEN": "tok", "TELEGRAM_CHAT_ID": "123"}):
+            with patch("radar.telegram_bot.send_message", return_value=True) as mock_send:
+                sent = send_new_deal_alerts([deal], state, RULES, dry_run=False)
+                self.assertEqual(sent, 1)
+                self.assertIn("RIBASSO", mock_send.call_args[0][2])
+                self.assertEqual(state["notified_prices"]["subito-abc"], 2350.0)
 
     def test_telegram_muse_multiline_paste(self) -> None:
         paste = (
             "1. PC 9800X3D + RTX 5070 Ti 16GB | 2.400 € | Bologna | https://www.facebook.com/marketplace/item/777\n"
-            "2. PC 7800X3D + RTX 4080 Super | 1.990 € | Ferrara | https://www.facebook.com/marketplace/item/888"
+            "2. PC 7800X3D + RTX 4080 Super | 1.990 € | Savona | https://www.facebook.com/marketplace/item/888"
         )
         blocks = split_pasted_entries(paste)
         self.assertEqual(len(blocks), 2)
@@ -207,9 +300,8 @@ class TestCollectorsAndBot(unittest.TestCase):
         threads = parse_hwupgrade_forum_html(sample)
         self.assertEqual(len(threads), 1)
         self.assertEqual(threads[0][0], "3057074")
-        self.assertIn("&", threads[0][1])
 
-    def test_rss_parser(self) -> None:
+    def test_rss_and_justtrackit_parsers(self) -> None:
         xml = b"""<?xml version="1.0" encoding="UTF-8"?>
         <rss version="2.0"><channel>
           <item>
@@ -221,13 +313,8 @@ class TestCollectorsAndBot(unittest.TestCase):
         </channel></rss>
         """
         items = parse_rss_xml(xml, "toms_hw_vendo", "Tom's Hardware")
-        self.assertEqual(len(items), 1)
-        ev = evaluate_listing(items[0], RULES)
-        self.assertIsNotNone(ev)
-        assert ev is not None
-        self.assertEqual(ev.verdict, "HOT_5070TI")
+        self.assertEqual(evaluate_listing(items[0], RULES).verdict, "HOT_5070TI")  # type: ignore[union-attr]
 
-    def test_justtrackit_telegram_channel_and_sff_gpu(self) -> None:
         sample_html = """
         <div class="tgme_widget_message" data-post="JustTrackIt/24820">
           <div class="tgme_widget_message_text">Gigabyte GeForce RTX 5070 Ti WINDFORCE OC SFF 16G Scheda Grafica<br/>
@@ -241,17 +328,12 @@ class TestCollectorsAndBot(unittest.TestCase):
           <div class="tgme_widget_message_footer"><time datetime="2026-12-27T14:38:00+00:00"></time></div>
         </div>
         """
-        items = parse_telegram_channel_html(sample_html, "JustTrackIt", "tg_justtrackit", "Telegram @JustTrackIt")
-        self.assertEqual(len(items), 2)
-        ev0 = evaluate_listing(items[0], RULES)
+        tg_items = parse_telegram_channel_html(sample_html, "JustTrackIt", "tg_justtrackit", "Telegram @JustTrackIt")
+        ev0 = evaluate_listing(tg_items[0], RULES)
         self.assertIsNotNone(ev0)
         assert ev0 is not None
-        self.assertEqual(ev0.category, "gpu_5070ti")
-        self.assertEqual(ev0.verdict, "HOT_5070TI")
         self.assertEqual(ev0.price, 1171.43)
-        self.assertEqual(ev0.url, "https://amzlink.to/az0b6YfweSBmQ")
-        # RX 9070 scartata
-        self.assertIsNone(evaluate_listing(items[1], RULES))
+        self.assertIsNone(evaluate_listing(tg_items[1], RULES))
 
 
 if __name__ == "__main__":

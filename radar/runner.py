@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import os
 from datetime import datetime, timedelta, timezone
@@ -11,12 +12,13 @@ from radar.collectors.email_hub import fetch_email_hub
 from radar.collectors.hwupgrade import fetch_hwupgrade_sources
 from radar.collectors.rss_forum import fetch_rss_sources
 from radar.collectors.telegram_channel import fetch_telegram_channels
-from radar.dashboard import export_dashboard_json
+from radar.dashboard import build_dashboard_payload, export_dashboard_json
 from radar.models import EvaluatedDeal, RawListing, SourceHealth
-from radar.scoring import evaluate_listing
+from radar.scoring import canonicalize_url, evaluate_listing
 from radar.telegram_bot import process_incoming_commands, send_new_deal_alerts
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+HEARTBEAT_HOURS = 2
 
 
 def load_dotenv_if_present(env_path: Path) -> None:
@@ -89,11 +91,75 @@ def _prune_old_deals(deals_by_id: dict[str, EvaluatedDeal], max_age_days: int = 
     return kept
 
 
+def deduplicate_deals(deals: list[EvaluatedDeal]) -> list[EvaluatedDeal]:
+    """Collassa duplicati cross-link (es. 2 shortlink @JustTrackIt per stessa RAM+prezzo o stesso URL FB)."""
+    # Ordina in modo da preferire piste manuali > score piu alto > visto prima
+    ordered = sorted(
+        deals,
+        key=lambda d: (0 if d.is_manual else 1, -d.score, d.first_seen_at or ""),
+    )
+    seen_fb_urls: set[str] = set()
+    seen_sigs: set[str] = set()
+    result: list[EvaluatedDeal] = []
+
+    for d in ordered:
+        if d.verdict == "ARCHIVED":
+            result.append(d)
+            continue
+        c_url = canonicalize_url(d.url)
+        if "/marketplace/item/" in c_url:
+            if c_url in seen_fb_urls:
+                continue
+            seen_fb_urls.add(c_url)
+
+        if not d.is_manual:
+            sig = f"{d.source_id}|{d.title[:55].lower()}|{round(d.price or 0)}"
+            if sig in seen_sigs:
+                continue
+            seen_sigs.add(sig)
+
+        result.append(d)
+    return result
+
+
+def _semantic_snapshot(state: dict[str, Any], deals_payload: dict[str, Any]) -> dict[str, Any]:
+    """Estrae solo lo stato sostanziale (esclusi timestamp volatili) per evitare commit inutili ogni 15 min."""
+    deals_clean = [
+        {k: v for k, v in d.items() if k not in ("first_seen_at", "published_at")}
+        for d in deals_payload.get("deals", [])
+    ]
+    health_clean = [
+        {"id": h.get("source_id"), "status": h.get("status"), "matched": h.get("matched")}
+        for h in deals_payload.get("source_health", [])
+    ]
+    return {
+        "telegram_offset": state.get("telegram_offset", 0),
+        "notified_ids": state.get("notified_ids", []),
+        "deleted_ids": state.get("deleted_ids", []),
+        "archived_ids": state.get("archived_ids", []),
+        "deal_notes": state.get("deal_notes", {}),
+        "deal_statuses": state.get("deal_statuses", {}),
+        "deals": deals_clean,
+        "health": health_clean,
+    }
+
+
+def _heartbeat_due(last_run_utc: str | None) -> bool:
+    if not last_run_utc:
+        return True
+    try:
+        prev = datetime.fromisoformat(last_run_utc.replace("Z", "+00:00"))
+        return datetime.now(timezone.utc) - prev >= timedelta(hours=HEARTBEAT_HOURS)
+    except Exception:
+        return True
+
+
 def run_radar(
     dry_run: bool = False,
     no_telegram: bool = False,
     no_email: bool = False,
     no_network: bool = False,
+    force_write: bool = False,
 ) -> dict[str, Any]:
     load_dotenv_if_present(ROOT_DIR / ".env")
 
@@ -104,13 +170,16 @@ def run_radar(
         ROOT_DIR / "data" / "state.json",
         {"seen_ids": {}, "notified_ids": [], "telegram_offset": 0, "last_run_utc": None, "deals": [], "source_health": []},
     )
+    prev_dashboard = _read_json(ROOT_DIR / "docs" / "data" / "deals.json", {})
+    prev_semantic = _semantic_snapshot(copy.deepcopy(state), prev_dashboard)
+    prev_manual_snapshot = json.dumps(manual_leads, sort_keys=True, ensure_ascii=False)
 
     seen_ids: dict[str, str] = state.get("seen_ids", {})
     existing_deals: dict[str, EvaluatedDeal] = {
         d["id"]: _deal_from_dict(d) for d in state.get("deals", []) if isinstance(d, dict) and d.get("id")
     }
 
-    # 1. Processa eventuali comandi inviati dall'utente al Bot Telegram (/add, /note, /archive, /status)
+    # 1. Processa eventuali comandi Telegram (/add, /note, /archive, /del, /status)
     if not no_telegram and not no_network:
         manual_leads, cmd_count = process_incoming_commands(
             state=state,
@@ -171,6 +240,8 @@ def run_radar(
     now_iso = datetime.now(timezone.utc).isoformat()
     deleted_ids = set(state.get("deleted_ids", []))
     archived_ids = set(state.get("archived_ids", []))
+    deal_notes: dict[str, str] = state.get("deal_notes", {})
+    deal_statuses: dict[str, str] = state.get("deal_statuses", {})
     matched_by_source: dict[str, int] = {}
     new_matches = 0
 
@@ -192,20 +263,37 @@ def run_radar(
             evaluated.first_seen_at = prev.first_seen_at or now_iso
             if not evaluated.is_manual:
                 if item.id not in archived_ids:
-                    evaluated.status = prev.status
-                evaluated.notes = prev.notes
+                    evaluated.status = deal_statuses.get(item.id, prev.status)
+                evaluated.notes = deal_notes.get(item.id, prev.notes)
         else:
+            if not evaluated.is_manual:
+                if item.id in deal_notes:
+                    evaluated.notes = deal_notes[item.id]
+                if item.id in deal_statuses and item.id not in archived_ids:
+                    evaluated.status = deal_statuses[item.id]
             new_matches += 1
         existing_deals[item.id] = evaluated
 
-    # Rimuove eventuali annunci eliminati (manuali o automatici) e applica archiviati
+    # Rimuove annunci eliminati, manuali cancellati o di sorgenti disabilitate
+    disabled_source_ids = {
+        s["id"]
+        for key in ("rss_sources", "hwupgrade_sources", "telegram_channels")
+        for s in sources_cfg.get(key, [])
+        if not s.get("enabled", True)
+    }
     manual_ids = {m["id"] for m in manual_leads}
     for did in list(existing_deals.keys()):
-        if did in deleted_ids or (existing_deals[did].is_manual and did not in manual_ids):
+        d = existing_deals[did]
+        if did in deleted_ids or (d.is_manual and did not in manual_ids) or (not d.is_manual and d.source_id in disabled_source_ids):
             del existing_deals[did]
         elif did in archived_ids:
-            existing_deals[did].verdict = "ARCHIVED"
-            existing_deals[did].status = "archiviato"
+            d.verdict = "ARCHIVED"
+            d.status = "archiviato"
+        elif not d.is_manual:
+            if did in deal_notes:
+                d.notes = deal_notes[did]
+            if did in deal_statuses:
+                d.status = deal_statuses[did]
 
     for h in health_reports:
         if h.source_id == "email_hub":
@@ -213,24 +301,32 @@ def run_radar(
         else:
             h.matched = matched_by_source.get(h.source_id, 0)
 
-    final_deals = _prune_old_deals(existing_deals, max_age_days=21)
+    final_deals = deduplicate_deals(_prune_old_deals(existing_deals, max_age_days=21))
 
-    # 5. Invia alert push su Telegram per nuovi annunci validi
+    # 5. Invia alert push su Telegram per nuovi annunci validi o ribassi >= 5%
     sent_alerts = 0
     if not no_telegram and not no_network:
         sent_alerts = send_new_deal_alerts(final_deals, state, rules, dry_run=dry_run)
 
-    # 6. Esporta docs/data/deals.json per la Dashboard Web mobile-first
-    dashboard_payload = export_dashboard_json(
-        deals=final_deals,
-        health=health_reports,
-        rules=rules,
-        output_path=ROOT_DIR / "docs" / "data" / "deals.json",
+    # 6. Prepara snapshot dashboard e verifica se c'e una variazione sostanziale (evita churn di commit/Pages!)
+    dashboard_payload = build_dashboard_payload(final_deals, health_reports, rules, generated_at_utc=now_iso)
+    new_semantic = _semantic_snapshot(state, dashboard_payload)
+    new_manual_snapshot = json.dumps(manual_leads, sort_keys=True, ensure_ascii=False)
+    has_meaningful_change = (
+        force_write
+        or new_semantic != prev_semantic
+        or new_manual_snapshot != prev_manual_snapshot
+        or sent_alerts > 0
+        or _heartbeat_due(state.get("last_run_utc"))
     )
 
-    # 7. Salva stato e piste manuali aggiornate
-    if not dry_run:
-        # Limita seen_ids agli ultimi 4000 per mantenere state.json snello
+    if not dry_run and has_meaningful_change:
+        export_dashboard_json(
+            deals=final_deals,
+            health=health_reports,
+            rules=rules,
+            output_path=ROOT_DIR / "docs" / "data" / "deals.json",
+        )
         if len(seen_ids) > 4000:
             items_sorted = sorted(seen_ids.items(), key=lambda kv: kv[1])[-4000:]
             seen_ids = dict(items_sorted)
@@ -241,8 +337,9 @@ def run_radar(
         _write_json(ROOT_DIR / "data" / "state.json", state)
         _write_json(ROOT_DIR / "data" / "manual_leads.json", manual_leads)
 
+    write_note = "SALVATO" if (not dry_run and has_meaningful_change) else "INVARIATO (commit risparmiato)"
     print(
-        f"[PC Deal Radar] Completato | Sorgenti: {len(health_reports)} | "
+        f"[PC Deal Radar] Completato ({write_note}) | Sorgenti: {len(health_reports)} | "
         f"Annunci letti: {len(raw_listings)} | Nuovi match: {new_matches} | "
         f"Attivi in dashboard: {dashboard_payload['meta']['counts']['active_total']} | "
         f"Alert Telegram inviati: {sent_alerts}"
@@ -253,17 +350,19 @@ def run_radar(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="PC Deal Radar — Monitor 5070 Ti / 4080 Super / AM5")
+    parser = argparse.ArgumentParser(description="PC Deal Radar — Monitor 5080 / 5070 Ti / 4080 Super / AM5")
     parser.add_argument("--dry-run", action="store_true", help="Non modifica state.json e non invia Telegram")
     parser.add_argument("--no-telegram", action="store_true", help="Salta l'integrazione Telegram")
     parser.add_argument("--no-email", action="store_true", help="Salta l'Hub Email IMAP")
     parser.add_argument("--no-network", action="store_true", help="Modalità offline (solo piste manuali)")
+    parser.add_argument("--force-write", action="store_true", help="Forza la scrittura di state.json e deals.json")
     args = parser.parse_args()
     run_radar(
         dry_run=args.dry_run,
         no_telegram=args.no_telegram,
         no_email=args.no_email,
         no_network=args.no_network,
+        force_write=args.force_write,
     )
 
 

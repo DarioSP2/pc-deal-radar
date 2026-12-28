@@ -1,10 +1,8 @@
 name: PC Deal Radar 24/7
 
 on:
-  schedule:
-    # Ogni 15 minuti su minuti fuori picco (:07, :22, :37, :52) per evitare la coda di GitHub ai minuti tondi!
-    # 100% gratis e illimitato su repository PUBBLICO. Su repo privato usare "7,37 * * * *".
-    - cron: "7,22,37,52 * * * *"
+  # Trigger gestito puntualmente ogni 15 min via cron-job.org (POST workflow_dispatch)
+  # Rimosso schedule: ridondante per evitare doppi run e sforamenti del limite build GitHub Pages
   workflow_dispatch:
 
 concurrency:
@@ -46,7 +44,8 @@ jobs:
           git add data/state.json data/manual_leads.json docs/data/deals.json
           if ! git diff --cached --quiet; then
             git commit -m "radar: update deals $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git pull --rebase --autostash origin main
             git push
           else
-            echo "Nessuna variazione da salvare."
+            echo "Nessuna variazione sostanziale da committare (deploy Pages risparmiato)."
           fi

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T01:01:36.117940+00:00",
+    "generated_at_utc": "2026-12-28T01:09:43.136912+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -11,6 +11,16 @@
       "reference_core_1tb": 1346
     },
     "thresholds": {
+      "pc_5080": {
+        "scam_below": 1700,
+        "hot_max": 2500,
+        "watch_max": 2800
+      },
+      "gpu_5080": {
+        "scam_below": 1000,
+        "hot_max": 1300,
+        "watch_max": 1380
+      },
       "pc_5070ti": {
         "scam_below": 1600,
         "hot_max": 2450,
@@ -48,11 +58,11 @@
       }
     },
     "counts": {
-      "active_total": 7,
+      "active_total": 5,
       "hot_5070ti": 0,
       "watch_5070ti": 4,
       "affarone_4080s": 0,
-      "hybrid": 2,
+      "hybrid": 1,
       "local": 4,
       "manual": 3,
       "suspect": 0,
@@ -100,16 +110,16 @@
         "delta_vs_pcpp": 960.08
       },
       {
-        "name": "Core AM5 nuovo (1TB provvisorio) + RTX 5070 Ti",
-        "total": 2696,
+        "name": "Core AM5 con miglior RAM (314 €) + SSD 2TB + 5070 Ti",
+        "total": 2615.78,
         "under_cap": false,
-        "delta_vs_pcpp": 768.08
+        "delta_vs_pcpp": 848.3
       },
       {
-        "name": "Core AM5 nuovo (2TB) + RTX 4080 Super (solo se affarone)",
-        "total": 2540,
-        "under_cap": false,
-        "delta_vs_pcpp": 924.08
+        "name": "Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone)",
+        "total": 2315.78,
+        "under_cap": true,
+        "delta_vs_pcpp": 1148.3
       }
     ]
   },
@@ -121,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:01:07.460563+00:00"
+      "checked_at": "2026-12-28T01:09:42.401380+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -130,7 +140,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:01:07.460563+00:00"
+      "checked_at": "2026-12-28T01:09:42.401380+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -139,7 +149,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T01:01:07.460563+00:00"
+      "checked_at": "2026-12-28T01:09:42.401380+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -148,7 +158,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:01:08.593106+00:00"
+      "checked_at": "2026-12-28T01:09:42.786576+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -157,7 +167,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:01:08.593106+00:00"
+      "checked_at": "2026-12-28T01:09:42.786576+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -166,16 +176,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T01:01:08.593122+00:00"
+      "checked_at": "2026-12-28T01:09:42.786609+00:00"
     },
     {
       "source_id": "email_hub",
-      "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
-      "status": "ok",
-      "fetched": 3,
-      "matched": 2,
-      "message": "2 email da PC-Radar + 1 bozze Muse → 3 voci",
-      "checked_at": "2026-12-28T01:01:09.563584+00:00"
+      "name": "Hub Email IMAP",
+      "status": "skipped",
+      "fetched": 0,
+      "matched": 0,
+      "message": "Saltato (--no-email)",
+      "checked_at": ""
     }
   ],
   "deals": [
@@ -198,14 +208,14 @@
       "psu": "RM850",
       "reasons": [
         "PC RTX 5070 Ti trattabile (2650 €, margine -250 €)",
-        "Ritiro a mano fattibile: Bologna (BO)",
+        "Ritiro comodo (Fascia 1 SV/GE · BO): Bologna (BO)",
         "CPU ideale VR/sim: Ryzen 7 7800X3D",
         "Menziona fattura/garanzia"
       ],
       "warnings": [
         "Solo 1TB SSD: calcolare 100–200 € per futura espansione"
       ],
-      "target_price_hint": "Trattativa target: 2.300 – 2.450 €",
+      "target_price_hint": "Trattativa target: 2.300 – 2.415 €",
       "published_at": "2026-12-27T11:50:00+01:00",
       "first_seen_at": "2026-12-27T20:57:47.313468+00:00",
       "is_manual": true,
@@ -261,13 +271,13 @@
       "psu": "850 W",
       "reasons": [
         "PC RTX 5070 Ti trattabile (2800 €, margine -400 €)",
-        "Ritiro a mano fattibile: Crevalcore (BO)",
+        "Ritiro comodo (Fascia 1 SV/GE · BO): Crevalcore (BO)",
         "CPU top: Ryzen 7 9800X3D"
       ],
       "warnings": [
         "Solo 1TB SSD: calcolare 100–200 € per futura espansione"
       ],
-      "target_price_hint": "Trattativa target: 2.300 – 2.450 €",
+      "target_price_hint": "Trattativa target: 2.300 – 2.415 €",
       "published_at": "2026-12-27T11:50:00+01:00",
       "first_seen_at": "2026-12-27T20:57:47.313289+00:00",
       "is_manual": true,
@@ -293,14 +303,14 @@
       "psu": "",
       "reasons": [
         "PC RTX 5070 Ti trattabile (2499 €, margine -99 €)",
-        "Ritiro a mano fattibile: Maranello (MO)",
+        "Ritiro comodo (Fascia 1 SV/GE · BO): Maranello (MO)",
         "Storage adeguato (2TB NVMe)",
         "Menziona fattura/garanzia"
       ],
       "warnings": [
         "CPU non-X3D (Ryzen 7 7700): lasciare margine per eventuale upgrade X3D"
       ],
-      "target_price_hint": "Trattativa target: 2.300 – 2.450 €",
+      "target_price_hint": "Trattativa target: 2.300 – 2.415 €",
       "published_at": "2026-12-27T11:50:00+01:00",
       "first_seen_at": "2026-12-27T20:57:47.313634+00:00",
       "is_manual": true,
@@ -325,68 +335,12 @@
       "storage": "",
       "psu": "",
       "reasons": [
-        "RAM 32GB DDR5-6000 sotto picco mercato (314 €)"
+        "RAM 32GB DDR5-6000 sotto picco mercato (nuovo 523 €) (314 €)"
       ],
       "warnings": [],
       "target_price_hint": "Target ibrido: ≤ 260 €",
       "published_at": "2026-12-25T23:02:09+00:00",
       "first_seen_at": "2026-12-27T23:01:48.740140+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
-    {
-      "id": "tg_justtrackit-b6feef0ec6c2",
-      "title": "Crucial Pro RAM DDR5 32GB Kit (2x16GB) 6000MHz CL36, Overclocking Gaming, Intel XMP 3.0 / AMD EXPO, Memoria PC, Nero - CP2K16G60C36U5B",
-      "url": "https://amzlink.to/az0JrZaTXmIhu",
-      "source": "Telegram @JustTrackIt (Amazon Drop)",
-      "source_id": "tg_justtrackit",
-      "category": "ram_ddr5_32gb",
-      "verdict": "HOT_HYBRID",
-      "score": 69,
-      "price": 313.78,
-      "location": "Amazon / UE",
-      "is_local": false,
-      "gpu": "—",
-      "cpu": "",
-      "ram": "32GB DDR5 6000 CL36",
-      "storage": "",
-      "psu": "",
-      "reasons": [
-        "RAM 32GB DDR5-6000 sotto picco mercato (314 €)"
-      ],
-      "warnings": [],
-      "target_price_hint": "Target ibrido: ≤ 260 €",
-      "published_at": "2026-12-25T23:52:53+00:00",
-      "first_seen_at": "2026-12-27T23:01:48.741129+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
-    {
-      "id": "hwupgrade_comp-c07cf52a6233",
-      "title": "(Ivrea TO + sped) Ryzen 7950X, Ryzen 7950X3D, Asus X670e Hero",
-      "url": "https://www.hwupgrade.it/forum/showthread.php?t=3055430",
-      "source": "HWUpgrade Mercatino Componenti",
-      "source_id": "hwupgrade_comp",
-      "category": "am5_bundle",
-      "verdict": "CHECK_NO_PRICE",
-      "score": 52,
-      "price": 280.0,
-      "location": "Italia / UE",
-      "is_local": false,
-      "gpu": "—",
-      "cpu": "Ryzen 9 7950X3D",
-      "ram": "",
-      "storage": "",
-      "psu": "",
-      "reasons": [],
-      "warnings": [
-        "Prezzo parziale/singolo pezzo (280 €): verifica se riferito all'intero blocco"
-      ],
-      "target_price_hint": "",
-      "published_at": "2026-12-27T20:57:39.863365+00:00",
-      "first_seen_at": "2026-12-27T20:57:47.294892+00:00",
       "is_manual": false,
       "status": "nuovo",
       "notes": ""

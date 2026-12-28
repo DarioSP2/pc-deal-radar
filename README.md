@@ -2,15 +2,12 @@
 
 Monitor automatico 24/7 **a costo zero** pensato per il tuo acquisto PC sim-racing PSVR2 entro metà gennaio 2027 (tetto **2.500 €**, **2.415 €** netti con adattatore PSVR2):
 
-* **Gira in cloud (GitHub Actions)** ogni 10 minuti su repo pubblico (gratis e illimitato; se usi un repo privato imposta `*/30 * * * *` in `.github/workflows/radar.yml`) → **Surface spento**, zero server da gestire.
-* **Canali diretti inclusi:** Tom's Hardware Mercatino + Valutazione, DrivingItalia Mercatino Sim-Racing, HWUpgrade Mercatino (`f=44`/`f=45`), **Telegram `@JustTrackIt`** (drop Amazon/Warehouse filtrati su 5070 Ti / 4080S / DDR5 / NVMe) + **Hub Email IMAP**.
-* **Un solo posto sul telefono:**
-  1. **Bot Telegram bi-direzionale:** ti manda notifiche push solo per i veri match e accetta comandi/annunci incollati da te (es. Facebook Marketplace, Wallapop o riepiloghi di **Meta Muse**).
-  2. **Dashboard Web mobile-first (GitHub Pages):** tutte le piste deduplicate, ordinate per punteggio, con filtri rapidi, **Calcolatore Ibrido live**, pulsanti copia-messaggio e **Checklist 15 minuti** per il ritiro a mano a Bologna.
+* **Gira in cloud (GitHub Actions + `cron-job.org`)** ogni 15 minuti precisi → **Surface spento**, zero server da gestire (commit/deploy solo quando cambiano davvero i dati o heartbeat ogni 2 ore).
+* **Canali diretti inclusi:** **Telegram `@JustTrackIt`** (drop Amazon/Warehouse), DrivingItalia Mercatino Sim-Racing RSS + **Hub Email IMAP** (Subito, eBay UE, Idealo, Keepa, Geizhals e **Bozze Gmail di Meta Muse** zero-click).
 * **Filtri rigidi fascia alta (`config/rules.json`):**
-  * **Priorità assoluta:** **RTX 5070 Ti 16 GB** (PC completo `≤ 2.800 €`, alert `🔥` se `≤ 2.450 €`; GPU singola `≤ 1.380 €`).
+  * **Priorità assoluta:** **RTX 5080 / RTX 5070 Ti 16 GB** (PC completo `≤ 2.800 €`, alert `🔥` se `≤ 2.450 €`; GPU singola `≤ 1.380 €`).
   * **Eccezione "Affarone":** **RTX 4080 Super 16 GB** (PC completo **solo** `≤ 2.200 €`, GPU singola **solo** `≤ 1.050 €`).
-  * **Componenti ibridi AM5:** Blocco X3D+Mobo+32GB (`≤ 650 €`), 32 GB DDR5-6000 (`≤ 270 €`), 2 TB NVMe PCIe 4.0 (`≤ 210 €`).
+  * **Componenti ibridi AM5:** Blocco X3D+Mobo+32GB (`≤ 750 €`), 32 GB DDR5-6000 (`≤ 330 €`), 2 TB NVMe PCIe 4.0 (`≤ 230 €`).
   * **Scarto automatico:** RTX 4070 Ti Super, RTX 4080 liscia, RTX 5070 12 GB, tutte le AMD, laptop, custom loop, ITX, "visto e piaciuto", "solo scatola".
   * **Anti-truffa:** qualsiasi prezzo sotto la soglia minima realistica viene marcato `⚠️ SOSPETTO TRUFFA / ESCA`.
 
@@ -68,11 +65,11 @@ Da quel momento non dovrai più aprire né Gmail né quei siti: l'Hub legge `PC-
 ### 4. Integrazione con Meta Muse per Facebook Marketplace (Sola Lettura!)
 Puoi creare un **task ricorrente su Meta Muse** (1–2 volte al giorno) usando questo prompt sicuro:
 
-> **Prompt per Meta Muse (copia-incolla):**
-> *"Ogni giorno alle 10:00 e alle 19:00 cerca su Facebook Marketplace annunci pubblicati di recente di PC desktop completi o schede video con **RTX 5070 Ti** oppure **RTX 4080 Super**, applicando questi raggi e soglie per zona:*
-> *1. **Savona (raggio 55 km: Savonese + Genova)** e **Bologna (raggio 40 km: Bologna, Imola, Crevalcore, Modena — NON Reggio Emilia/Parma/Romagna)**: RTX 5070 Ti PC completo fino a 2.800 € (o sola GPU ≤ 1.380 €), RTX 4080 Super solo affarone (PC ≤ 2.200 € o GPU ≤ 1.050 €).*
-> *2. **Milano e prima cintura (raggio 20 km, comodo con mezzi/treno)** e **Basso Piemonte entro 90 km da Savona (Alessandria, Asti, Cuneo/Alba)**: segnala SOLO ottimi affari — RTX 5070 Ti PC completo ≤ 2.500 € (o GPU ≤ 1.300 €), RTX 4080 Super PC ≤ 2.050 € (o GPU ≤ 980 €).*
-> *Escludi portatili, RTX 5070 non-Ti, 4070 Ti Super, 4080 non-Super, PC ITX e custom loop. **MODALITÀ SOLA LETTURA: NON scrivere, NON rispondere e NON negoziare MAI con alcun venditore.** Se trovi almeno un annuncio valido, prepara una email dal tuo indirizzo `dariosp@muse.ai` verso `gamerita222@gmail.com` con oggetto `Muse Marketplace` contenente solo l'elenco puntato in questo formato esatto (una riga per annuncio): `- Titolo | Prezzo € | Città | Link Facebook`."*
+> **Prompt per Meta Muse (copia-incolla — zero-click con Bozze Gmail):**
+> *"Ogni giorno alle 10:00 e alle 19:00 cerca su Facebook Marketplace annunci pubblicati di recente di PC desktop completi o schede video con **RTX 5080**, **RTX 5070 Ti** oppure **RTX 4080 Super**, applicando questi raggi e soglie per zona:*
+> *1. **Savona (raggio 55 km: Savonese + Genova)** e **Bologna (raggio 40 km: Bologna, Imola, Crevalcore, Modena — NON Reggio Emilia/Parma/Romagna)**: RTX 5070 Ti / 5080 PC completo fino a 2.800 € (o sola GPU ≤ 1.380 €), RTX 4080 Super solo affarone (PC ≤ 2.200 € o GPU ≤ 1.050 €).*
+> *2. **Milano e prima cintura (raggio 20 km, comodo con mezzi/treno)** e **Basso Piemonte entro 90 km da Savona (Alessandria, Asti, Cuneo/Alba)**: segnala SOLO ottimi affari — RTX 5070 Ti / 5080 PC completo ≤ 2.500 € (o GPU ≤ 1.300 €), RTX 4080 Super PC ≤ 2.050 € (o GPU ≤ 980 €).*
+> *Escludi portatili, RTX 5070 non-Ti, 4070 Ti Super, 4080 non-Super, PC ITX e custom loop. **MODALITÀ SOLA LETTURA: NON scrivere, NON rispondere e NON negoziare MAI con alcun venditore.** Se trovi almeno un annuncio nuovo o ribassato, **crea direttamente una BOZZA (Draft) su Gmail** (`<tua-email-hub>`) con oggetto `Muse Marketplace` contenente solo l'elenco puntato in questo formato esatto (una riga per annuncio), senza inviarla mai: `- Titolo | Prezzo € | Città | Link Facebook`."*
 
 Quando Muse ti manda l'elenco su app o WhatsApp:
 * **Opzione A (1 secondo):** copia l'intero elenco puntato e incollalo nella chat del tuo **Bot Telegram** → il bot splitta ogni riga, la valuta col motore di scoring, la aggiunge alla Dashboard e ti risponde col verdetto!

@@ -12,12 +12,14 @@ from email.utils import parseaddr
 from typing import Any
 
 from radar.models import RawListing, SourceHealth
-from radar.scoring import make_stable_id
+from radar.scoring import canonicalize_url, extract_price, make_stable_id
 
 RE_ANCHOR = re.compile(r'<a[^>]+href=["\'](https?://[^"\']+)["\'][^>]*>(.*?)</a>', re.S | re.I)
 RE_URL = re.compile(r"https?://[^\s<>\"'\)\]]+")
 RE_HTML_TAGS = re.compile(r"<[^>]+>")
 RE_WS = re.compile(r"\s+")
+RE_SUBITO_ITEM = re.compile(r"\.htm(?:$|\?|#)|link\.subito\.it|subito\.it/[^\s]+/\d+", re.IGNORECASE)
+RE_EBAY_ITEM = re.compile(r"ebay\.[a-z]+/(?:itm|clk)/|rover\.ebay\.com|ebay\.us/", re.IGNORECASE)
 
 IGNORED_LINK_HINTS = (
     "unsubscribe",
@@ -35,6 +37,7 @@ IGNORED_LINK_HINTS = (
     "app.adjust",
     "play.google.com",
     "apps.apple.com",
+    "optout",
 )
 
 DEAL_URL_HINTS = (
@@ -103,9 +106,18 @@ def _extract_email_parts(msg: Message) -> tuple[str, str]:
 
 def _is_useful_link(url: str) -> bool:
     low = url.lower()
-    if any(bad in low for bad in IGNORED_LINK_HINTS):
+    if not low.startswith(("http://", "https://")):
         return False
-    return True
+    return not any(bad in low for bad in IGNORED_LINK_HINTS)
+
+
+def _is_item_link(url: str) -> bool:
+    low = url.lower()
+    if RE_SUBITO_ITEM.search(low) or RE_EBAY_ITEM.search(low):
+        return True
+    if "/marketplace/item/" in low:
+        return True
+    return any(h in low for h in ("idealo.", "geizhals.", "trovaprezzi.", "keepa.com", "amazon.", "amzn."))
 
 
 def _find_drafts_folder(imap_list_lines: list[bytes]) -> str | None:
@@ -155,44 +167,57 @@ def parse_alert_email(
     )
     text_body = plain_body.strip() or _strip_html(html_body)
 
-    # 1. Prova estrazione multi-annuncio da link HTML significativi (es. digest Subito/eBay/Idealo)
     extracted: list[RawListing] = []
     seen_urls: set[str] = set()
 
+    # 1. Estrazione multi-annuncio da link HTML significativi (Subito/eBay/Idealo/Keepa/Muse)
     if html_body:
-        anchors = list(RE_ANCHOR.finditer(html_body))
-        for idx, match in enumerate(anchors):
-            url = html.unescape(match.group(1)).strip()
+        all_anchors = list(RE_ANCHOR.finditer(html_body))
+        # Consideriamo solo i link di tipo "item" come confini tra card adiacenti
+        item_anchors = [
+            m
+            for m in all_anchors
+            if _is_useful_link(html.unescape(m.group(1)).strip())
+            and _is_item_link(html.unescape(m.group(1)).strip())
+        ]
+        for idx, match in enumerate(item_anchors):
+            url = canonicalize_url(html.unescape(match.group(1)).strip())
             anchor_text = _strip_html(match.group(2))
-            if not _is_useful_link(url) or url in seen_urls:
-                continue
-            low_url = url.lower()
-            is_item_link = (
-                "/itm/" in low_url
-                or low_url.endswith(".htm")
-                or "/marketplace/item/" in low_url
-                or any(h in low_url for h in ("idealo.", "geizhals.", "trovaprezzi.", "keepa.com", "amazon."))
-            )
-            if not is_item_link or len(anchor_text) < 12:
+            if url in seen_urls:
                 continue
 
-            # Isola il contesto entro i confini tra il link precedente e il link successivo per evitare contaminazioni
-            prev_end = anchors[idx - 1].end() if idx > 0 else 0
-            next_start = anchors[idx + 1].start() if idx + 1 < len(anchors) else len(html_body)
+            # Confina il contesto tra la card precedente e quella successiva (evitando tagli prematuri su tabelle)
+            prev_end = item_anchors[idx - 1].end() if idx > 0 else 0
+            next_start = item_anchors[idx + 1].start() if idx + 1 < len(item_anchors) else len(html_body)
             start = max(prev_end, match.start() - 220)
-            end = min(next_start, match.end() + 220)
-            # Taglia al primo contenitore chiuso (</div>, </tr>, </li>) subito dopo il link se contiene gia il testo
-            after_chunk = html_body[match.end() : end]
-            block_close = re.search(r"</(?:div|tr|li|p)>", after_chunk, re.IGNORECASE)
-            if block_close:
-                end = match.end() + block_close.start()
+            max_end = min(next_start, match.end() + 420)
+
+            # Prova prima a fermarsi al blocco contenitore; se li manca il prezzo, estendi fino a </tr> o next_start
+            after_chunk = html_body[match.end() : max_end]
+            end = max_end
+            tight_close = re.search(r"</(?:div|li|p)>", after_chunk, re.IGNORECASE)
+            if tight_close:
+                cand_end = match.end() + tight_close.start()
+                cand_ctx = _strip_html(html_body[start:cand_end])
+                if extract_price(cand_ctx) is not None:
+                    end = cand_end
+                else:
+                    row_close = re.search(r"</tr>", after_chunk, re.IGNORECASE)
+                    if row_close:
+                        end = match.end() + row_close.start()
+
             context = _strip_html(html_body[start:end])
 
-            # Se il testo cliccabile del link e l'URL grezzo (tipico di Muse Mail), ricava il titolo dal contesto!
+            # Se l'anchor e vuoto (immagine), un CTA breve ("Vedi oggetto") o l'URL grezzo (Muse), usa il contesto
+            low_anchor = anchor_text.lower()
+            is_cta = low_anchor in ("vedi", "vedi oggetto", "vedi annuncio", "vai all'offerta", "acquista", "apri")
             clean_title = anchor_text
-            if clean_title.lower().startswith(("http://", "https://")) or len(clean_title) < 12:
+            if not clean_title or is_cta or clean_title.lower().startswith(("http://", "https://")) or len(clean_title) < 10:
                 ctx_no_url = RE_URL.sub("", context).strip(" -•*|\t:")
                 clean_title = ctx_no_url or subject or anchor_text
+
+            if len(clean_title) < 8:
+                continue
 
             seen_urls.add(url)
             extracted.append(
@@ -208,21 +233,21 @@ def parse_alert_email(
             )
 
     if extracted:
-        return extracted[:15]
+        return extracted[:20]
 
-    # 2. Gestione digest testuali (es. riepiloghi di Meta Muse o email solo testo con righe/URL)
+    # 2. Digest testuali multi-riga (es. riepiloghi Meta Muse plain-text)
     lines = [ln.strip() for ln in text_body.splitlines() if ln.strip()]
     url_lines = [ln for ln in lines if RE_URL.search(ln)]
     if len(url_lines) >= 2:
-        for ln in url_lines[:15]:
-            urls = [u for u in RE_URL.findall(ln) if _is_useful_link(u)]
+        for ln in url_lines[:20]:
+            urls = [canonicalize_url(u) for u in RE_URL.findall(ln) if _is_useful_link(u)]
             if not urls:
                 continue
             url = urls[0]
             if url in seen_urls:
                 continue
             seen_urls.add(url)
-            title = RE_URL.sub("", ln).strip(" -•*|\t") or subject
+            title = RE_URL.sub("", ln).strip(" -•*|\t:") or subject
             extracted.append(
                 RawListing(
                     id=make_stable_id(source_id, url),
@@ -237,8 +262,8 @@ def parse_alert_email(
         if extracted:
             return extracted
 
-    # 3. Fallback singolo annuncio per email (tipico di Keepa, Idealo single drop, Geizhals alert)
-    all_urls = [u for u in RE_URL.findall(f"{plain_body}\n{html_body}") if _is_useful_link(u)]
+    # 3. Fallback singolo annuncio per email (Keepa / Idealo single drop / Muse single-item draft)
+    all_urls = [canonicalize_url(u) for u in RE_URL.findall(f"{plain_body}\n{html_body}") if _is_useful_link(u)]
     best_url = ""
     for u in all_urls:
         if any(h in u.lower() for h in DEAL_URL_HINTS):
@@ -296,6 +321,7 @@ def fetch_email_hub(sources_cfg: dict[str, Any]) -> tuple[list[RawListing], Sour
 
     listings: list[RawListing] = []
     used_inbox_fallback = False
+    drafts_error = ""
 
     try:
         with imaplib.IMAP4_SSL(host, port) as imap:
@@ -320,7 +346,6 @@ def fetch_email_hub(sources_cfg: dict[str, Any]) -> tuple[list[RawListing], Sour
                     _, sender_addr = parseaddr(msg.get("From", ""))
                     sender_addr = sender_addr.lower()
 
-                    # Se siamo in fallback su INBOX, filtriamo strettamente ai domini alert noti per privacy
                     if used_inbox_fallback:
                         domain = sender_addr.split("@")[-1] if "@" in sender_addr else ""
                         if not any(domain == d or domain.endswith("." + d) for d in list(known_domains) + ["muse.ai"]):
@@ -333,16 +358,18 @@ def fetch_email_hub(sources_cfg: dict[str, Any]) -> tuple[list[RawListing], Sour
                     listings.extend(parsed)
                     emails_read += 1
 
-            # 2. Legge anche eventuali Bozze (Drafts) create da Meta Muse senza click di approvazione!
+            # 2. Legge anche le Bozze (Drafts) create da Meta Muse senza click di approvazione
             drafts_read = 0
             try:
                 ltyp, ldata = imap.list()
                 drafts_folder = _find_drafts_folder(ldata) if (ltyp == "OK" and ldata) else None
                 candidate_drafts = [f for f in (drafts_folder, "[Gmail]/Bozze", "[Gmail]/Drafts", "Drafts") if f]
+                opened_drafts = False
                 for dfolder in dict.fromkeys(candidate_drafts):
                     dstatus, _ = imap.select(f'"{dfolder}"', readonly=True)
                     if dstatus != "OK":
                         continue
+                    opened_drafts = True
                     dtyp, ddata = imap.search(None, "SINCE", since_str)
                     if dtyp == "OK" and ddata and ddata[0]:
                         for dmid in reversed(ddata[0].split()[-25:]):
@@ -361,15 +388,19 @@ def fetch_email_hub(sources_cfg: dict[str, Any]) -> tuple[list[RawListing], Sour
                             listings.extend(dparsed)
                             drafts_read += 1
                     break
-            except Exception:
-                pass
+                if not opened_drafts:
+                    drafts_error = "cartella Bozze non trovata"
+            except Exception as dexc:
+                drafts_error = f"errore Bozze ({type(dexc).__name__})"
 
         folder_note = "INBOX (filtrata)" if used_inbox_fallback else folder
         draft_note = f" + {drafts_read} bozze Muse" if drafts_read else ""
+        if drafts_error:
+            draft_note += f" [avviso: {drafts_error}]"
         return listings, SourceHealth(
             source_id="email_hub",
             name="Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
-            status="ok",
+            status="error" if drafts_error else "ok",
             fetched=len(listings),
             message=f"{emails_read} email da {folder_note}{draft_note} → {len(listings)} voci",
             checked_at=now_iso,

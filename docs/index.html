@@ -83,7 +83,7 @@
       font-size: 0.78rem;
     }
     .dot {
-      width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+      width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0;
       background: var(--green);
       box-shadow: 0 0 8px var(--green);
     }
@@ -112,10 +112,9 @@
 
     .nav-modes {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 14px;
-      overflow-x: auto;
-      padding-bottom: 4px;
     }
     .mode-btn {
       background: var(--surface);
@@ -202,6 +201,7 @@
       transition: border-color 0.15s ease;
     }
     .card:hover { border-color: #3b527c; }
+    .card.verdict-HOT_5080 { border-left: 4px solid #ec4899; background: rgba(236, 72, 153, 0.06); }
     .card.verdict-HOT_5070TI { border-left: 4px solid var(--green); }
     .card.verdict-AFFARONE_4080S { border-left: 4px solid var(--purple); }
     .card.verdict-WATCH_5070TI { border-left: 4px solid var(--amber); }
@@ -396,6 +396,9 @@
     @media (max-width: 600px) {
       .scan-meta { align-items: flex-start; }
       .price-block { text-align: left; }
+      .filters { flex: 1 1 100%; }
+      .sort-select, .search-box { flex: 1 1 100%; width: 100%; min-width: 0; }
+      .mode-btn { flex: 1 1 calc(50% - 4px); text-align: center; padding: 8px 10px; font-size: 0.82rem; }
     }
   </style>
 </head>
@@ -404,7 +407,7 @@
     <header>
       <div class="brand">
         <h1>🎯 PC Deal Radar <span style="font-size:0.75rem;color:var(--accent);font-weight:600;">PSVR2 VR</span></h1>
-        <p>Solo <strong>RTX 5070 Ti</strong> (priorità) · <strong>RTX 4080 Super</strong> (solo affarone ≤ 2.200 €) · Ibrido AM5 · Cap 2.500 €</p>
+        <p>Solo <strong>RTX 5080 / 5070 Ti</strong> (priorità) · <strong>RTX 4080 Super</strong> (solo affarone ≤ 2.200 €) · Ibrido AM5 · Cap netto 2.415 €</p>
       </div>
       <div class="scan-meta">
         <span class="pill-live" id="live-pill"><span class="dot"></span> Caricamento…</span>
@@ -445,9 +448,9 @@
         <h2>🧩 Calcolatore Build Ibrida Live (vs Cap 2.500 €)</h2>
         <p class="desc">Precompilato con i prezzi minimi reali rilevati dal radar (o le stime di fine dicembre 2026). Modifica qualsiasi cifra dal telefono per simulare un'offerta al volo.</p>
         <div class="calc-grid">
-          <div class="field"><label>GPU (5070 Ti / 4080S) €</label><input type="number" id="c-gpu" value="1350" /></div>
-          <div class="field"><label>Blocco AM5 (CPU+Mobo+32GB) €</label><input type="number" id="c-bundle" value="580" /></div>
-          <div class="field"><label>SSD NVMe PCIe 4.0 €</label><input type="number" id="c-ssd" value="240" /></div>
+          <div class="field"><label>GPU (5080 / 5070 Ti / 4080S) €</label><input type="number" id="c-gpu" value="1350" /></div>
+          <div class="field"><label>Blocco AM5 (CPU+Mobo+32GB) €</label><input type="number" id="c-bundle" value="650" /></div>
+          <div class="field"><label>SSD NVMe PCIe 4.0 €</label><input type="number" id="c-ssd" value="288" /></div>
           <div class="field"><label>PSU 850W + Cooler + Case €</label><input type="number" id="c-rest" value="216" /></div>
           <div class="field"><label>Adattatore PSVR2 PC €</label><input type="number" id="c-vr" value="85" /></div>
         </div>
@@ -473,7 +476,7 @@
     <section id="view-sources" class="hidden">
       <div class="panel">
         <h2>🩺 Salute Sorgenti Automatiche</h2>
-        <p class="desc">I forum RSS/HTML vengono interrogati ogni 20 min da GitHub Actions; Subito, Idealo, Geizhals, Keepa, eBay e Meta Muse entrano tramite l'Hub Email IMAP e il Bot Telegram.</p>
+        <p class="desc">Scansione ogni 15 min tramite cron-job.org → GitHub Actions (commit/deploy Pages solo se cambiano i dati o heartbeat ogni 2h). Subito, eBay, Idealo, Keepa e Bozze Meta Muse entrano dall'Hub Email IMAP.</p>
         <div class="health-grid" id="health-grid"></div>
       </div>
     </section>
@@ -486,13 +489,14 @@
       { id: "c1", text: "GPU-Z: verifica chip reale (RTX 5070 Ti / 4080 Super), 16 GB VRAM, bus 256-bit e PCIe x16 attivo" },
       { id: "c2", text: "HWiNFO64: verifica CPU (7800X3D/9800X3D), 32 GB RAM in dual-channel con profilo EXPO attivo e scheda madre" },
       { id: "c3", text: "CrystalDiskInfo: salute SSD > 90%, ore di accensione coerenti con la fattura, zero errori critici" },
-      { id: "c4", text: "OCCT (Power o 3D+CPU) per 10 minuti: temp GPU < 75–80 °C, zero artefatti/crash, pompa AIO silenziosa" },
+      { id: "c4", text: "OCCT (Power o 3D+CPU) per 10 minuti: temp GPU < 75–80 °C, zero artefatti/crash, pompa AIO e ventola PSU silenziose (zero coil whine eccessivo su RM850e)" },
       { id: "c5", text: "Ispezione fisica connettore 12V-2x6 / 12VHPWR: inserito a fondo, nessun segno di surriscaldamento o piega stretta" },
-      { id: "c6", text: "Etichetta reale alimentatore: confermare 850W Gold ATX 3.0/3.1 (non modello inferiore)" },
+      { id: "c6", text: "Etichetta reale alimentatore (850W Gold ATX 3.0/3.1) + controllo versione BIOS aggiornato (specie su ASRock serie 800 per supporto 9800X3D)" },
       { id: "c7", text: "Fatture PDF ricevute via email prima del pagamento + controllo seriale GPU/scatola" }
     ];
 
     const VERDICT_META = {
+      HOT_5080: { label: "🦄 UNICORNO 5080", cls: "b-4080" },
       HOT_5070TI: { label: "🔥 PRIORITÀ 5070 Ti", cls: "b-hot" },
       WATCH_5070TI: { label: "👀 5070 Ti Trattabile", cls: "b-watch" },
       AFFARONE_4080S: { label: "💎 4080S AFFARONE", cls: "b-4080" },
@@ -510,11 +514,15 @@
     let localDeleted = new Set(JSON.parse(localStorage.getItem("pc_radar_deleted") || "[]"));
 
     const VERDICT_ORDER = {
-      HOT_5070TI: 0, AFFARONE_4080S: 1, WATCH_5070TI: 2, HOT_HYBRID: 3, CHECK_NO_PRICE: 4, SUSPECT_SCAM: 5, ARCHIVED: 9
+      HOT_5080: 0, HOT_5070TI: 1, AFFARONE_4080S: 2, WATCH_5070TI: 3, HOT_HYBRID: 4, CHECK_NO_PRICE: 5, SUSPECT_SCAM: 6, ARCHIVED: 9
     };
 
     const fmtEur = (n) => n == null ? "Prezzo N/D" : new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(n) + " €";
     const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const safeUrl = (u) => {
+      const s = String(u || "").trim();
+      return /^https?:\/\//i.test(s) ? esc(s) : "#";
+    };
 
     function saveLocalState() {
       localStorage.setItem("pc_radar_archived", JSON.stringify([...localArchived]));
@@ -534,7 +542,7 @@
       const active = deals.filter(d => !d._effectiveArchived);
       return {
         active_total: active.length,
-        hot_5070ti: active.filter(d => d.verdict === "HOT_5070TI").length,
+        hot_5070ti: active.filter(d => d.verdict === "HOT_5070TI" || d.verdict === "HOT_5080").length,
         watch_5070ti: active.filter(d => d.verdict === "WATCH_5070TI").length,
         affarone_4080s: active.filter(d => d.verdict === "AFFARONE_4080S").length,
         hybrid: active.filter(d => d.verdict === "HOT_HYBRID").length,
@@ -602,7 +610,7 @@
     function matchesFilter(d) {
       if (currentFilter === "archived") return d._effectiveArchived;
       if (d._effectiveArchived) return false;
-      if (currentFilter === "5070ti") return d.category === "pc_5070ti" || d.category === "gpu_5070ti";
+      if (currentFilter === "5070ti") return ["pc_5080", "gpu_5080", "pc_5070ti", "gpu_5070ti"].includes(d.category);
       if (currentFilter === "4080s") return d.verdict === "AFFARONE_4080S";
       if (currentFilter === "hybrid") return d.verdict === "HOT_HYBRID";
       if (currentFilter === "local") return d.is_local;
@@ -630,7 +638,7 @@
       const bar = document.getElementById("local-actions-bar");
       const hiddenCount = localDeleted.size;
       bar.innerHTML = `
-        <span>💡 <strong>Archivia / Elimina</strong> agiscono subito su questo dispositivo. Per rimuovere in modo permanente su tutti i dispositivi invia <code>/del &lt;parola&gt;</code> a <code>@miopcradarbot</code>.</span>
+        <span>💡 <strong>Archivia / Elimina</strong> agiscono subito su questo dispositivo. Per rimuovere in modo permanente su tutti i dispositivi invia <code>/del &lt;id&gt;</code> al tuo bot Telegram.</span>
         ${hiddenCount ? `<button class="btn subtle" id="restore-deleted-btn">↺ Ripristina ${hiddenCount} eliminati</button>` : ""}
       `;
       const btn = document.getElementById("restore-deleted-btn");
@@ -665,7 +673,7 @@
         const cap = DATA.meta.budget.hard_cap;
         const netCap = DATA.meta.budget.net_pc_cap;
         let deltaHtml = "";
-        if (d.price != null && (d.category === "pc_5070ti" || d.category === "pc_4080super")) {
+        if (d.price != null && (d.category === "pc_5080" || d.category === "pc_5070ti" || d.category === "pc_4080super")) {
           const diff = d.price - netCap;
           deltaHtml = diff <= 0
             ? `<div class="price-delta ok">${fmtEur(Math.abs(diff))} sotto cap netto (${fmtEur(netCap)})</div>`
@@ -709,7 +717,7 @@
                   ? `<button class="btn subtle archive-btn" data-id="${esc(d.id)}" title="Sposta in Archivio">🗄️ Archivia</button>`
                   : (canUnarchive ? `<button class="btn subtle unarchive-btn" data-id="${esc(d.id)}">↩️ Ripristina</button>` : "")}
                 <button class="btn danger delete-btn" data-id="${esc(d.id)}" title="Elimina annuncio">🗑️ Elimina</button>
-                <a class="btn primary" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Apri ↗</a>
+                <a class="btn primary" href="${safeUrl(d.url)}" target="_blank" rel="noopener noreferrer">Apri ↗</a>
               </div>
             </div>
           </article>

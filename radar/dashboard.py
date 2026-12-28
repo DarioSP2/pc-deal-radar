@@ -8,12 +8,13 @@ from typing import Any
 from radar.models import EvaluatedDeal, SourceHealth
 
 VERDICT_PRIORITY = {
-    "HOT_5070TI": 0,
-    "AFFARONE_4080S": 1,
-    "WATCH_5070TI": 2,
-    "HOT_HYBRID": 3,
-    "CHECK_NO_PRICE": 4,
-    "SUSPECT_SCAM": 5,
+    "HOT_5080": 0,
+    "HOT_5070TI": 1,
+    "AFFARONE_4080S": 2,
+    "WATCH_5070TI": 3,
+    "HOT_HYBRID": 4,
+    "CHECK_NO_PRICE": 5,
+    "SUSPECT_SCAM": 6,
     "ARCHIVED": 9,
 }
 
@@ -22,6 +23,7 @@ def compute_hybrid_tracker(deals: list[EvaluatedDeal], rules: dict[str, Any]) ->
     budget = rules["budget"]
     core_2tb = budget["reference_core_2tb"]
     core_1tb = budget["reference_core_1tb"]
+    net_cap = budget["net_pc_cap"]  # 2.415 € (lascia 85 € per adattatore PSVR2 entro 2.500 €)
 
     def _best_price(category: str, default_est: float) -> dict[str, Any]:
         valid = [
@@ -45,8 +47,10 @@ def compute_hybrid_tracker(deals: list[EvaluatedDeal], rules: dict[str, Any]) ->
     # Resto fisso (PSU 110 + Cooler 41 + Case 65 = 216) + SSD 2TB
     rest_with_2tb = 216 + best_ssd["price"]
     scenario_hybrid_5070ti = round(best_5070ti["price"] + best_bundle["price"] + rest_with_2tb, 2)
-    scenario_core_new_5070ti_1tb = round(best_5070ti["price"] + core_1tb, 2)
-    scenario_core_new_4080s_2tb = round(best_4080s["price"] + core_2tb, 2)
+    # Core nuovo sfruttando l'eventuale miglior drop RAM live + SSD live (CPU 308 + Mobo 140 + Resto 216 = 664)
+    core_with_live_ram = round(664 + best_ram["price"] + best_ssd["price"], 2)
+    scenario_live_parts_5070ti = round(best_5070ti["price"] + core_with_live_ram, 2)
+    scenario_core_new_4080s_2tb = round(best_4080s["price"] + min(core_2tb, core_with_live_ram), 2)
 
     return {
         "best_parts": {
@@ -60,30 +64,30 @@ def compute_hybrid_tracker(deals: list[EvaluatedDeal], rules: dict[str, Any]) ->
             {
                 "name": "Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti",
                 "total": scenario_hybrid_5070ti,
-                "under_cap": scenario_hybrid_5070ti <= budget["hard_cap"],
+                "under_cap": scenario_hybrid_5070ti <= net_cap,
                 "delta_vs_pcpp": round(budget["reference_pcpp_total"] - scenario_hybrid_5070ti, 2),
             },
             {
-                "name": "Core AM5 nuovo (1TB provvisorio) + RTX 5070 Ti",
-                "total": scenario_core_new_5070ti_1tb,
-                "under_cap": scenario_core_new_5070ti_1tb <= budget["hard_cap"],
-                "delta_vs_pcpp": round(budget["reference_pcpp_total"] - scenario_core_new_5070ti_1tb, 2),
+                "name": f"Core AM5 con miglior RAM ({best_ram['price']:.0f} €) + SSD 2TB + 5070 Ti",
+                "total": scenario_live_parts_5070ti,
+                "under_cap": scenario_live_parts_5070ti <= net_cap,
+                "delta_vs_pcpp": round(budget["reference_pcpp_total"] - scenario_live_parts_5070ti, 2),
             },
             {
-                "name": "Core AM5 nuovo (2TB) + RTX 4080 Super (solo se affarone)",
+                "name": "Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone)",
                 "total": scenario_core_new_4080s_2tb,
-                "under_cap": scenario_core_new_4080s_2tb <= budget["hard_cap"],
+                "under_cap": scenario_core_new_4080s_2tb <= net_cap,
                 "delta_vs_pcpp": round(budget["reference_pcpp_total"] - scenario_core_new_4080s_2tb, 2),
             },
         ],
     }
 
 
-def export_dashboard_json(
+def build_dashboard_payload(
     deals: list[EvaluatedDeal],
     health: list[SourceHealth],
     rules: dict[str, Any],
-    output_path: Path,
+    generated_at_utc: str | None = None,
 ) -> dict[str, Any]:
     sorted_deals = sorted(
         deals,
@@ -96,14 +100,14 @@ def export_dashboard_json(
     )
 
     active = [d for d in sorted_deals if d.verdict != "ARCHIVED"]
-    payload = {
+    return {
         "meta": {
-            "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "generated_at_utc": generated_at_utc or datetime.now(timezone.utc).isoformat(),
             "budget": rules["budget"],
             "thresholds": rules["thresholds"],
             "counts": {
                 "active_total": len(active),
-                "hot_5070ti": sum(1 for d in active if d.verdict == "HOT_5070TI"),
+                "hot_5070ti": sum(1 for d in active if d.verdict in ("HOT_5070TI", "HOT_5080")),
                 "watch_5070ti": sum(1 for d in active if d.verdict == "WATCH_5070TI"),
                 "affarone_4080s": sum(1 for d in active if d.verdict == "AFFARONE_4080S"),
                 "hybrid": sum(1 for d in active if d.verdict == "HOT_HYBRID"),
@@ -118,6 +122,14 @@ def export_dashboard_json(
         "deals": [d.to_dict() for d in sorted_deals],
     }
 
+
+def export_dashboard_json(
+    deals: list[EvaluatedDeal],
+    health: list[SourceHealth],
+    rules: dict[str, Any],
+    output_path: Path,
+) -> dict[str, Any]:
+    payload = build_dashboard_payload(deals, health, rules)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     return payload

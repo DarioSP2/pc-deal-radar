@@ -7,11 +7,12 @@ from typing import Any
 
 from radar.models import EvaluatedDeal, RawListing
 
-# --- Pattern GPU ---
+# --- Pattern GPU Target ---
+RE_5080 = re.compile(r"\b(?:rtx\s*)?5080\b", re.IGNORECASE)
 RE_5070TI = re.compile(r"\b(?:rtx\s*)?5070\s*ti\b", re.IGNORECASE)
 RE_4080SUPER = re.compile(r"\b(?:rtx\s*)?4080\s*(?:super|s)\b", re.IGNORECASE)
 
-# GPU escluse esplicitamente (ordine: prima i suffissi piu specifici)
+# GPU escluse esplicitamente: prefisso rtx/rx o suffisso ti/xt/xtx/gre obbligatorio per NON colpire CPU Ryzen 7600/7700/7800/7900 o DDR5 6800!
 EXCLUDED_GPU_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("RTX 4070 Ti Super", re.compile(r"\b(?:rtx\s*)?4070\s*ti\s*super\b", re.IGNORECASE)),
     ("RTX 4070 Ti", re.compile(r"\b(?:rtx\s*)?4070\s*ti\b", re.IGNORECASE)),
@@ -21,9 +22,21 @@ EXCLUDED_GPU_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("RTX 4080 liscia", re.compile(r"\b(?:rtx\s*)?4080\b(?!\s*(?:super|s)\b)", re.IGNORECASE)),
     ("RTX 5060", re.compile(r"\b(?:rtx\s*)?5060(?:\s*ti)?\b", re.IGNORECASE)),
     ("RTX 4060", re.compile(r"\b(?:rtx\s*)?4060(?:\s*ti)?\b", re.IGNORECASE)),
-    ("RTX 30xx", re.compile(r"\b(?:rtx\s*)?30(?:60|70|80|90)(?:\s*ti)?\b", re.IGNORECASE)),
-    ("AMD RX 9060/9070", re.compile(r"\b(?:rx\s*)?90(?:60|70)(?:\s*xt)?\b", re.IGNORECASE)),
-    ("AMD RX 7xxx/6xxx", re.compile(r"\b(?:rx\s*)?[67](?:600|700|800|900|950)\s*(?:xt|xtx|gre)?\b", re.IGNORECASE)),
+    ("RTX 30xx", re.compile(r"\brtx\s*30(?:60|70|80|90)(?:\s*ti)?\b|\b30(?:60|70|80|90)\s*ti\b", re.IGNORECASE)),
+    ("AMD RX 9060/9070", re.compile(r"\brx\s*90(?:60|70)(?:\s*xt)?\b|\b90(?:60|70)\s*xt\b", re.IGNORECASE)),
+    (
+        "AMD RX 7xxx/6xxx",
+        re.compile(
+            r"\brx\s*[67](?:600|700|800|900|950)(?:\s*(?:xt|xtx|gre))?\b|\b[67](?:600|700|800|900|950)\s*(?:xt|xtx|gre)\b",
+            re.IGNORECASE,
+        ),
+    ),
+]
+
+# Esclusioni contestuali con word-boundary (evita falsi positivi su "non cerco scambi", "nessun guasto", "Grottaferrata")
+CONTEXTUAL_EXCLUDE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("annuncio cerco/compro", re.compile(r"(?:^|\n)\s*(?:\[?(?:cerco|compro|acquisto)\]?)\b", re.IGNORECASE)),
+    ("guasto/rotto", re.compile(r"(?<!\bnon\s)(?<!\bnessun\s)(?<!\bmai\s)(?<!\bsenza\s)\b(?:guast[oa]|rott[oa])\b", re.IGNORECASE)),
 ]
 
 # --- Pattern CPU / Piattaforma ---
@@ -49,14 +62,14 @@ RE_DDR4 = re.compile(r"\bddr4\b|\bam4\b", re.IGNORECASE)
 RE_RAM_32 = re.compile(r"\b(?:32\s*gb|2\s*[x×]\s*16\s*(?:gb)?)\b", re.IGNORECASE)
 RE_RAM_64 = re.compile(r"\b(?:64\s*gb|2\s*[x×]\s*32\s*(?:gb)?)\b", re.IGNORECASE)
 RE_RAM_16 = re.compile(r"\b(?:16\s*gb|2\s*[x×]\s*8\s*(?:gb)?)\b", re.IGNORECASE)
-RE_RAM_SPEED = re.compile(r"\b(5600|6000|6200|6400)\s*(?:mhz|mt/s)?\b", re.IGNORECASE)
+RE_RAM_SPEED = re.compile(r"\b(5600|6000|6200|6400|6800)\s*(?:mhz|mt/s)?\b", re.IGNORECASE)
 RE_RAM_CL = re.compile(r"\bcl\s*(28|30|32|34|36|38|40)\b", re.IGNORECASE)
 
 RE_SSD_2TB = re.compile(r"\b(?:2\s*tb|2000\s*gb)\b", re.IGNORECASE)
 RE_SSD_4TB = re.compile(r"\b(?:4\s*tb|4000\s*gb)\b", re.IGNORECASE)
 RE_SSD_1TB = re.compile(r"\b(?:1\s*tb|1000\s*gb)\b", re.IGNORECASE)
 RE_NVME = re.compile(
-    r"\b(?:nvme|m\.?2|pcie\s*[45](?:\.0)?|gen\s*[45]|nm790|sn850x|sn770|sn580|kc3000|990\s*pro|980\s*pro|p3\s*plus|nv3|exceria|t500|fury\s*renegade)\b",
+    r"\b(?:nvme|m\.?2|pcie\s*[45](?:\.0)?|gen\s*[45]|nm790|sn850x|sn770|sn580|kc3000|990\s*pro|980\s*pro|p3\s*plus|p310|nv3|exceria|t500|fury\s*renegade)\b",
     re.IGNORECASE,
 )
 RE_PCIE5_SSD = re.compile(r"\b(?:pcie\s*5(?:\.0)?|gen\s*5|nm1090|t700|t705|mp700)\b", re.IGNORECASE)
@@ -71,10 +84,10 @@ RE_BUNDLE_HINT = re.compile(r"\b(?:blocco|combo|kit\s+upgrade|bundle)\b", re.IGN
 RE_CASE_COOLER = re.compile(r"\b(?:case|cabinet|aio|dissipatore|phantom\s*spirit|peerless|360\s*mm|240\s*mm|scheda\s*madre|mobo)\b", re.IGNORECASE)
 RE_FATTURA = re.compile(r"\b(?:fattura|fatture|scontrino|garanzia|ricevuta)\b", re.IGNORECASE)
 
-# --- Pattern Prezzi (gestisce 2.450 €, 2'450€, € 2.499,00, 1171.43€, 1350 euro, ecc.) ---
-# Nota: separatore migliaia solo punto/apostrofo/spazio (mai newline!) e lookbehind per non spezzare sigle/MHz
+# --- Pattern Prezzi ---
+# Separatore migliaia solo punto/apostrofo/spazio (mai newline!) e lookbehind/lookahead per evitare % o MHz
 RE_PRICE_AFTER_CUR = re.compile(
-    r"(?:€|\beur\b|\beuro\b)[ \t]*([0-9]{1,2}[.' ][0-9]{3}(?:[.,][0-9]{1,2})?|[0-9]{2,4}(?:[.,][0-9]{1,2})?)(?![0-9])",
+    r"(?:€|\beur\b|\beuro\b)[ \t]*([0-9]{1,2}[.' ][0-9]{3}(?:[.,][0-9]{1,2})?|[0-9]{2,4}(?:[.,][0-9]{1,2})?)(?![0-9%])",
     re.IGNORECASE,
 )
 RE_PRICE_BEFORE_CUR = re.compile(
@@ -82,19 +95,41 @@ RE_PRICE_BEFORE_CUR = re.compile(
     re.IGNORECASE,
 )
 RE_PRICE_LABELED = re.compile(
-    r"\b(?:prezzo|chiedo|richiesta|vendo\s+a|sceso\s+a|a\s+soli|solo\s+pc\s+a)[ \t]*[:=]?[ \t]*([0-9]{1,2}[.' ][0-9]{3}(?:[.,][0-9]{1,2})?|[0-9]{3,4}(?:[.,][0-9]{1,2})?)(?![0-9])",
+    r"\b(?:prezzo|chiedo|richiesta|vendo\s+a|sceso\s+a|ribassato\s+a|a\s+soli|solo\s+pc\s+a)[ \t]*[:=]?[ \t]*([0-9]{1,2}[.' ][0-9]{3}(?:[.,][0-9]{1,2})?|[0-9]{3,4}(?:[.,][0-9]{1,2})?)(?![0-9%])",
+    re.IGNORECASE,
+)
+# Rileva esplicitamente ribassi ("sceso da 2.850 a 2.650 €", "ribassato a 2.400 €", "solo pc 2.299 €")
+RE_PRICE_DROP_EXPLICIT = re.compile(
+    r"(?:sceso\s+(?:da[^\n]{0,25})?\ba|ribassato\s+(?:da[^\n]{0,25})?\ba|solo\s+pc\s*(?:a|:)?)\s*(?:€|eur|euro)?[ \t]*([0-9]{1,2}[.' ][0-9]{3}(?:[.,][0-9]{1,2})?|[0-9]{3,4}(?:[.,][0-9]{1,2})?)",
     re.IGNORECASE,
 )
 
+# Finestra ampia (fino a 65 char) per evitare di confondere 16GB VRAM di modelli lunghi (es. PNY Epic-X RGB Triple Fan Plus OC 16GB) con 16GB RAM
+RE_GPU_VRAM = re.compile(
+    r"(?:(?:rtx\s*)?(?:5080|5070\s*ti|4080\s*(?:super|s)?|4070\s*ti\s*super)[^,\n]{0,65}?\b16\s*g(?:b)?\b|\b16\s*gb\s*(?:vram|gddr[67]|oc)\b)",
+    re.IGNORECASE,
+)
+
+RE_FB_ITEM_ID = re.compile(r"facebook\.com/marketplace/item/(\d+)", re.IGNORECASE)
+
+
+def canonicalize_url(url: str) -> str:
+    """Normalizza URL Facebook Marketplace per evitare duplicati dovuti a slash o query ?ref=search."""
+    clean = url.strip()
+    m = RE_FB_ITEM_ID.search(clean)
+    if m:
+        return f"https://www.facebook.com/marketplace/item/{m.group(1)}"
+    return clean
+
 
 def make_stable_id(source_id: str, url_or_key: str) -> str:
-    digest = hashlib.sha1(f"{source_id}:{url_or_key}".encode("utf-8", errors="ignore")).hexdigest()[:12]
+    norm = canonicalize_url(url_or_key)
+    digest = hashlib.sha1(f"{source_id}:{norm}".encode("utf-8", errors="ignore")).hexdigest()[:12]
     return f"{source_id}-{digest}"
 
 
 def _parse_italian_number(raw: str) -> float | None:
     cleaned = raw.strip().replace("'", "").replace(" ", "")
-    # Gestisce migliaia con punto (es. 2.450 o 2.450,90) vs decimali con punto (es. 2450.90)
     if "," in cleaned:
         cleaned = cleaned.replace(".", "").replace(",", ".")
     else:
@@ -114,32 +149,43 @@ def extract_price(text: str, price_hint: float | None = None) -> float | None:
     if price_hint is not None and 70 <= price_hint <= 9500:
         return round(float(price_hint), 2)
 
-    candidates: list[tuple[int, float]] = []
-    for regex in (RE_PRICE_AFTER_CUR, RE_PRICE_BEFORE_CUR, RE_PRICE_LABELED):
+    # 1. Priorita assoluta a ribassi o "solo pc" espliciti (es. "sceso da 2.850 a 2.650 €")
+    drop_matches = [
+        v for m in RE_PRICE_DROP_EXPLICIT.finditer(text) if (v := _parse_italian_number(m.group(1))) is not None
+    ]
+    if drop_matches:
+        return drop_matches[-1]
+
+    # 2. Prezzi con valuta esplicita (€ / EUR / euro)
+    cur_candidates: list[tuple[int, float]] = []
+    for regex in (RE_PRICE_AFTER_CUR, RE_PRICE_BEFORE_CUR):
         for match in regex.finditer(text):
             val = _parse_italian_number(match.group(1))
             if val is not None:
-                candidates.append((match.start(), val))
+                cur_candidates.append((match.start(), val))
 
-    if not candidates:
+    # 3. Fallback su etichette ("chiedo 2400") solo se non ci sono prezzi con valuta
+    if not cur_candidates:
+        for match in RE_PRICE_LABELED.finditer(text):
+            val = _parse_italian_number(match.group(1))
+            if val is not None:
+                cur_candidates.append((match.start(), val))
+
+    if not cur_candidates:
         return None
 
-    # Se il testo dice "sceso da 2.850 € a 2.650 €", prendiamo il prezzo piu basso ragionevole o l'ultimo aggiornato
-    lowered = text.lower()
-    if any(k in lowered for k in ("sceso da", "ribassato da", "prima ", "invece di", "solo pc")):
-        return min(v for _, v in candidates)
-
-    # Altrimenti filtra eventuali spedizioni piccole se esistono importi molto piu grandi
-    max_val = max(v for _, v in candidates)
-    main_vals = [v for _, v in candidates if v >= max_val * 0.35]
-    if len(main_vals) == 1:
-        return main_vals[0]
-    # Se ci sono piu prezzi principali (es. ribasso nel testo), il minimo realistico e il migliore da valutare
-    return min(main_vals)
+    # Ordina per posizione nel testo: se ci sono importi molto piu piccoli (es. monitor +300 € o spedizione),
+    # tieni i prezzi principali (>= 50% del massimo) e prendi il primo (prezzo dell'oggetto principale)
+    cur_candidates.sort(key=lambda x: x[0])
+    max_val = max(v for _, v in cur_candidates)
+    main_vals = [v for _, v in cur_candidates if v >= max_val * 0.5]
+    return main_vals[0]
 
 
 def detect_gpu(text: str) -> tuple[str, str]:
     """Restituisce (target_gpu, excluded_gpu)."""
+    if RE_5080.search(text):
+        return "RTX 5080 16GB", ""
     if RE_5070TI.search(text):
         return "RTX 5070 Ti 16GB", ""
     if RE_4080SUPER.search(text):
@@ -157,12 +203,6 @@ def detect_cpu(text: str) -> str:
     if re.search(r"\bryzen\s*[579]\b", text, re.IGNORECASE) and RE_AM5_MOBO.search(text):
         return "Ryzen AM5"
     return ""
-
-
-RE_GPU_VRAM = re.compile(
-    r"(?:(?:rtx\s*)?(?:5070\s*ti|4080\s*(?:super|s)?|4070\s*ti\s*super)[^,\n]{0,25}?\b16\s*gb\b|\b16\s*gb\s*(?:vram|gddr[67]|oc)\b)",
-    re.IGNORECASE,
-)
 
 
 def detect_ram(text: str) -> str:
@@ -205,7 +245,11 @@ def detect_storage(text: str) -> str:
     if (
         RE_NVME.search(text)
         or "ssd" in text.lower()
-        or re.search(r"\b(?:crucial|teamgroup|samsung|kingston|lexar|kioxia|sabrent|wd\s*black|wd\s*blue|g50)\b", text, re.IGNORECASE)
+        or re.search(
+            r"\b(?:crucial|teamgroup|samsung|kingston|lexar|kioxia|sabrent|wd\s*black|wd\s*blue|g50)\b",
+            text,
+            re.IGNORECASE,
+        )
     ):
         return f"{cap} NVMe"
     return ""
@@ -218,34 +262,44 @@ def detect_psu(text: str) -> str:
     return m.group(0).upper()
 
 
-def detect_location(text: str, location_hint: str, rules: dict[str, Any]) -> tuple[str, bool]:
+def detect_location(text: str, location_hint: str, rules: dict[str, Any]) -> tuple[str, int]:
+    """Restituisce (display_location, local_tier): 1 = Savona/Bologna comodo, 2 = Milano/Basso Piemonte, 0 = altro."""
     combined = f"{location_hint} {text}".lower()
-    for city in rules.get("local_regions", []):
-        if re.search(rf"\b{re.escape(city.lower())}\b", combined):
-            display = location_hint or city.title()
-            return display, True
 
-    # Tag provincia tipico dei forum italiani: [BO], [BO+sped], [MI+ss], [GE]
+    for city in rules.get("local_tier1_regions", []):
+        if re.search(rf"\b{re.escape(city.lower())}\b", combined):
+            return (location_hint or city.title()), 1
+    for city in rules.get("local_tier2_regions", []):
+        if re.search(rf"\b{re.escape(city.lower())}\b", combined):
+            return (location_hint or city.title()), 2
+
     bracket_tags = re.findall(r"\[([^\]]{2,25})\]", text)
-    local_tags = {t.lower() for t in rules.get("local_province_tags", [])}
+    t1_tags = {t.lower() for t in rules.get("local_tier1_tags", [])}
+    t2_tags = {t.lower() for t in rules.get("local_tier2_tags", [])}
     region_by_tag = {
-        "bo": "Area Bologna", "mo": "Area Bologna/Modena", "fe": "Area Bologna/Ferrara",
-        "mi": "Area Milano", "mb": "Area Milano/Monza",
-        "sv": "Savona/Liguria", "ge": "Genova/Liguria", "im": "Ponente Ligure",
-        "al": "Basso Piemonte (da SV)", "at": "Basso Piemonte (da SV)", "cn": "Basso Piemonte (da SV)",
+        "bo": "Area Bologna",
+        "mo": "Area Bologna/Modena",
+        "sv": "Savona/Liguria",
+        "ge": "Genova/Liguria",
+        "mi": "Area Milano (Fascia 2)",
+        "mb": "Area Milano/Monza (Fascia 2)",
+        "al": "Basso Piemonte (Fascia 2)",
+        "at": "Basso Piemonte (Fascia 2)",
+        "cn": "Basso Piemonte (Fascia 2)",
     }
     for tag in bracket_tags:
         tokens = re.findall(r"[a-z]{2,}", tag.lower())
         for tok in tokens:
-            if tok in local_tags:
-                reg = region_by_tag.get(tok, "Zona ritiro")
-                return f"{tok.upper()} ({reg})", True
+            if tok in t1_tags:
+                return f"{tok.upper()} ({region_by_tag.get(tok, 'Fascia 1')})", 1
+            if tok in t2_tags:
+                return f"{tok.upper()} ({region_by_tag.get(tok, 'Fascia 2')})", 2
 
     if location_hint:
-        return location_hint, False
+        return location_hint, 0
     if bracket_tags:
-        return bracket_tags[0].strip(), False
-    return "Italia / UE", False
+        return bracket_tags[0].strip(), 0
+    return "Italia / UE", 0
 
 
 def _is_excluded_text(text: str, rules: dict[str, Any]) -> str | None:
@@ -253,6 +307,9 @@ def _is_excluded_text(text: str, rules: dict[str, Any]) -> str | None:
     for term in rules.get("exclude_terms", []):
         if term.lower() in lowered:
             return term
+    for label, pattern in CONTEXTUAL_EXCLUDE_PATTERNS:
+        if pattern.search(text):
+            return label
     return None
 
 
@@ -274,9 +331,10 @@ def _count_pc_components(text: str, cpu: str, ram: str, storage: str, psu: str) 
 
 
 def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDeal | None:
-    """Applica i filtri rigidi (5070 Ti + 4080 Super affarone + ibrido AM5) e calcola score/verdetto."""
+    """Applica i filtri rigidi (5080 / 5070 Ti + 4080 Super affarone + ibrido AM5) e calcola score/verdetto."""
     full_text = f"{listing.title}\n{listing.body}".strip()
     now_iso = datetime.now(timezone.utc).isoformat()
+    clean_url = canonicalize_url(listing.url)
 
     # Se e una pista manuale archiviata, la preserviamo nel tab archivio senza notificarla
     if listing.is_manual and listing.manual_status == "archiviato":
@@ -284,14 +342,14 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
         return EvaluatedDeal(
             id=listing.id,
             title=listing.title,
-            url=listing.url,
+            url=clean_url,
             source=listing.source,
             source_id=listing.source_id,
             category="archived",
             verdict="ARCHIVED",
             score=0,
             price=extract_price(full_text, listing.price_hint),
-            location=listing.location_hint or "Emilia-Romagna",
+            location=listing.location_hint or "Area Bologna",
             is_local=True,
             gpu=gpu_ok or gpu_ex or "N/D",
             cpu=detect_cpu(full_text),
@@ -307,10 +365,8 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
             notes=listing.manual_notes,
         )
 
-    # Controllo esclusioni rigide (salvo piste manuali attive)
     if not listing.is_manual:
-        excluded_hit = _is_excluded_text(full_text, rules)
-        if excluded_hit:
+        if _is_excluded_text(full_text, rules):
             return None
 
     gpu_target, gpu_excluded = detect_gpu(full_text)
@@ -322,7 +378,9 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
     storage = detect_storage(full_text)
     psu = detect_psu(full_text)
     price = extract_price(full_text, listing.price_hint)
-    location, is_local = detect_location(full_text, listing.location_hint, rules)
+    location, local_tier = detect_location(full_text, listing.location_hint, rules)
+    is_local = local_tier in (1, 2)
+
     comp_count = _count_pc_components(full_text, cpu, ram, storage, psu)
     title_cpu = detect_cpu(listing.title)
     title_has_pc = bool(RE_PC_HINT.search(listing.title)) or bool(title_cpu) or bool(detect_ram(listing.title))
@@ -335,13 +393,13 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
         is_pc = bool(RE_PC_HINT.search(full_text)) or comp_count >= 2
 
     category = ""
-    if gpu_target == "RTX 5070 Ti 16GB":
+    if gpu_target == "RTX 5080 16GB":
+        category = "pc_5080" if is_pc else "gpu_5080"
+    elif gpu_target == "RTX 5070 Ti 16GB":
         category = "pc_5070ti" if is_pc else "gpu_5070ti"
     elif gpu_target == "RTX 4080 Super 16GB":
         category = "pc_4080super" if is_pc else "gpu_4080super"
     else:
-        # Nessuna GPU target -> controlla componenti utili per build ibrida AM5
-        # Scarta subito se il titolo menziona esplicitamente AM4/DDR4 senza AM5
         title_low = listing.title.lower()
         if ("am4" in title_low or "ddr4" in title_low) and "am5" not in title_low:
             return None
@@ -355,7 +413,6 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
         if (has_x3d and (has_mobo or has_bundle_words or RE_DDR5.search(full_text))) or (
             has_bundle_words and has_mobo and has_32gb_ddr5
         ):
-            # Nelle sezioni di valutazione usato (non vendita diretta) richiedi almeno un prezzo o una GPU target
             if listing.source_id == "toms_hw_valutazione" and price is None:
                 return None
             category = "am5_bundle"
@@ -379,10 +436,19 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
         else:
             return None
 
+    budget = rules["budget"]
+    core_2tb = int(budget["reference_core_2tb"])
     thresholds = rules["thresholds"][category]
     scam_below = thresholds["scam_below"]
     hot_max = thresholds["hot_max"]
     watch_max = thresholds["watch_max"]
+
+    # Fascia 2 (Milano / Basso Piemonte): soglie leggermente piu strette per PC completi non manuali
+    if local_tier == 2 and not listing.is_manual:
+        if category in ("pc_5070ti", "pc_5080"):
+            watch_max = min(watch_max, 2550)
+        elif category == "pc_4080super":
+            watch_max = min(watch_max, 2050)
 
     reasons: list[str] = []
     warnings: list[str] = []
@@ -390,47 +456,54 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
     score = 50
     target_hint = ""
 
-    # --- Valutazione prezzo vs soglie ---
     if price is None:
-        if category in ("pc_5070ti", "gpu_5070ti", "am5_bundle") or listing.is_manual:
+        if category in ("pc_5080", "gpu_5080", "pc_5070ti", "gpu_5070ti", "am5_bundle") or listing.is_manual:
             verdict = "CHECK_NO_PRICE"
             score = 45
             warnings.append("Prezzo non rilevato automaticamente: apri l'annuncio")
         else:
             return None
     elif price < scam_below and not listing.is_manual:
-        if category in ("pc_5070ti", "gpu_5070ti", "pc_4080super", "gpu_4080super"):
+        if category in ("pc_5080", "gpu_5080", "pc_5070ti", "gpu_5070ti", "pc_4080super", "gpu_4080super"):
             verdict = "SUSPECT_SCAM"
             score = 15
             warnings.append(
                 f"Prezzo anomalo ({price:.0f} € < soglia {scam_below} €): alto rischio truffa/esca — SOLO ritiro a mano, zero acconti"
             )
         else:
-            # Nei thread componenti multi-oggetto un singolo pezzo puo costare sotto scam_below del blocco: evita falsi allarmi
             verdict = "CHECK_NO_PRICE"
             score = 52
             warnings.append(f"Prezzo parziale/singolo pezzo ({price:.0f} €): verifica se riferito all'intero blocco")
     elif price > watch_max and not listing.is_manual:
-        # Fuori soglia -> scarta (per 4080 Super taglia tutto cio che non e affarone!)
         return None
     else:
-        if category == "pc_5070ti":
+        if category == "pc_5080":
+            verdict = "HOT_5080"
+            score = 94 if price <= hot_max else 84
+            reasons.append(f"UNICORNO PC completo RTX 5080 ({price:.0f} € ≤ {watch_max} €)")
+            target_hint = "Verifica subito: 5080 entro budget è un'occasione rarissima!"
+        elif category == "gpu_5080":
+            verdict = "HOT_5080"
+            score = 90 if price <= hot_max else 80
+            reasons.append(f"UNICORNO RTX 5080 singola ({price:.0f} € ≤ {watch_max} €)")
+            target_hint = f"Con blocco AM5 usato (~650 €) → totale ~{int(price + 1150)} €"
+        elif category == "pc_5070ti":
             if price <= hot_max:
                 verdict = "HOT_5070TI"
                 score = 88
                 reasons.append(f"PC completo RTX 5070 Ti entro budget ({price:.0f} € ≤ {hot_max} €)")
-                target_hint = f"Chiudi subito se ok al test (max {min(int(price), 2415)} €)"
+                target_hint = f"Chiudi subito se ok al test (max {min(int(price), budget['net_pc_cap'])} €)"
             else:
                 verdict = "WATCH_5070TI"
                 score = 72
                 reasons.append(f"PC RTX 5070 Ti trattabile ({price:.0f} €, margine -{int(price - 2400)} €)")
-                target_hint = "Trattativa target: 2.300 – 2.450 €"
+                target_hint = "Trattativa target: 2.300 – 2.415 €"
         elif category == "gpu_5070ti":
             if price <= hot_max:
                 verdict = "HOT_5070TI"
                 score = 86
                 reasons.append(f"RTX 5070 Ti singola a prezzo ottimo ({price:.0f} € ≤ {hot_max} €)")
-                target_hint = f"Con blocco AM5 usato (~650 €) → totale ~{int(price + 1150)} € (tutto nuovo ~{int(price + 1490)} €)"
+                target_hint = f"Con blocco AM5 usato (~650 €) → totale ~{int(price + 1150)} € (tutto nuovo ~{int(price + core_2tb)} €)"
             else:
                 verdict = "WATCH_5070TI"
                 score = 70
@@ -445,41 +518,45 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
             verdict = "AFFARONE_4080S"
             score = 82 if price <= hot_max else 74
             reasons.append(f"RTX 4080 Super singola AFFARONE ({price:.0f} € ≤ {watch_max} €)")
-            target_hint = f"Con Core AM5 nuovo 2TB → totale ~{int(price + 1219)} €"
+            target_hint = f"Con blocco AM5 usato (~650 €) → totale ~{int(price + 1150)} € (tutto nuovo ~{int(price + core_2tb)} €)"
         else:
             verdict = "HOT_HYBRID"
             score = 78 if price <= hot_max else 66
             label_map = {
                 "am5_bundle": "Blocco AM5 per build ibrida",
-                "ram_ddr5_32gb": "RAM 32GB DDR5-6000 sotto picco mercato",
-                "ssd_2tb_pcie4": "SSD 2TB NVMe PCIe 4.0 a prezzo conveniente",
+                "ram_ddr5_32gb": "RAM 32GB DDR5-6000 sotto picco mercato (nuovo 523 €)",
+                "ssd_2tb_pcie4": "SSD 2TB NVMe PCIe 4.0 a prezzo conveniente (nuovo 288 €)",
             }
             reasons.append(f"{label_map[category]} ({price:.0f} €)")
             target_hint = f"Target ibrido: ≤ {hot_max} €"
 
     # --- Bonus e penalita tecniche specifiche per VR sim-racing ---
-    if is_local:
+    if local_tier == 1:
         score += 10
-        reasons.append(f"Ritiro a mano fattibile: {location}")
+        reasons.append(f"Ritiro comodo (Fascia 1 SV/GE · BO): {location}")
+    elif local_tier == 2:
+        score += 6
+        reasons.append(f"Ritiro possibile (Fascia 2 MI/Piemonte): {location}")
+
     if "9800X3D" in cpu:
         score += 8
         reasons.append("CPU top: Ryzen 7 9800X3D")
     elif "7800X3D" in cpu:
         score += 6
         reasons.append("CPU ideale VR/sim: Ryzen 7 7800X3D")
-    elif category in ("pc_5070ti", "pc_4080super") and cpu and "X3D" not in cpu:
+    elif category in ("pc_5080", "pc_5070ti", "pc_4080super") and cpu and "X3D" not in cpu:
         score -= 8
         warnings.append(f"CPU non-X3D ({cpu}): lasciare margine per eventuale upgrade X3D")
 
     if "2TB" in storage or "4TB" in storage:
         score += 4
         reasons.append(f"Storage adeguato ({storage})")
-    elif category in ("pc_5070ti", "pc_4080super") and "1TB" in storage:
+    elif category in ("pc_5080", "pc_5070ti", "pc_4080super") and "1TB" in storage:
         warnings.append("Solo 1TB SSD: calcolare 100–200 € per futura espansione")
 
     if "32GB" in ram or "64GB" in ram:
         score += 3
-    elif category in ("pc_5070ti", "pc_4080super") and "16GB" in ram:
+    elif category in ("pc_5080", "pc_5070ti", "pc_4080super") and "16GB" in ram:
         score -= 10
         warnings.append("Solo 16GB RAM: insufficiente per BeamNG/VR, serve upgrade")
 
@@ -490,13 +567,12 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
     if category == "ssd_2tb_pcie4" and RE_PCIE5_SSD.search(full_text):
         reasons.append("PCIe 5.0 a prezzo da PCIe 4.0!")
 
-    # Limita score tra 0 e 100
     score = max(0, min(100, score))
 
     return EvaluatedDeal(
         id=listing.id,
         title=listing.title.strip(),
-        url=listing.url.strip(),
+        url=clean_url,
         source=listing.source,
         source_id=listing.source_id,
         category=category,
