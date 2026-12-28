@@ -240,7 +240,7 @@
     "email_ebay-711b4b56fffb"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-28T17:26:18.043783+00:00",
+  "last_run_utc": "2026-12-28T17:31:11.880138+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -549,7 +549,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T17:26:10.012201+00:00"
+      "checked_at": "2026-12-28T17:30:58.730626+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -558,7 +558,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T17:26:10.012201+00:00"
+      "checked_at": "2026-12-28T17:30:58.730626+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -567,7 +567,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T17:26:10.012201+00:00"
+      "checked_at": "2026-12-28T17:30:58.730626+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -576,7 +576,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T17:26:10.936052+00:00"
+      "checked_at": "2026-12-28T17:30:59.666393+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -585,7 +585,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T17:26:10.936052+00:00"
+      "checked_at": "2026-12-28T17:30:59.666393+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -594,7 +594,7 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T17:26:10.936069+00:00"
+      "checked_at": "2026-12-28T17:30:59.666414+00:00"
     },
     {
       "source_id": "email_hub",
@@ -603,7 +603,7 @@
       "fetched": 40,
       "matched": 7,
       "message": "21 email da PC-Radar + 3 bozze Muse → 40 voci",
-      "checked_at": "2026-12-28T17:26:11.743721+00:00"
+      "checked_at": "2026-12-28T17:31:01.438770+00:00"
     }
   ],
   "notified_signatures": [
@@ -670,7 +670,8 @@
     "email_muse-16441c03dedc": 2200.0,
     "email_muse-f7b7210f1b52": 2000.0,
     "email_muse-2435c02cc83d": 850.0,
-    "email_muse-0d08fa92431c": 1000.0
+    "email_muse-0d08fa92431c": 1000.0,
+    "email_ebay-711b4b56fffb": 103.66
   },
   "notified_verdicts": {
     "email_muse-584ab1bea893": "WATCH_5070TI",
@@ -691,7 +692,8 @@
     "email_muse-16441c03dedc": "AFFARONE_4080S",
     "email_muse-f7b7210f1b52": "AFFARONE_4080S",
     "email_muse-2435c02cc83d": "SUSPECT_SCAM",
-    "email_muse-0d08fa92431c": "SUSPECT_SCAM"
+    "email_muse-0d08fa92431c": "SUSPECT_SCAM",
+    "email_ebay-711b4b56fffb": "HOT_HYBRID"
   },
   "archived_ids": [
     "email_ebay-d36ad2c92756"
