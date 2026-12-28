@@ -115,7 +115,7 @@
     "tg_justtrackit-c5494ef942b1"
   ],
   "telegram_offset": 790181156,
-  "last_run_utc": "2026-12-28T01:09:43.088853+00:00",
+  "last_run_utc": "2026-12-28T01:15:55.189606+00:00",
   "deals": [
     {
       "id": "lead-bologna-5070ti",
@@ -262,11 +262,11 @@
       "psu": "",
       "reasons": [
         "PC RTX 5070 Ti trattabile (2650 €, margine -250 €)",
-        "Ritiro a mano fattibile: Bologna",
+        "Ritiro comodo (Fascia 1 SV/GE · BO): Bologna",
         "CPU ideale VR/sim: Ryzen 7 7800X3D"
       ],
       "warnings": [],
-      "target_price_hint": "Trattativa target: 2.300 – 2.450 €",
+      "target_price_hint": "Trattativa target: 2.300 – 2.415 €",
       "published_at": "Sun, 27 Dec 2026 18:13:03 -0500",
       "first_seen_at": "2026-12-27T22:19:58.604895+00:00",
       "is_manual": false,
@@ -310,7 +310,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:09:42.401380+00:00"
+      "checked_at": "2026-12-28T01:15:43.101945+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -319,7 +319,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:09:42.401380+00:00"
+      "checked_at": "2026-12-28T01:15:43.101945+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -328,7 +328,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T01:09:42.401380+00:00"
+      "checked_at": "2026-12-28T01:15:43.101945+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -337,7 +337,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:09:42.786576+00:00"
+      "checked_at": "2026-12-28T01:15:44.102333+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -346,7 +346,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:09:42.786576+00:00"
+      "checked_at": "2026-12-28T01:15:44.102333+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -355,16 +355,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T01:09:42.786609+00:00"
+      "checked_at": "2026-12-28T01:15:44.102350+00:00"
     },
     {
       "source_id": "email_hub",
-      "name": "Hub Email IMAP",
-      "status": "skipped",
-      "fetched": 0,
-      "matched": 0,
-      "message": "Saltato (--no-email)",
-      "checked_at": ""
+      "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
+      "status": "ok",
+      "fetched": 3,
+      "matched": 2,
+      "message": "2 email da PC-Radar + 1 bozze Muse → 3 voci",
+      "checked_at": "2026-12-28T01:15:44.791990+00:00"
     }
   ],
   "notified_signatures": [
@@ -374,5 +374,9 @@
   "deleted_ids": [
     "tg_justtrackit-c0b61eabf067",
     "tg_justtrackit-c5494ef942b1"
-  ]
+  ],
+  "deal_notes": {},
+  "deal_statuses": {},
+  "notified_prices": {},
+  "notified_verdicts": {}
 }
