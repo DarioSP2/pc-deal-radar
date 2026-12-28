@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T17:10:53.530376+00:00",
+    "generated_at_utc": "2026-12-28T17:20:50.866848+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -131,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T17:10:45.280294+00:00"
+      "checked_at": "2026-12-28T17:20:45.364107+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -140,7 +140,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T17:10:45.280294+00:00"
+      "checked_at": "2026-12-28T17:20:45.364107+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -149,7 +149,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T17:10:45.280294+00:00"
+      "checked_at": "2026-12-28T17:20:45.364107+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -158,7 +158,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T17:10:46.312287+00:00"
+      "checked_at": "2026-12-28T17:20:46.460699+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -167,7 +167,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T17:10:46.312287+00:00"
+      "checked_at": "2026-12-28T17:20:46.460699+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -176,7 +176,7 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T17:10:46.312305+00:00"
+      "checked_at": "2026-12-28T17:20:46.460723+00:00"
     },
     {
       "source_id": "email_hub",
@@ -185,7 +185,7 @@
       "fetched": 40,
       "matched": 7,
       "message": "21 email da PC-Radar + 3 bozze Muse → 40 voci",
-      "checked_at": "2026-12-28T17:10:47.080289+00:00"
+      "checked_at": "2026-12-28T17:20:47.336599+00:00"
     }
   ],
   "deals": [
@@ -267,7 +267,7 @@
       "verdict": "WATCH_5070TI",
       "score": 81,
       "price": 2600.0,
-      "location": "Genova",
+      "location": "Genova (GE)",
       "is_local": true,
       "gpu": "RTX 5070 Ti 16GB",
       "cpu": "Ryzen 7 7800X3D",
@@ -278,7 +278,7 @@
       "discount_pct": null,
       "reasons": [
         "TCO stimato 2750 € (+150 € 2° SSD) — +335 € sul cap netto 2415 €",
-        "Ritiro comodo (Fascia 1 ≤45 min): Genova",
+        "Ritiro comodo (Fascia 1 ≤45 min): Genova (GE)",
         "CPU ideale VR/sim: Ryzen 7 7800X3D"
       ],
       "warnings": [
@@ -293,7 +293,7 @@
     },
     {
       "id": "lead-bologna-5070ti",
-      "title": "PC Bologna — Ryzen 7 7800X3D + PNY RTX 5070 Ti OC 16GB + 32GB CL38 + RM850e ATX 3.1",
+      "title": "PC Bologna (BO) — Ryzen 7 7800X3D + PNY RTX 5070 Ti OC 16GB + 32GB CL38 + RM850e ATX 3.1",
       "url": "https://www.facebook.com/marketplace/item/1156867690443405",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
@@ -336,7 +336,7 @@
       "verdict": "WATCH_5070TI",
       "score": 79,
       "price": 2700.0,
-      "location": "Ferrara",
+      "location": "Ferrara (FE)",
       "is_local": true,
       "gpu": "RTX 5070 Ti 16GB",
       "cpu": "Ryzen 7 9850X3D",
@@ -347,7 +347,7 @@
       "discount_pct": null,
       "reasons": [
         "TCO stimato 2850 € (+150 € 2° SSD) — +435 € sul cap netto 2415 €",
-        "Ritiro comodo (Fascia 1 ≤45 min): Ferrara",
+        "Ritiro comodo (Fascia 1 ≤45 min): Ferrara (FE)",
         "CPU top: Ryzen 7 9850X3D"
       ],
       "warnings": [
@@ -428,7 +428,7 @@
     },
     {
       "id": "lead-bologna-4070tis-arch",
-      "title": "PC Bologna MSI White — Ryzen 7 7800X3D + RTX 4070 Ti Super 16GB + 32GB CL30",
+      "title": "PC Bologna (BO) MSI White — Ryzen 7 7800X3D + RTX 4070 Ti Super 16GB + 32GB CL30",
       "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
