@@ -320,6 +320,12 @@ def run_radar(
         is_service_junk = (
             any(h in low_url for h in ("deletetracking", "keepa.com/user/", "keepa.com/manage", "keepa.com/channels", "token="))
             or low_url.rstrip("/") == "https://keepa.com"
+            or (
+                d.source_id == "email_subito"
+                and d.verdict == "CHECK_NO_PRICE"
+                and "per te" in (d.title or "").lower()
+                and "annunc" in (d.title or "").lower()
+            )
         )
         if (
             did in deleted_ids

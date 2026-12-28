@@ -40,6 +40,7 @@ RE_KEEPA_SUBJ_PREFIX = re.compile(
     r"^[^\w€$£]*(?:avviso\s+prezzo|price\s+alert)[^:]{0,45}:\s*",
     re.IGNORECASE,
 )
+RE_SUBITO_EMPTY_PING = re.compile(r"\bnuov[oi]\s+annunci[o]?\s+per\s+te\b", re.IGNORECASE)
 
 KEEPA_AMAZON_DOMAINS: dict[str, tuple[str, str]] = {
     "1": ("www.amazon.com", "Amazon.com"),
@@ -242,7 +243,10 @@ def _source_label_for_sender(
     subject: str = "",
     from_drafts: bool = False,
 ) -> tuple[str, str]:
-    if from_drafts or "muse marketplace" in subject.lower():
+    low_subj = subject.lower()
+    if from_drafts and "subito" in low_subj:
+        return "email_subito", "Subito.it (via Muse)"
+    if from_drafts or "muse marketplace" in low_subj:
         return "email_muse", "Meta Muse (Marketplace)"
     domain = sender_email.split("@")[-1].lower() if "@" in sender_email else ""
     for k, label in known_domains.items():
@@ -356,10 +360,10 @@ def parse_alert_email(
     if extracted:
         return extracted[:20]
 
-    # 2. Digest testuali multi-riga (es. riepiloghi Meta Muse plain-text)
+    # 2. Digest testuali multi-riga o bozze Muse (anche a 1 sola riga con eventuale preambolo)
     lines = [ln.strip() for ln in text_body.splitlines() if ln.strip()]
     url_lines = [ln for ln in lines if RE_URL.search(ln)]
-    if len(url_lines) >= 2:
+    if len(url_lines) >= 2 or (from_drafts and len(url_lines) >= 1):
         for ln in url_lines[:20]:
             urls = [canonicalize_url(u) for u in RE_URL.findall(ln) if _is_useful_link(u)]
             if not urls:
@@ -382,6 +386,11 @@ def parse_alert_email(
             )
         if extracted:
             return extracted
+
+    # Ignora i promemoria vuoti di Subito ("ha N nuovi annunci per te") senza singoli annunci .htm:
+    # ora li apre direttamente Meta Muse salvando gli annunci reali nella bozza "PC-Radar Subito".
+    if source_id == "email_subito" and not from_drafts and RE_SUBITO_EMPTY_PING.search(subject):
+        return []
 
     # 3. Fallback singolo annuncio per email (Keepa / Idealo single drop / Muse single-item draft)
     all_urls = [canonicalize_url(u) for u in RE_URL.findall(f"{plain_body}\n{html_body}") if _is_useful_link(u)]

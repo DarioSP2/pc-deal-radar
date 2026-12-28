@@ -368,6 +368,33 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         self.assertEqual(u1, u2)
         self.assertIn("q=5070+ti", u1)
 
+        # Promemoria vuoto Subito ("ha 3 nuovi annunci per te" senza link .htm) -> scartato (ora gestito da Muse)
+        empty_subito = parse_alert_email(
+            "5070 Ti in Tutta Italia ha 3 nuovi annunci per te",
+            "noreply@subito.it",
+            "Ciao, ci sono 3 nuovi risultati per la ricerca che hai salvato. https://www.subito.it/annunci-italia/vendita/elettronica/?q=5070+ti",
+            "",
+            "Mon, 28 Dec 2026 06:01:38 +0000",
+            known,
+        )
+        self.assertEqual(empty_subito, [])
+
+        # Bozza "PC-Radar Subito" creata da Meta Muse (anche con preambolo e 1 solo annuncio) -> etichetta Subito.it (via Muse)
+        muse_subito = parse_alert_email(
+            "PC-Radar Subito",
+            "draft@muse.ai",
+            "Trovato 1 annuncio:\n- PC GAMING 5070 Ti | 7800X3D / RTX 5070 Ti / 32GB / 2TB | 2380 € | Bologna | https://www.subito.it/informatica/pc-5070ti-bologna-12345.htm",
+            "",
+            "Mon, 28 Dec 2026 11:03:00 +0000",
+            known,
+            from_drafts=True,
+        )
+        self.assertEqual(len(muse_subito), 1)
+        self.assertEqual(muse_subito[0].source, "Subito.it (via Muse)")
+        self.assertEqual(muse_subito[0].source_id, "email_subito")
+        self.assertIn("PC GAMING 5070 Ti", muse_subito[0].title)
+        self.assertNotIn("Trovato 1 annuncio", muse_subito[0].title)
+
     def test_fb_url_canonicalization_and_dedup(self) -> None:
         self.assertEqual(
             canonicalize_url("https://www.facebook.com/marketplace/item/1156867690443405/?ref=browse"),
