@@ -40,6 +40,10 @@ class TestPriceExtraction(unittest.TestCase):
             extract_price("PC completo 2.450 €, solo GPU 1.250 €"),
             2450.0,
         )
+        # Bug #1 v2: "solo PC 7800X3D" / "solo PC: 5070 Ti" NON devono estrarre 7800 o 5070 come prezzo!
+        self.assertEqual(extract_price("Vendo solo PC 7800X3D + RTX 5070 Ti a 2.380 €"), 2380.0)
+        self.assertEqual(extract_price("Vendo solo PC: 5070 Ti + 7800X3D a 2.350 €"), 2350.0)
+        self.assertEqual(extract_price("Con monitor 2.649 €, solo PC 2.299 €"), 2299.0)
 
 
 class TestScoringRules(unittest.TestCase):
@@ -227,6 +231,21 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         self.assertEqual(evaluated[0].verdict, "HOT_5070TI")
         self.assertEqual(evaluated[0].price, 2390.0)
 
+        # Bug #2 v2: card email con link immagine <a href=X><img/></a> prima del link titolo <a href=X>Titolo</a>
+        thumb_html = """
+        <html><body><table><tr>
+          <td><a href="https://www.subito.it/informatica/pc-5070ti-bo-555.htm"><img src="thumb.jpg"/></a><div>Bologna (BO)</div></td>
+          <td><div><a href="https://www.subito.it/informatica/pc-5070ti-bo-555.htm">PC Gaming 7800X3D + RTX 5070 Ti 16GB 32GB</a></div><div>2.380 €</div></td>
+        </tr></table></body></html>
+        """
+        thumb_items = parse_alert_email("Nuovi annunci 5070 ti", "alert@subito.it", "", thumb_html, "2026-12-28", known)
+        self.assertEqual(len(thumb_items), 1)
+        ev_thumb = evaluate_listing(thumb_items[0], RULES)
+        self.assertIsNotNone(ev_thumb)
+        assert ev_thumb is not None
+        self.assertEqual(ev_thumb.price, 2380.0)
+        self.assertEqual(ev_thumb.verdict, "HOT_5070TI")
+
         # Muse single-item plain-text draft: titolo preso dal corpo, non "Muse Marketplace"!
         draft_txt = "- PC GAMING HIGH-END – Ryzen 7 7800X3D | RTX 5070 Ti | 2650 € | Bologna | https://www.facebook.com/marketplace/item/1156867690443405/?ref=search"
         draft_items = parse_alert_email("Muse Marketplace", "draft@muse.ai", draft_txt, "", "2026-12-28", known, from_drafts=True)
@@ -278,6 +297,26 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
                 self.assertEqual(sent, 1)
                 self.assertIn("RIBASSO", mock_send.call_args[0][2])
                 self.assertEqual(state["notified_prices"]["subito-abc"], 2350.0)
+
+        # Bug #3 v2: backfill per annunci legacy in notified_ids senza notified_prices -> successivo ribasso notifica!
+        legacy_deal = EvaluatedDeal(
+            id="email_muse-legacy", title="PC Bologna 7800X3D + 5070 Ti", url="https://www.facebook.com/marketplace/item/111",
+            source="Meta Muse", source_id="email_muse", category="pc_5070ti", verdict="WATCH_5070TI",
+            score=91, price=2650.0, location="Bologna", is_local=True, gpu="RTX 5070 Ti 16GB",
+            cpu="Ryzen 7 7800X3D", ram="32GB", storage="1TB", psu="850W",
+        )
+        legacy_state = {"notified_ids": ["email_muse-legacy"], "notified_signatures": []}
+        with patch.dict("os.environ", {"TELEGRAM_BOT_TOKEN": "tok", "TELEGRAM_CHAT_ID": "123"}):
+            with patch("radar.telegram_bot.send_message", return_value=True) as mock_send:
+                # Giro 1: nessuna notifica duplicata, ma backfill automatico del prezzo 2650.0 e verdetto
+                self.assertEqual(send_new_deal_alerts([legacy_deal], legacy_state, RULES, dry_run=False), 0)
+                self.assertEqual(legacy_state["notified_prices"]["email_muse-legacy"], 2650.0)
+                self.assertEqual(legacy_state["notified_verdicts"]["email_muse-legacy"], "WATCH_5070TI")
+                # Giro 2: il prezzo scende a 2350.0 -> deve scattare la ri-notifica di ribasso!
+                legacy_deal.price = 2350.0
+                legacy_deal.verdict = "HOT_5070TI"
+                self.assertEqual(send_new_deal_alerts([legacy_deal], legacy_state, RULES, dry_run=False), 1)
+                self.assertIn("RIBASSO", mock_send.call_args[0][2])
 
     def test_telegram_muse_multiline_paste(self) -> None:
         paste = (

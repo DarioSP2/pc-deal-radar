@@ -441,6 +441,11 @@ def send_new_deal_alerts(
         )
 
         if d.id in notified_set and not (is_price_drop or is_verdict_upgrade):
+            # Backfill per annunci notificati prima della v2 (senza prezzo/verdetto salvato) cosi i futuri ribassi scattano
+            if d.price is not None and d.id not in notified_prices:
+                notified_prices[d.id] = d.price
+            if d.id not in notified_verdicts:
+                notified_verdicts[d.id] = d.verdict
             continue
         if d.id not in notified_set and sig in notified_sigs_set:
             notified_list.append(d.id)

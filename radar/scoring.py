@@ -98,9 +98,11 @@ RE_PRICE_LABELED = re.compile(
     r"\b(?:prezzo|chiedo|richiesta|vendo\s+a|sceso\s+a|ribassato\s+a|a\s+soli|solo\s+pc\s+a)[ \t]*[:=]?[ \t]*([0-9]{1,2}[.' ][0-9]{3}(?:[.,][0-9]{1,2})?|[0-9]{3,4}(?:[.,][0-9]{1,2})?)(?![0-9%])",
     re.IGNORECASE,
 )
-# Rileva esplicitamente ribassi ("sceso da 2.850 a 2.650 €", "ribassato a 2.400 €", "solo pc 2.299 €")
+# Rileva esplicitamente ribassi o "solo pc" CON valuta esplicita (evita falsi match su "solo PC 7800X3D" / "solo PC 5070 Ti")
 RE_PRICE_DROP_EXPLICIT = re.compile(
-    r"(?:sceso\s+(?:da[^\n]{0,25})?\ba|ribassato\s+(?:da[^\n]{0,25})?\ba|solo\s+pc\s*(?:a|:)?)\s*(?:€|eur|euro)?[ \t]*([0-9]{1,2}[.' ][0-9]{3}(?:[.,][0-9]{1,2})?|[0-9]{3,4}(?:[.,][0-9]{1,2})?)",
+    r"(?:sceso\s+(?:da[^\n]{0,25})?\ba|ribassato\s+(?:da[^\n]{0,25})?\ba|solo\s+pc\s*(?:a\b|:)?)[ \t]*"
+    r"(?:(?:€|\beur\b|\beuro\b)[ \t]*([0-9]{1,2}[.' ][0-9]{3}(?:[.,][0-9]{1,2})?|[0-9]{3,4}(?:[.,][0-9]{1,2})?)(?![0-9a-zA-Z%])"
+    r"|([0-9]{1,2}[.' ][0-9]{3}(?:[.,][0-9]{1,2})?|[0-9]{3,4}(?:[.,][0-9]{1,2})?)[ \t]*(?:€|\beur\b|\beuro\b))",
     re.IGNORECASE,
 )
 
@@ -149,9 +151,11 @@ def extract_price(text: str, price_hint: float | None = None) -> float | None:
     if price_hint is not None and 70 <= price_hint <= 9500:
         return round(float(price_hint), 2)
 
-    # 1. Priorita assoluta a ribassi o "solo pc" espliciti (es. "sceso da 2.850 a 2.650 €")
+    # 1. Priorita assoluta a ribassi o "solo pc" espliciti (es. "sceso da 2.850 € a 2.650 €")
     drop_matches = [
-        v for m in RE_PRICE_DROP_EXPLICIT.finditer(text) if (v := _parse_italian_number(m.group(1))) is not None
+        v
+        for m in RE_PRICE_DROP_EXPLICIT.finditer(text)
+        if (raw_num := (m.group(1) or m.group(2))) and (v := _parse_italian_number(raw_num)) is not None
     ]
     if drop_matches:
         return drop_matches[-1]

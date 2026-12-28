@@ -173,13 +173,29 @@ def parse_alert_email(
     # 1. Estrazione multi-annuncio da link HTML significativi (Subito/eBay/Idealo/Keepa/Muse)
     if html_body:
         all_anchors = list(RE_ANCHOR.finditer(html_body))
-        # Consideriamo solo i link di tipo "item" come confini tra card adiacenti
-        item_anchors = [
-            m
-            for m in all_anchors
-            if _is_useful_link(html.unescape(m.group(1)).strip())
-            and _is_item_link(html.unescape(m.group(1)).strip())
-        ]
+        cta_labels = {"vedi", "vedi oggetto", "vedi annuncio", "vai all'offerta", "acquista", "apri"}
+
+        def _anchor_quality(m: re.Match[str]) -> tuple[int, int]:
+            txt = _strip_html(m.group(2))
+            low = txt.lower()
+            if not txt:
+                return (0, 0)
+            if low in cta_labels or low.startswith(("http://", "https://")):
+                return (1, len(txt))
+            return (2 if len(txt) >= 10 else 1, len(txt))
+
+        # Deduplica gli anchor per URL canonico PRIMA del ciclo: se una card ha prima <a href=X><img/></a>
+        # e poi <a href=X>Titolo</a>, seleziona l'anchor con il titolo vero evitando tagli prematuri!
+        best_by_url: dict[str, re.Match[str]] = {}
+        for m in all_anchors:
+            raw_u = html.unescape(m.group(1)).strip()
+            if not _is_useful_link(raw_u) or not _is_item_link(raw_u):
+                continue
+            cu = canonicalize_url(raw_u)
+            if cu not in best_by_url or _anchor_quality(m) > _anchor_quality(best_by_url[cu]):
+                best_by_url[cu] = m
+
+        item_anchors = sorted(best_by_url.values(), key=lambda m: m.start())
         for idx, match in enumerate(item_anchors):
             url = canonicalize_url(html.unescape(match.group(1)).strip())
             anchor_text = _strip_html(match.group(2))
@@ -208,9 +224,8 @@ def parse_alert_email(
 
             context = _strip_html(html_body[start:end])
 
-            # Se l'anchor e vuoto (immagine), un CTA breve ("Vedi oggetto") o l'URL grezzo (Muse), usa il contesto
             low_anchor = anchor_text.lower()
-            is_cta = low_anchor in ("vedi", "vedi oggetto", "vedi annuncio", "vai all'offerta", "acquista", "apri")
+            is_cta = low_anchor in cta_labels
             clean_title = anchor_text
             if not clean_title or is_cta or clean_title.lower().startswith(("http://", "https://")) or len(clean_title) < 10:
                 ctx_no_url = RE_URL.sub("", context).strip(" -•*|\t:")

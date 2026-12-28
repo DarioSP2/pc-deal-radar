@@ -135,6 +135,8 @@ def _semantic_snapshot(state: dict[str, Any], deals_payload: dict[str, Any]) -> 
     return {
         "telegram_offset": state.get("telegram_offset", 0),
         "notified_ids": state.get("notified_ids", []),
+        "notified_prices": state.get("notified_prices", {}),
+        "notified_verdicts": state.get("notified_verdicts", {}),
         "deleted_ids": state.get("deleted_ids", []),
         "archived_ids": state.get("archived_ids", []),
         "deal_notes": state.get("deal_notes", {}),
