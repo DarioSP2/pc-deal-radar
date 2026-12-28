@@ -316,7 +316,17 @@ def run_radar(
     manual_ids = {m["id"] for m in manual_leads}
     for did in list(existing_deals.keys()):
         d = existing_deals[did]
-        if did in deleted_ids or (d.is_manual and did not in manual_ids) or (not d.is_manual and d.source_id in disabled_source_ids):
+        low_url = (d.url or "").lower()
+        is_service_junk = (
+            any(h in low_url for h in ("deletetracking", "keepa.com/user/", "keepa.com/manage", "keepa.com/channels", "token="))
+            or low_url.rstrip("/") == "https://keepa.com"
+        )
+        if (
+            did in deleted_ids
+            or is_service_junk
+            or (d.is_manual and did not in manual_ids)
+            or (not d.is_manual and d.source_id in disabled_source_ids)
+        ):
             del existing_deals[did]
         elif did in archived_ids:
             d.verdict = "ARCHIVED"

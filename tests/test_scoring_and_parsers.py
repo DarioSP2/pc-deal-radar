@@ -25,6 +25,11 @@ class TestPriceExtraction(unittest.TestCase):
         self.assertEqual(extract_price("Prezzo: 2'499€ trattabili"), 2499.0)
         self.assertEqual(extract_price("€ 1.299,90 spedizione inclusa"), 1299.9)
         self.assertEqual(extract_price("Sceso da 2.850 € a 2.650 €"), 2650.0)
+        # Formato EN/Keepa (virgola migliaia + punto decimali)
+        self.assertEqual(extract_price("✜ Avviso prezzo € 1,249.99: ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF"), 1249.99)
+        self.assertEqual(extract_price("Prezzo sceso a 1,249.99 € su Amazon.it"), 1249.99)
+        self.assertEqual(extract_price("EUR 1,249 spedizione inclusa"), 1249.0)
+        self.assertEqual(extract_price("Prezzo: 1171.43€"), 1171.43)
         self.assertIsNone(extract_price("Ryzen 7 7800X3D 32GB DDR5-6000 850W"))
 
     def test_price_edge_cases_from_review(self) -> None:
@@ -320,6 +325,48 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         # Rilevamento cartella Bozze Gmail IT/EN
         self.assertEqual(_find_drafts_folder([b'(\\HasNoChildren \\Drafts) "/" "[Gmail]/Bozze"']), "[Gmail]/Bozze")
         self.assertEqual(_find_drafts_folder([b'(\\HasNoChildren \\Drafts) "/" "[Gmail]/Drafts"']), "[Gmail]/Drafts")
+
+    def test_keepa_single_clean_deal_no_token_leak_and_subito_utm_canonical(self) -> None:
+        known = SOURCES["email_hub"]["known_sender_domains"]
+        keepa_html = """
+        <html><body>
+          <p>Buone notizie! Il prezzo Usato per "ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF" su Amazon.it è sceso a € 1,249.99 (Nuovo: € 1,649.00).</p>
+          <a href="https://dyn-2.keepa.com/r/?domain=8&amp;asin=B0F4359C6F&amp;source=mail&amp;path=USED">ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF</a>
+          <a href="https://dyn-2.keepa.com/user/deleteTracking?asin=B0F4359C6F&amp;token=SECRET123&amp;l=it&amp;sig=SIG999">Interrompi Monitoraggio</a>
+          <a href="https://keepa.com/product/8-B0F4359C6F">Grafico Keepa</a>
+          <a href="https://keepa.com/product/8-B0F4359C6F/track">Aggiorna Monitoraggio</a>
+          <a href="https://keepa.com/manage">I Tuoi Monitoraggi Prezzi</a>
+          <a href="https://keepa.com/channels">Impostazioni Notifiche</a>
+          <a href="https://keepa.com">Keepa</a>
+        </body></html>
+        """
+        items = parse_alert_email(
+            "✜ Avviso prezzo € 1,249.99: ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF",
+            "alerts@keepa.com",
+            "",
+            keepa_html,
+            "Mon, 28 Dec 2026 08:16:15 +0000",
+            known,
+        )
+        # Deve generare ESATTAMENTE 1 annuncio pulito con link diretto Amazon (mai deleteTracking/token!)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0].url, "https://www.amazon.it/dp/B0F4359C6F?aod=1")
+        self.assertNotIn("token=", items[0].url)
+        self.assertNotIn("deleteTracking", items[0].url)
+        self.assertIn("Amazon Usato", items[0].title)
+        ev = evaluate_listing(items[0], RULES)
+        self.assertIsNotNone(ev)
+        assert ev is not None
+        self.assertEqual(ev.category, "gpu_5070ti")
+        self.assertEqual(ev.verdict, "HOT_5070TI")
+        self.assertEqual(ev.price, 1249.99)
+        self.assertEqual(ev.discount_pct, 22)
+
+        # Subito URL con utm_content giornaliero deve canonicalizzarsi allo stesso URL pulito
+        u1 = canonicalize_url("https://www.subito.it/annunci-italia/vendita/elettronica/?kxconfid=abc&order=datedesc&ps=1000&q=5070+ti&utm_content=20261228&utm_source=knocker")
+        u2 = canonicalize_url("https://www.subito.it/annunci-italia/vendita/elettronica/?kxconfid=xyz&order=datedesc&ps=1000&q=5070+ti&utm_content=20261229&utm_source=knocker")
+        self.assertEqual(u1, u2)
+        self.assertIn("q=5070+ti", u1)
 
     def test_fb_url_canonicalization_and_dedup(self) -> None:
         self.assertEqual(

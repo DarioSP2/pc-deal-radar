@@ -86,24 +86,28 @@ RE_CASE_COOLER = re.compile(r"\b(?:case|cabinet|aio|dissipatore|phantom\s*spirit
 RE_FATTURA = re.compile(r"\b(?:fattura|fatture|scontrino|garanzia|ricevuta)\b", re.IGNORECASE)
 
 # --- Pattern Prezzi ---
-# Separatore migliaia solo punto/apostrofo/spazio (mai newline!) e lookbehind/lookahead per evitare % o MHz
+# Supporta sia formato EU/IT (2.450, 1.299,90, 2'499) sia formato EN/Keepa (1,249.99, 1,249) senza mai attraversare newline
+_NUM_THOUSANDS = r"[0-9]{1,2}(?:[.' ][0-9]{3}(?:,[0-9]{1,2})?|,[0-9]{3}(?:\.[0-9]{1,2})?)"
+_NUM_PLAIN = r"[0-9]{2,4}(?:[.,][0-9]{1,2})?"
+_NUM_PLAIN_34 = r"[0-9]{3,4}(?:[.,][0-9]{1,2})?"
+
 RE_PRICE_AFTER_CUR = re.compile(
-    r"(?:€|\beur\b|\beuro\b)[ \t]*([0-9]{1,2}[.' ][0-9]{3}(?:[.,][0-9]{1,2})?|[0-9]{2,4}(?:[.,][0-9]{1,2})?)(?![0-9%])",
+    rf"(?:€|\beur\b|\beuro\b)[ \t]*({_NUM_THOUSANDS}|{_NUM_PLAIN})(?![0-9%])",
     re.IGNORECASE,
 )
 RE_PRICE_BEFORE_CUR = re.compile(
-    r"(?<![0-9])([0-9]{1,2}[.' ][0-9]{3}(?:[.,][0-9]{1,2})?|[0-9]{2,4}(?:[.,][0-9]{1,2})?)[ \t]*(?:€|\beur\b|\beuro\b)",
+    rf"(?<![0-9])({_NUM_THOUSANDS}|{_NUM_PLAIN})[ \t]*(?:€|\beur\b|\beuro\b)",
     re.IGNORECASE,
 )
 RE_PRICE_LABELED = re.compile(
-    r"\b(?:prezzo|chiedo|richiesta|vendo\s+a|sceso\s+a|ribassato\s+a|a\s+soli|solo\s+pc\s+a)[ \t]*[:=]?[ \t]*([0-9]{1,2}[.' ][0-9]{3}(?:[.,][0-9]{1,2})?|[0-9]{3,4}(?:[.,][0-9]{1,2})?)(?![0-9%])",
+    rf"\b(?:prezzo|chiedo|richiesta|vendo\s+a|sceso\s+a|ribassato\s+a|a\s+soli|solo\s+pc\s+a)[ \t]*[:=]?[ \t]*({_NUM_THOUSANDS}|{_NUM_PLAIN_34})(?![0-9%])",
     re.IGNORECASE,
 )
 # Rileva esplicitamente ribassi o "solo pc" CON valuta esplicita (evita falsi match su "solo PC 7800X3D" / "solo PC 5070 Ti")
 RE_PRICE_DROP_EXPLICIT = re.compile(
     r"(?:sceso\s+(?:da[^\n]{0,25})?\ba|ribassato\s+(?:da[^\n]{0,25})?\ba|solo\s+pc\s*(?:a\b|:)?)[ \t]*"
-    r"(?:(?:€|\beur\b|\beuro\b)[ \t]*([0-9]{1,2}[.' ][0-9]{3}(?:[.,][0-9]{1,2})?|[0-9]{3,4}(?:[.,][0-9]{1,2})?)(?![0-9a-zA-Z%])"
-    r"|([0-9]{1,2}[.' ][0-9]{3}(?:[.,][0-9]{1,2})?|[0-9]{3,4}(?:[.,][0-9]{1,2})?)[ \t]*(?:€|\beur\b|\beuro\b))",
+    rf"(?:(?:€|\beur\b|\beuro\b)[ \t]*({_NUM_THOUSANDS}|{_NUM_PLAIN_34})(?![0-9a-zA-Z%])"
+    rf"|({_NUM_THOUSANDS}|{_NUM_PLAIN_34})[ \t]*(?:€|\beur\b|\beuro\b))",
     re.IGNORECASE,
 )
 
@@ -113,15 +117,26 @@ RE_GPU_VRAM = re.compile(
     re.IGNORECASE,
 )
 
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
 RE_FB_ITEM_ID = re.compile(r"facebook\.com/marketplace/item/(\d+)", re.IGNORECASE)
 
 
 def canonicalize_url(url: str) -> str:
-    """Normalizza URL Facebook Marketplace per evitare duplicati dovuti a slash o query ?ref=search."""
+    """Normalizza URL Facebook Marketplace e rimuove parametri tracking volatili (utm_*, kxconfid) su Subito."""
     clean = url.strip()
     m = RE_FB_ITEM_ID.search(clean)
     if m:
         return f"https://www.facebook.com/marketplace/item/{m.group(1)}"
+    low = clean.lower()
+    if "subito.it/" in low and "?" in clean:
+        parts = urlsplit(clean)
+        kept = [
+            (k, v)
+            for k, v in parse_qsl(parts.query, keep_blank_values=False)
+            if not k.lower().startswith("utm_") and k.lower() not in ("kxconfid", "fbclid")
+        ]
+        return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(kept), ""))
     return clean
 
 
@@ -133,9 +148,19 @@ def make_stable_id(source_id: str, url_or_key: str) -> str:
 
 def _parse_italian_number(raw: str) -> float | None:
     cleaned = raw.strip().replace("'", "").replace(" ", "")
-    if "," in cleaned:
-        cleaned = cleaned.replace(".", "").replace(",", ".")
-    else:
+    if "," in cleaned and "." in cleaned:
+        # Formato misto: l'ultimo separatore e quello decimale ("1,249.99" Keepa/EN vs "1.249,99" EU/IT)
+        if cleaned.rfind(".") > cleaned.rfind(","):
+            cleaned = cleaned.replace(",", "")
+        else:
+            cleaned = cleaned.replace(".", "").replace(",", ".")
+    elif "," in cleaned:
+        parts = cleaned.split(",")
+        if len(parts) == 2 and len(parts[1]) == 3:
+            cleaned = "".join(parts)
+        else:
+            cleaned = cleaned.replace(",", ".")
+    elif "." in cleaned:
         parts = cleaned.split(".")
         if len(parts) == 2 and len(parts[1]) == 3:
             cleaned = "".join(parts)

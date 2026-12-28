@@ -18,8 +18,38 @@ RE_ANCHOR = re.compile(r'<a[^>]+href=["\'](https?://[^"\']+)["\'][^>]*>(.*?)</a>
 RE_URL = re.compile(r"https?://[^\s<>\"'\)\]]+")
 RE_HTML_TAGS = re.compile(r"<[^>]+>")
 RE_WS = re.compile(r"\s+")
-RE_SUBITO_ITEM = re.compile(r"\.htm(?:$|\?|#)|link\.subito\.it|subito\.it/[^\s]+/\d+", re.IGNORECASE)
+RE_SUBITO_ITEM = re.compile(
+    r"\.htm(?:$|\?|#)|(?:link|click|email)\.subito\.it|subito\.it/(?:vi/|[^\s]+/\d+)",
+    re.IGNORECASE,
+)
 RE_EBAY_ITEM = re.compile(r"ebay\.[a-z]+/(?:itm|clk)/|rover\.ebay\.com|ebay\.us/", re.IGNORECASE)
+RE_PRODUCT_LINK = re.compile(
+    r"(?:facebook\.com/marketplace/item/\d+"
+    r"|idealo\.[a-z]+/(?:confronta-prezzi|preisvergleich|offer|go)/"
+    r"|geizhals\.[a-z]+/.+-a\d+\.html"
+    r"|trovaprezzi\.it/(?:fprezzo_|prezzo_|goto/)"
+    r"|amazon\.[a-z.]+/(?:dp|gp/product|gp/offer-listing)/[a-z0-9]{10}"
+    r"|amzn\.(?:to|eu)/"
+    r"|keepa\.com/r/\?"
+    r"|keepa\.com/product/\d+-[a-z0-9]{10}(?:$|\?|#))",
+    re.IGNORECASE,
+)
+RE_KEEPA_ASIN = re.compile(r"(?:[?&]asin=|/dp/|/product/\d+-)([A-Z0-9]{10})\b", re.IGNORECASE)
+RE_KEEPA_DOMAIN = re.compile(r"(?:[?&]domain=|/product/)(\d+)\b", re.IGNORECASE)
+RE_KEEPA_SUBJ_PREFIX = re.compile(
+    r"^[^\w€$£]*(?:avviso\s+prezzo|price\s+alert)[^:]{0,45}:\s*",
+    re.IGNORECASE,
+)
+
+KEEPA_AMAZON_DOMAINS: dict[str, tuple[str, str]] = {
+    "1": ("www.amazon.com", "Amazon.com"),
+    "2": ("www.amazon.co.uk", "Amazon.co.uk"),
+    "3": ("www.amazon.de", "Amazon.de"),
+    "4": ("www.amazon.fr", "Amazon.fr"),
+    "6": ("www.amazon.ca", "Amazon.ca"),
+    "8": ("www.amazon.it", "Amazon.it"),
+    "9": ("www.amazon.es", "Amazon.es"),
+}
 
 IGNORED_LINK_HINTS = (
     "unsubscribe",
@@ -38,6 +68,13 @@ IGNORED_LINK_HINTS = (
     "play.google.com",
     "apps.apple.com",
     "optout",
+    "deletetracking",
+    "keepa.com/user/",
+    "keepa.com/manage",
+    "keepa.com/channels",
+    "token=",
+    "pricealerts",
+    "/myaccount",
 )
 
 DEAL_URL_HINTS = (
@@ -115,9 +152,74 @@ def _is_item_link(url: str) -> bool:
     low = url.lower()
     if RE_SUBITO_ITEM.search(low) or RE_EBAY_ITEM.search(low):
         return True
-    if "/marketplace/item/" in low:
-        return True
-    return any(h in low for h in ("idealo.", "geizhals.", "trovaprezzi.", "keepa.com", "amazon.", "amzn."))
+    return bool(RE_PRODUCT_LINK.search(low))
+
+
+def _parse_keepa_email(
+    subject: str,
+    plain_body: str,
+    html_body: str,
+    text_body: str,
+    date_header: str,
+    source_id: str,
+    source_name: str,
+) -> list[RawListing]:
+    """Keepa invia 1 email per singolo prodotto: estrae 1 solo annuncio pulito con URL diretto Amazon (zero token)."""
+    raw_all = f"{subject}\n{plain_body}\n{html_body}"
+    asin_m = RE_KEEPA_ASIN.search(raw_all)
+    dom_m = RE_KEEPA_DOMAIN.search(raw_all)
+
+    is_used = bool(
+        re.search(r"path=used|\busato\b|seconda\s+mano|warehouse", f"{subject}\n{text_body}\n{html_body}", re.IGNORECASE)
+    )
+    dom_id = dom_m.group(1) if dom_m else "8"
+    if not dom_m:
+        low_body = text_body.lower()
+        for k, (host, _) in KEEPA_AMAZON_DOMAINS.items():
+            if host.replace("www.", "") in low_body:
+                dom_id = k
+                break
+    amz_host, amz_label = KEEPA_AMAZON_DOMAINS.get(dom_id, ("www.amazon.it", "Amazon.it"))
+
+    if asin_m:
+        asin = asin_m.group(1).upper()
+        best_url = f"https://{amz_host}/dp/{asin}" + ("?aod=1" if is_used else "")
+    else:
+        safe_urls = [
+            canonicalize_url(html.unescape(u))
+            for u in RE_URL.findall(f"{plain_body}\n{html_body}")
+            if _is_useful_link(html.unescape(u))
+        ]
+        best_url = next((u for u in safe_urls if "amazon." in u.lower() or "amzn." in u.lower()), "")
+        if not best_url:
+            best_url = next((u for u in safe_urls if "keepa.com/r/" in u.lower() or "keepa.com/product/" in u.lower()), "")
+        if not best_url:
+            best_url = "https://www.amazon.it/"
+
+    clean_title = RE_KEEPA_SUBJ_PREFIX.sub("", subject).strip() or text_body[:120].strip()
+    if is_used and "usato" not in clean_title.lower():
+        clean_title = f"{clean_title} (Amazon Usato)"
+
+    price_hint = extract_price(subject)
+    if price_hint is None:
+        price_hint = extract_price(text_body)
+
+    if not clean_title:
+        return []
+
+    return [
+        RawListing(
+            id=make_stable_id(source_id, best_url),
+            title=clean_title[:200],
+            url=best_url,
+            source=source_name,
+            source_id=source_id,
+            body=f"{subject}\n{text_body}"[:2500],
+            published_at=date_header,
+            price_hint=price_hint,
+            location_hint=f"{amz_label} (Usato)" if is_used else amz_label,
+        )
+    ]
 
 
 def _find_drafts_folder(imap_list_lines: list[bytes]) -> str | None:
@@ -166,6 +268,10 @@ def parse_alert_email(
         sender_email, known_domains, subject=subject, from_drafts=from_drafts
     )
     text_body = plain_body.strip() or _strip_html(html_body)
+
+    # 0. Keepa e sempre 1 email = 1 prodotto: parser dedicato che genera URL diretto Amazon senza token/link di servizio
+    if source_id == "email_keepa":
+        return _parse_keepa_email(subject, plain_body, html_body, text_body, date_header, source_id, source_name)
 
     extracted: list[RawListing] = []
     seen_urls: set[str] = set()

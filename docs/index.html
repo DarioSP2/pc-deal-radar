@@ -101,7 +101,26 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 12px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
+    .kpi:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .parts-alert-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #dcfce7;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .parts-alert-banner:hover { background: rgba(34, 197, 94, 0.18); }
     .kpi .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .kpi .val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
     .kpi .sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
@@ -546,6 +565,7 @@
         active_total: active.length,
         pcs: active.filter(isPc).length,
         parts: active.filter(isPart).length,
+        hot_parts: active.filter(d => isPart(d) && ["HOT_5080", "HOT_5070TI", "AFFARONE_4080S", "HOT_HYBRID"].includes(d.verdict)),
         hot_5070ti: active.filter(d => d.verdict === "HOT_5070TI" || d.verdict === "HOT_5080").length,
         watch_5070ti: active.filter(d => d.verdict === "WATCH_5070TI").length,
         affarone_4080s: active.filter(d => d.verdict === "AFFARONE_4080S").length,
@@ -573,7 +593,7 @@
       const counts = computeLiveCounts(deals);
       renderKPIs(counts);
       renderFilters(counts);
-      renderDeals(deals);
+      renderDeals(deals, counts);
       renderLocalActionsBar();
     }
 
@@ -581,11 +601,21 @@
       const bestHybrid = DATA.hybrid_tracker.scenarios[0];
       const grid = document.getElementById("kpi-grid");
       grid.innerHTML = `
-        <div class="kpi"><div class="label">🔥 5070 Ti Priority</div><div class="val green">${c.hot_5070ti}</div><div class="sub">${c.watch_5070ti} trattabili</div></div>
-        <div class="kpi"><div class="label">💎 4080S Affaroni</div><div class="val purple">${c.affarone_4080s}</div><div class="sub">solo ≤ 2.200 € PC</div></div>
-        <div class="kpi"><div class="label">📍 Zone ritiro</div><div class="val cyan">${c.local}</div><div class="sub">${c.manual} piste manuali</div></div>
-        <div class="kpi"><div class="label">🧩 Miglior Ibrido</div><div class="val ${bestHybrid.under_cap ? 'green' : 'amber'}">${fmtEur(bestHybrid.total)}</div><div class="sub">vs cap netto 2.415 €</div></div>
+        <div class="kpi" data-jump="5070ti" title="Filtra tutte le 5070 Ti / 5080 (PC + GPU)"><div class="label">🔥 5070 Ti Priority</div><div class="val green">${c.hot_5070ti}</div><div class="sub">${c.watch_5070ti} trattabili</div></div>
+        <div class="kpi" data-jump="4080s" title="Filtra 4080 Super affaroni"><div class="label">💎 4080S Affaroni</div><div class="val purple">${c.affarone_4080s}</div><div class="sub">solo ≤ 2.200 € PC</div></div>
+        <div class="kpi" data-jump="local" title="Filtra annunci nelle tue zone di ritiro"><div class="label">📍 Zone ritiro</div><div class="val cyan">${c.local}</div><div class="sub">${c.manual} piste manuali</div></div>
+        <div class="kpi" data-jump="parts" title="Apri offerte GPU singole e componenti ibridi"><div class="label">🧩 Miglior Ibrido</div><div class="val ${bestHybrid.under_cap ? 'green' : 'amber'}">${fmtEur(bestHybrid.total)}</div><div class="sub">vs cap netto 2.415 € · ${c.parts} voci</div></div>
       `;
+      grid.querySelectorAll(".kpi[data-jump]").forEach(card => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === "radar"));
+          ["radar", "hybrid", "checklist", "sources"].forEach(m => {
+            document.getElementById("view-" + m).classList.toggle("hidden", m !== "radar");
+          });
+          currentFilter = card.dataset.jump;
+          renderAllRadar();
+        });
+      });
     }
 
     function renderFilters(c) {
@@ -658,7 +688,7 @@
       }
     }
 
-    function renderDeals(allDeals) {
+    function renderDeals(allDeals, counts) {
       const list = document.getElementById("deals-list");
       const q = searchTerm.trim().toLowerCase();
       const filtered = sortDeals(allDeals.filter(d => {
@@ -668,12 +698,25 @@
         return hay.includes(q);
       }));
 
+      let bannerHtml = "";
+      if (currentFilter === "pcs" && !q && counts && counts.hot_parts && counts.hot_parts.length) {
+        const topPart = [...counts.hot_parts].sort((a, b) => (VERDICT_ORDER[a.verdict] ?? 8) - (VERDICT_ORDER[b.verdict] ?? 8) || (b.score - a.score))[0];
+        bannerHtml = `
+          <div class="parts-alert-banner" id="jump-hot-parts">
+            <span>🔥 <strong>${counts.hot_parts.length} ${counts.hot_parts.length === 1 ? "offerta attiva" : "offerte attive"} in 🧩 GPU &amp; Ibrido</strong> — top: ${esc(topPart.title.slice(0, 62))} (${fmtEur(topPart.price)})</span>
+            <strong>Apri GPU &amp; Ibrido →</strong>
+          </div>
+        `;
+      }
+
       if (!filtered.length) {
-        list.innerHTML = `<div class="empty">Nessun annuncio in questa vista.<br><small>Il radar scansiona automaticamente ogni 15 minuti e ti avvisa su Telegram appena esce un match.</small></div>`;
+        list.innerHTML = bannerHtml + `<div class="empty">Nessun annuncio in questa vista.<br><small>Il radar scansiona automaticamente ogni 15 minuti e ti avvisa su Telegram appena esce un match.</small></div>`;
+        const jb = document.getElementById("jump-hot-parts");
+        if (jb) jb.addEventListener("click", () => { currentFilter = "parts"; renderAllRadar(); });
         return;
       }
 
-      list.innerHTML = filtered.map(d => {
+      list.innerHTML = bannerHtml + filtered.map(d => {
         const displayVerdict = d._effectiveArchived ? "ARCHIVED" : d.verdict;
         const vm = VERDICT_META[displayVerdict] || { label: displayVerdict, cls: "b-muted" };
         const netCap = DATA.meta.budget.net_pc_cap;
@@ -733,6 +776,13 @@
         `;
       }).join("");
 
+      const jb = document.getElementById("jump-hot-parts");
+      if (jb) {
+        jb.addEventListener("click", () => {
+          currentFilter = "parts";
+          renderAllRadar();
+        });
+      }
       list.querySelectorAll(".copy-btn").forEach(btn => {
         btn.addEventListener("click", () => copyText(btn.dataset.msg));
       });
