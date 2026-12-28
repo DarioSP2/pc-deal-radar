@@ -250,10 +250,17 @@ def parse_alert_email(
     if not subject and not text_body:
         return []
 
+    first_body_line = next((ln.strip(" -•*|\t") for ln in text_body.splitlines() if ln.strip()), "")
+    first_body_clean = RE_URL.sub("", first_body_line).strip(" -•*|\t:")
+    if (from_drafts or "muse marketplace" in subject.lower()) and len(first_body_clean) >= 10:
+        fallback_title = first_body_clean
+    else:
+        fallback_title = subject or first_body_clean or text_body[:120]
+
     return [
         RawListing(
             id=make_stable_id(source_id, best_url or f"{subject}:{date_header}"),
-            title=(subject or text_body[:120])[:200],
+            title=fallback_title[:200],
             url=best_url or "https://mail.google.com/",
             source=source_name,
             source_id=source_id,
