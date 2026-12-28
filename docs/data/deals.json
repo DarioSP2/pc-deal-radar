@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T18:20:55.008336+00:00",
+    "generated_at_utc": "2026-12-28T18:23:36.530487+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,9 +58,9 @@
       }
     },
     "counts": {
-      "active_total": 7,
+      "active_total": 6,
       "hot_5070ti": 0,
-      "watch_5070ti": 7,
+      "watch_5070ti": 6,
       "affarone_4080s": 0,
       "hybrid": 0,
       "local": 6,
@@ -225,7 +225,7 @@
     {
       "id": "lead-maranello-5070ti",
       "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1",
-      "url": "https://www.facebook.com/marketplace/item/2066559547358734",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -363,7 +363,7 @@
     {
       "id": "lead-crevalcore-5070ti",
       "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
-      "url": "https://www.facebook.com/marketplace/item/1613020753835445",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -394,39 +394,6 @@
       "is_manual": true,
       "status": "trattativa",
       "notes": "Miglior hardware del lotto. RAM 6400 CL30 (capacità da confermare!), SSD 1TB Crucial, PSU MSI 850W Gold, preso ad agosto (anno da verificare). Target trattativa a inizio gennaio: 2.400–2.500 €."
-    },
-    {
-      "id": "email_subito-51ca5c3dc8fc",
-      "title": "PC Villa Guardia — editing RTX 5070TI 64gb RAM DDR5 + Intel Core Ultra 7 265KF + RTX 5070 Ti 16GB + 64GB DDR5 + 512GB SSD",
-      "url": "https://www.subito.it/informatica/pc-gaming-editing-rtx-5070ti-64gb-ram-como-673303079.htm",
-      "source": "Subito.it (via Muse)",
-      "source_id": "email_subito",
-      "category": "pc_5070ti",
-      "verdict": "WATCH_5070TI",
-      "score": 64,
-      "price": 2700.0,
-      "location": "Villa Guardia",
-      "is_local": false,
-      "gpu": "RTX 5070 Ti 16GB",
-      "cpu": "Intel Core",
-      "ram": "64GB DDR5",
-      "storage": "",
-      "psu": "",
-      "effective_price": 2900.0,
-      "discount_pct": null,
-      "reasons": [
-        "TCO stimato 2900 € (+200 € upgrade X3D) — +485 € sul cap netto 2415 €"
-      ],
-      "warnings": [
-        "CPU non-X3D (Intel Core): +200 € inclusi nel TCO per eventuale upgrade X3D",
-        "Capacità SSD non specificata (-3 pt incertezza)"
-      ],
-      "target_price_hint": "Target trattativa: 2.150 – 2.250 € (lascia margine upgrade X3D)",
-      "published_at": "Mon, 28 Dec 2026 12:18:11 -0600",
-      "first_seen_at": "2026-12-28T18:20:54.376327+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
     },
     {
       "id": "lead-bologna-4070tis-arch",
