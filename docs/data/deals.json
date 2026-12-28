@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T22:20:54.016277+00:00",
+    "generated_at_utc": "2026-12-28T22:27:38.012174+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -66,7 +66,7 @@
       "local": 6,
       "manual": 6,
       "suspect": 0,
-      "archived": 1
+      "archived": 3
     }
   },
   "hybrid_tracker": {
@@ -448,6 +448,66 @@
       "is_manual": true,
       "status": "trattativa",
       "notes": "Miglior hardware del lotto. RAM 6400 CL30 (capacità da confermare!), SSD 1TB Crucial, PSU MSI 850W Gold, preso ad agosto (anno da verificare). Target trattativa a inizio gennaio: 2.400–2.500 €."
+    },
+    {
+      "id": "manual-2d7235bf3f96",
+      "title": "SSD eBay — Western Digital WD_BLACK SN7... (alert 101 €)",
+      "url": "https://www.ebay.it/itm/840251680149",
+      "source": "eBay (via Remote AI)",
+      "source_id": "manual",
+      "category": "archived",
+      "verdict": "ARCHIVED",
+      "score": 0,
+      "price": 101.0,
+      "location": "Italia / UE",
+      "is_local": true,
+      "gpu": "N/D",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": null,
+      "discount_pct": null,
+      "reasons": [],
+      "warnings": [
+        "Archiviato manualmente"
+      ],
+      "target_price_hint": "",
+      "published_at": "2026-12-28T22:27:38.007107+00:00",
+      "first_seen_at": "2026-12-28T22:27:38.011214+00:00",
+      "is_manual": true,
+      "status": "archiviato",
+      "notes": "Archiviato per non falsare il calcolatore ibrido. Alert eBay a 101 €: probabile base d'asta o taglio da verificare direttamente su eBay prima di eventuale acquisto."
+    },
+    {
+      "id": "manual-4d4db21e38c9",
+      "title": "SSD eBay — Lexar NM790 2TB NVMe PCIe 4.0 (gigi850_0)",
+      "url": "https://www.ebay.it/itm/960356891880",
+      "source": "eBay (via Remote AI)",
+      "source_id": "manual",
+      "category": "archived",
+      "verdict": "ARCHIVED",
+      "score": 0,
+      "price": 207.66,
+      "location": "Ascoli Piceno (AP) / Spedito",
+      "is_local": true,
+      "gpu": "N/D",
+      "cpu": "",
+      "ram": "",
+      "storage": "2TB NVMe",
+      "psu": "",
+      "effective_price": null,
+      "discount_pct": null,
+      "reasons": [],
+      "warnings": [
+        "Archiviato manualmente"
+      ],
+      "target_price_hint": "",
+      "published_at": "2026-12-28T22:27:38.006981+00:00",
+      "first_seen_at": "2026-12-28T22:27:38.010670+00:00",
+      "is_manual": true,
+      "status": "archiviato",
+      "notes": "Archiviato per non falsare il calcolatore ibrido (base trattativa/asta 103,66 €, Compralo Subito 207,66 €). Venditore gigi850_0 (254 feedback 100%, spedizione gratis). SMART: 15,0 TB scritti, 0% usura, 0 errori, ma 17 min >= 90 °C, 4 min >= 95 °C, 186 unsafe shutdowns; ha glissato sulla ricevuta."
     },
     {
       "id": "lead-bologna-4070tis-arch",
