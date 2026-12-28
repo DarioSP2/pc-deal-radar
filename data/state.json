@@ -124,7 +124,7 @@
     "tg_justtrackit-c5494ef942b1"
   ],
   "telegram_offset": 790181157,
-  "last_run_utc": "2026-12-28T02:07:03.297900+00:00",
+  "last_run_utc": "2026-12-28T02:15:48.532936+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -334,7 +334,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T02:07:02.218826+00:00"
+      "checked_at": "2026-12-28T02:15:45.842452+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -343,7 +343,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T02:07:02.218826+00:00"
+      "checked_at": "2026-12-28T02:15:45.842452+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -352,7 +352,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T02:07:02.218826+00:00"
+      "checked_at": "2026-12-28T02:15:45.842452+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -361,7 +361,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T02:07:02.753294+00:00"
+      "checked_at": "2026-12-28T02:15:47.219986+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -370,7 +370,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T02:07:02.753294+00:00"
+      "checked_at": "2026-12-28T02:15:47.219986+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -379,16 +379,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T02:07:02.753336+00:00"
+      "checked_at": "2026-12-28T02:15:47.220004+00:00"
     },
     {
       "source_id": "email_hub",
-      "name": "Hub Email IMAP",
-      "status": "skipped",
-      "fetched": 0,
-      "matched": 0,
-      "message": "Saltato (--no-email)",
-      "checked_at": ""
+      "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
+      "status": "ok",
+      "fetched": 3,
+      "matched": 2,
+      "message": "2 email da PC-Radar + 1 bozze Muse → 3 voci",
+      "checked_at": "2026-12-28T02:15:48.108564+00:00"
     }
   ],
   "notified_signatures": [
