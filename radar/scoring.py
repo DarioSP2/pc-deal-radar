@@ -476,8 +476,8 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
             tco += 150
             tco_parts.append("+150 € 2° SSD")
         if cpu and "X3D" not in cpu:
-            tco += 150
-            tco_parts.append("+150 € upgrade X3D")
+            tco += 200
+            tco_parts.append("+200 € upgrade X3D")
         if "16GB" in ram:
             tco += 250
             tco_parts.append("+250 € upgrade 32GB")
@@ -589,16 +589,15 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
         reasons.append(f"Ritiro raggiungibile (Fascia 2 ~1h): {location}")
 
     if "9800X3D" in cpu:
-        score += 4
+        score += 6
         reasons.append("CPU top: Ryzen 7 9800X3D")
     elif "7800X3D" in cpu:
-        score += 2
+        score += 4
         reasons.append("CPU ideale VR/sim: Ryzen 7 7800X3D")
     elif is_pc_cat and cpu and "X3D" not in cpu:
-        warnings.append(f"CPU non-X3D ({cpu}): +150 € inclusi nel TCO per eventuale upgrade X3D")
+        warnings.append(f"CPU non-X3D ({cpu}): +200 € inclusi nel TCO per eventuale upgrade X3D")
 
     if "2TB" in storage or "4TB" in storage:
-        score += 2
         reasons.append(f"Storage pronto ({storage})")
     elif is_pc_cat and "1TB" in storage:
         warnings.append("Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe")
