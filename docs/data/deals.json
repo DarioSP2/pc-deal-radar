@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T19:01:18.839151+00:00",
+    "generated_at_utc": "2026-12-28T19:05:50.427879+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,8 +58,8 @@
       }
     },
     "counts": {
-      "active_total": 9,
-      "hot_5070ti": 2,
+      "active_total": 8,
+      "hot_5070ti": 1,
       "watch_5070ti": 6,
       "affarone_4080s": 0,
       "hybrid": 1,
@@ -226,39 +226,6 @@
   ],
   "deals": [
     {
-      "id": "dealabs_gpu-266396c9c5f6",
-      "title": "PC Fixe HP Omen GT19-0027nf - Ryzen 9 9900X3D, RTX 5080 16 Go, RAM 32 Go DDR5, SSD 1 To, B850, 1000W 80+ Gold + Tapis de souris",
-      "url": "https://www.dealabs.com/bons-plans/pc-fixe-hp-omen-gt19-0027nf-ryzen-9-9900x3d-rtx-5080-16-go-ram-32-go-ddr5-ssd-1-to-b850-1000w-80-gold-tapis-de-souris-3493007?utm_source=rss&utm_medium=rss&utm_campaign=group-cartes-graphiques&utm_content=pc-fixe-hp-omen-gt19-0027nf-ryzen-9-9900x3d-rtx-5080-16-go-ram-32-go-ddr5-ssd-1-to-b850-1000w-80-gold-tapis-de-souris-3493007",
-      "source": "Dealabs.com GPU (Offerte UE)",
-      "source_id": "dealabs_gpu",
-      "category": "pc_5080",
-      "verdict": "HOT_5080",
-      "score": 99,
-      "price": 2253.57,
-      "location": "UE · HP",
-      "is_local": false,
-      "gpu": "RTX 5080 16GB",
-      "cpu": "Ryzen 9 9900X3D",
-      "ram": "32GB DDR5 6000",
-      "storage": "",
-      "psu": "1000W",
-      "effective_price": 2253.57,
-      "discount_pct": null,
-      "reasons": [
-        "TCO pronto sotto cap netto (2254 € ≤ 2415 €)",
-        "CPU top: Ryzen 9 9900X3D"
-      ],
-      "warnings": [
-        "Capacità SSD non specificata (-3 pt incertezza)"
-      ],
-      "target_price_hint": "Già entro cap netto (2415 €): chiudi subito se supera il test!",
-      "published_at": "Fri, 25 Dec 2026 20:48:42 +0100",
-      "first_seen_at": "2026-12-28T19:01:18.376331+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
-    {
       "id": "email_keepa-1a6932aada98",
       "title": "ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF (Amazon Usato)",
       "url": "https://www.amazon.it/dp/B0F4359C6F?aod=1",
@@ -324,7 +291,7 @@
     {
       "id": "lead-maranello-5070ti",
       "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1",
-      "url": "https://www.facebook.com/marketplace/item/2066559547358734",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -462,7 +429,7 @@
     {
       "id": "lead-crevalcore-5070ti",
       "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
-      "url": "https://www.facebook.com/marketplace/item/1613020753835445",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",

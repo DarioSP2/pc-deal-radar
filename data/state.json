@@ -360,7 +360,7 @@
     "dealabs_gpu-266396c9c5f6"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-28T19:01:18.226736+00:00",
+  "last_run_utc": "2026-12-28T19:05:50.423531+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -433,7 +433,7 @@
     {
       "id": "lead-maranello-5070ti",
       "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1",
-      "url": "https://www.facebook.com/marketplace/item/2066559547358734",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -536,7 +536,7 @@
     {
       "id": "lead-crevalcore-5070ti",
       "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
-      "url": "https://www.facebook.com/marketplace/item/1613020753835445",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -597,39 +597,6 @@
       "is_manual": true,
       "status": "archiviato",
       "notes": "Archiviato: esclusa la 4070 Ti Super per puntare solo a RTX 5070 Ti (o 4080 Super affarone). Fatture solo sulle periferiche."
-    },
-    {
-      "id": "dealabs_gpu-266396c9c5f6",
-      "title": "PC Fixe HP Omen GT19-0027nf - Ryzen 9 9900X3D, RTX 5080 16 Go, RAM 32 Go DDR5, SSD 1 To, B850, 1000W 80+ Gold + Tapis de souris",
-      "url": "https://www.dealabs.com/bons-plans/pc-fixe-hp-omen-gt19-0027nf-ryzen-9-9900x3d-rtx-5080-16-go-ram-32-go-ddr5-ssd-1-to-b850-1000w-80-gold-tapis-de-souris-3493007?utm_source=rss&utm_medium=rss&utm_campaign=group-cartes-graphiques&utm_content=pc-fixe-hp-omen-gt19-0027nf-ryzen-9-9900x3d-rtx-5080-16-go-ram-32-go-ddr5-ssd-1-to-b850-1000w-80-gold-tapis-de-souris-3493007",
-      "source": "Dealabs.com GPU (Offerte UE)",
-      "source_id": "dealabs_gpu",
-      "category": "pc_5080",
-      "verdict": "HOT_5080",
-      "score": 99,
-      "price": 2253.57,
-      "location": "UE · HP",
-      "is_local": false,
-      "gpu": "RTX 5080 16GB",
-      "cpu": "Ryzen 9 9900X3D",
-      "ram": "32GB DDR5 6000",
-      "storage": "",
-      "psu": "1000W",
-      "effective_price": 2253.57,
-      "discount_pct": null,
-      "reasons": [
-        "TCO pronto sotto cap netto (2254 € ≤ 2415 €)",
-        "CPU top: Ryzen 9 9900X3D"
-      ],
-      "warnings": [
-        "Capacità SSD non specificata (-3 pt incertezza)"
-      ],
-      "target_price_hint": "Già entro cap netto (2415 €): chiudi subito se supera il test!",
-      "published_at": "Fri, 25 Dec 2026 20:48:42 +0100",
-      "first_seen_at": "2026-12-28T19:01:18.376331+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
     },
     {
       "id": "email_ebay-25f7bbbfb047",
@@ -839,7 +806,8 @@
     "email_ebay-711b4b56fffb",
     "email_ebay-d36ad2c92756",
     "email_subito-51ca5c3dc8fc",
-    "email_ebay-0eaa54c1f286"
+    "email_ebay-0eaa54c1f286",
+    "dealabs_gpu-266396c9c5f6"
   ],
   "deal_notes": {
     "email_muse-2a744e3b4dbf": "trattativa — Titano V7 (25/06/2025), MSI B650, Palit 5070 Ti GamingPro-S, 1TB, no scatola PSU, sigillo vetro. Attesa modello PSU, target 2'200 – 2'250 € (max 2'300 €)."
