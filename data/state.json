@@ -103,15 +103,19 @@
     "lead-maranello-5070ti": "2026-12-27T20:57:47.270005+00:00",
     "lead-bologna-4070tis-arch": "2026-12-27T20:57:47.270005+00:00",
     "email_muse-584ab1bea893": "2026-12-27T22:19:58.587914+00:00",
-    "tg_justtrackit-63c9169349bb": "2026-12-27T23:01:48.725129+00:00"
+    "tg_justtrackit-63c9169349bb": "2026-12-27T23:01:48.725129+00:00",
+    "tg_justtrackit-49d2ea06b9b2": "2026-12-28T00:48:59.091614+00:00",
+    "email_subito-0b844bc09202": "2026-12-28T00:48:59.091614+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
+    "tg_justtrackit-8c010e6d3c28",
+    "tg_justtrackit-b6feef0ec6c2",
     "tg_justtrackit-c0b61eabf067",
     "tg_justtrackit-c5494ef942b1"
   ],
   "telegram_offset": 790181156,
-  "last_run_utc": "2026-12-27T23:01:48.725129+00:00",
+  "last_run_utc": "2026-12-28T00:48:59.091614+00:00",
   "deals": [
     {
       "id": "hwupgrade_comp-c07cf52a6233",
@@ -269,9 +273,9 @@
     },
     {
       "id": "email_muse-584ab1bea893",
-      "title": "PC GAMING HIGH-END – Ryzen 7 7800X3D | RTX 5070 Ti PNY | 32GB DDR5 | 2650 € | Bologna",
+      "title": "Muse Marketplace",
       "url": "https://www.facebook.com/marketplace/item/1156867690443405",
-      "source": "Meta Muse (Email)",
+      "source": "Meta Muse (Marketplace)",
       "source_id": "email_muse",
       "category": "pc_5070ti",
       "verdict": "WATCH_5070TI",
@@ -291,7 +295,7 @@
       ],
       "warnings": [],
       "target_price_hint": "Trattativa target: 2.300 – 2.450 €",
-      "published_at": "Sun, 27 Dec 2026 14:13:48 -0800",
+      "published_at": "Sun, 27 Dec 2026 18:13:03 -0500",
       "first_seen_at": "2026-12-27T22:19:58.604895+00:00",
       "is_manual": false,
       "status": "nuovo",
@@ -362,7 +366,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-27T23:01:45.988128+00:00"
+      "checked_at": "2026-12-28T00:48:54.251495+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -371,7 +375,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-27T23:01:45.988128+00:00"
+      "checked_at": "2026-12-28T00:48:54.251495+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -380,7 +384,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-27T23:01:45.988128+00:00"
+      "checked_at": "2026-12-28T00:48:54.251495+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -389,7 +393,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-27T23:01:48.440612+00:00"
+      "checked_at": "2026-12-28T00:48:55.174720+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -398,7 +402,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-27T23:01:48.440612+00:00"
+      "checked_at": "2026-12-28T00:48:55.174720+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -407,20 +411,21 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-27T23:01:48.440630+00:00"
+      "checked_at": "2026-12-28T00:48:55.174742+00:00"
     },
     {
       "source_id": "email_hub",
-      "name": "Hub Email IMAP",
-      "status": "skipped",
-      "fetched": 0,
-      "matched": 0,
-      "message": "Saltato (--no-email)",
-      "checked_at": ""
+      "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
+      "status": "ok",
+      "fetched": 3,
+      "matched": 2,
+      "message": "2 email da PC-Radar + 1 bozze Muse → 3 voci",
+      "checked_at": "2026-12-28T00:48:55.827150+00:00"
     }
   ],
   "notified_signatures": [
-    "email_muse|https://www.facebook.com/marketplace/item/1156867690443405|2650"
+    "email_muse|https://www.facebook.com/marketplace/item/1156867690443405|2650",
+    "tg_justtrackit|crucial pro ram ddr5 32gb kit (2x16gb) 6000mhz cl36, overclo|314"
   ],
   "deleted_ids": [
     "tg_justtrackit-c0b61eabf067",
