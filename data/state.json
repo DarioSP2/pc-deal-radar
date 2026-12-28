@@ -192,7 +192,9 @@
     "email_ebay-6a89a5ca62dc": "2026-12-28T13:31:01.986455+00:00",
     "email_ebay-16ac5b657289": "2026-12-28T13:31:01.986455+00:00",
     "email_ebay-95f46a8118e5": "2026-12-28T13:31:01.986455+00:00",
-    "email_ebay-df4ff77368c1": "2026-12-28T13:31:01.986455+00:00"
+    "email_ebay-df4ff77368c1": "2026-12-28T13:31:01.986455+00:00",
+    "tg_justtrackit-a2a94cc25c98": "2026-12-28T14:25:00.193585+00:00",
+    "manual-96567b3f50f9": "2026-12-28T14:25:00.193585+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -205,8 +207,8 @@
     "email_ebay-194ce538fbcf",
     "email_ebay-8bc7587a06ed"
   ],
-  "telegram_offset": 790181157,
-  "last_run_utc": "2026-12-28T13:31:01.986455+00:00",
+  "telegram_offset": 790181159,
+  "last_run_utc": "2026-12-28T14:25:00.193585+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -310,6 +312,40 @@
       "is_manual": true,
       "status": "contattato",
       "notes": "ASUS TUF Gaming B650-E WiFi, 32GB DDR5, Lexar NM790 2TB PCIe 4.0, Thermalright Royal Knight 120, Enermax Revolution III 850W Gold ATX 3.1, fatture 2025. Contattato il 22/12 a 2.200 €, nessuna risposta. Breve follow-up il 2–3 gennaio a 2.200–2.250 € max (margine upgrade X3D)."
+    },
+    {
+      "id": "manual-96567b3f50f9",
+      "title": "PC Ferrara (FE) — Ryzen 7 9850X3D + Gigabyte RTX 5070 Ti 16GB + 32GB DDR5 6000 + 1TB NVMe + AIO MSI 360mm",
+      "url": "https://www.subito.it/informatica/pc-da-gaming-5070-ti-ryzen-9850x3d-ferrara-673181118.htm",
+      "source": "Subito.it (via Bot)",
+      "source_id": "manual",
+      "category": "pc_5070ti",
+      "verdict": "WATCH_5070TI",
+      "score": 79,
+      "price": 2700.0,
+      "location": "Ferrara",
+      "is_local": true,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "Ryzen 7 9850X3D",
+      "ram": "32GB DDR5 6000",
+      "storage": "1TB NVMe",
+      "psu": "",
+      "effective_price": 2850.0,
+      "discount_pct": null,
+      "reasons": [
+        "TCO stimato 2850 € (+150 € 2° SSD) — +435 € sul cap netto 2415 €",
+        "Ritiro comodo (Fascia 1 ≤45 min): Ferrara",
+        "CPU top: Ryzen 7 9850X3D"
+      ],
+      "warnings": [
+        "Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe"
+      ],
+      "target_price_hint": "Target trattativa: 2.250 – 2.350 €",
+      "published_at": "2026-12-28T14:24:54.759513+00:00",
+      "first_seen_at": "2026-12-28T14:25:00.213564+00:00",
+      "is_manual": true,
+      "status": "nuovo",
+      "notes": "nuovo — Breunor (~6 mesi), case Noua, mobo/PSU/CL ignoti, 1 salvataggio, no contrattazione. Rivedere a metà gennaio verso 2'265 – 2'400 €."
     },
     {
       "id": "lead-crevalcore-5070ti",
@@ -446,7 +482,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T13:30:57.185864+00:00"
+      "checked_at": "2026-12-28T14:24:55.553512+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -455,16 +491,16 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T13:30:57.185864+00:00"
+      "checked_at": "2026-12-28T14:24:55.553512+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
       "name": "DrivingItalia Mercatino Sim-Racing",
-      "status": "ok",
-      "fetched": 3,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": "3 thread letti",
-      "checked_at": "2026-12-28T13:30:57.185864+00:00"
+      "message": "ParseError: mismatched tag: line 93, column 2",
+      "checked_at": "2026-12-28T14:24:55.553512+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -473,7 +509,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T13:30:58.547985+00:00"
+      "checked_at": "2026-12-28T14:24:56.578685+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -482,7 +518,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T13:30:58.547985+00:00"
+      "checked_at": "2026-12-28T14:24:56.578685+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -491,7 +527,7 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T13:30:58.547996+00:00"
+      "checked_at": "2026-12-28T14:24:56.578705+00:00"
     },
     {
       "source_id": "email_hub",
@@ -500,7 +536,7 @@
       "fetched": 23,
       "matched": 5,
       "message": "16 email da PC-Radar + 2 bozze Muse → 23 voci",
-      "checked_at": "2026-12-28T13:30:59.365539+00:00"
+      "checked_at": "2026-12-28T14:24:57.396814+00:00"
     }
   ],
   "notified_signatures": [

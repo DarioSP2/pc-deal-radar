@@ -1,10 +1,10 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-28T13:31:02.014030+00:00`
+- **Aggiornato (UTC):** `2026-12-28T14:25:00.214358+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.200 €` PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
-- **Conteggi attivi:** `4` PC completi · `2` GPU/componenti ibridi · `1` HOT 5070 Ti/5080 · `4` trattabili.
+- **Conteggi attivi:** `5` PC completi · `2` GPU/componenti ibridi · `1` HOT 5070 Ti/5080 · `5` trattabili.
 
 ## 1. PC Completi Attivi (ordinati per Score TCO)
 
@@ -13,7 +13,8 @@
 | 1 | 84/100 | `WATCH_5070TI` | 2.600 € | 2.600 € | +185 € | Prato (PO) | PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade |
 | 2 | 81/100 | `WATCH_5070TI` | 2.499 € | 2.699 € | +284 € | Maranello (MO) | PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1 |
 | 3 | 81/100 | `WATCH_5070TI` | 2.650 € | 2.800 € | +385 € | Bologna (BO) | PC Bologna — Ryzen 7 7800X3D + PNY RTX 5070 Ti OC 16GB + 32GB CL38 + RM850e ATX 3.1 |
-| 4 | 71/100 | `WATCH_5070TI` | 2.800 € | 2.950 € | +535 € | Crevalcore (BO) | PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360 |
+| 4 | 79/100 | `WATCH_5070TI` | 2.700 € | 2.850 € | +435 € | Ferrara | PC Ferrara (FE) — Ryzen 7 9850X3D + Gigabyte RTX 5070 Ti 16GB + 32GB DDR5 6000 + 1TB NVMe + AIO MSI 360mm |
+| 5 | 71/100 | `WATCH_5070TI` | 2.800 € | 2.950 € | +535 € | Crevalcore (BO) | PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360 |
 
 ### 1. PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade
 - **Verdetto / Score:** `WATCH_5070TI` · **84/100** · Stato: `nuovo` · Fonte: Subito.it (Manuale)
@@ -41,7 +42,16 @@
 - **Note:** Sceso da 2.850 € a 2.650 € (fattura Amazon estate 2025). ASRock B850M Pro-A WiFi, 1TB TeamGroup G50. CL38 ha impatto <1% su 7800X3D in VR ma usala come leva con 1TB per chiudere a 2.300–2.350 € (max 2.400 €).
 - **Link:** https://www.facebook.com/marketplace/item/1156867690443405
 
-### 4. PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360
+### 4. PC Ferrara (FE) — Ryzen 7 9850X3D + Gigabyte RTX 5070 Ti 16GB + 32GB DDR5 6000 + 1TB NVMe + AIO MSI 360mm
+- **Verdetto / Score:** `WATCH_5070TI` · **79/100** · Stato: `nuovo` · Fonte: Subito.it (via Bot)
+- **Prezzo:** 2.700 € | **TCO stimato:** 2.850 € | **Zona:** Ferrara
+- **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 9850X3D · 32GB DDR5 6000 · 1TB NVMe
+- **Target trattativa radar:** Target trattativa: 2.250 – 2.350 €
+- **Avvisi:** Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe
+- **Note:** nuovo — Breunor (~6 mesi), case Noua, mobo/PSU/CL ignoti, 1 salvataggio, no contrattazione. Rivedere a metà gennaio verso 2'265 – 2'400 €.
+- **Link:** https://www.subito.it/informatica/pc-da-gaming-5070-ti-ryzen-9850x3d-ferrara-673181118.htm
+
+### 5. PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360
 - **Verdetto / Score:** `WATCH_5070TI` · **71/100** · Stato: `trattativa` · Fonte: Facebook Marketplace (Manuale)
 - **Prezzo:** 2.800 € | **TCO stimato:** 2.950 € | **Zona:** Crevalcore (BO)
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 9800X3D · 6400 CL30 (GB da confermare) · 1TB NVMe · 850 W
@@ -70,6 +80,6 @@
 
 ## 5. Stato Sorgenti
 
-- **DrivingItalia Mercatino Sim-Racing** (`ok`): 3 thread letti (letti=3, match=0)
+- **DrivingItalia Mercatino Sim-Racing** (`error`): ParseError: mismatched tag: line 93, column 2 (letti=0, match=0)
 - **Telegram @JustTrackIt (Amazon Drop)** (`ok`): 20 post pubblici letti da @JustTrackIt (letti=20, match=2)
 - **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 16 email da PC-Radar + 2 bozze Muse → 23 voci (letti=23, match=5)

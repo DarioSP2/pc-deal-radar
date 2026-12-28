@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T13:31:02.014030+00:00",
+    "generated_at_utc": "2026-12-28T14:25:00.214358+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,13 +58,13 @@
       }
     },
     "counts": {
-      "active_total": 6,
+      "active_total": 7,
       "hot_5070ti": 1,
-      "watch_5070ti": 4,
+      "watch_5070ti": 5,
       "affarone_4080s": 0,
       "hybrid": 1,
-      "local": 4,
-      "manual": 4,
+      "local": 5,
+      "manual": 5,
       "suspect": 0,
       "archived": 1
     }
@@ -131,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T13:30:57.185864+00:00"
+      "checked_at": "2026-12-28T14:24:55.553512+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -140,16 +140,16 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T13:30:57.185864+00:00"
+      "checked_at": "2026-12-28T14:24:55.553512+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
       "name": "DrivingItalia Mercatino Sim-Racing",
-      "status": "ok",
-      "fetched": 3,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": "3 thread letti",
-      "checked_at": "2026-12-28T13:30:57.185864+00:00"
+      "message": "ParseError: mismatched tag: line 93, column 2",
+      "checked_at": "2026-12-28T14:24:55.553512+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -158,7 +158,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T13:30:58.547985+00:00"
+      "checked_at": "2026-12-28T14:24:56.578685+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -167,7 +167,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T13:30:58.547985+00:00"
+      "checked_at": "2026-12-28T14:24:56.578685+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -176,7 +176,7 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T13:30:58.547996+00:00"
+      "checked_at": "2026-12-28T14:24:56.578705+00:00"
     },
     {
       "source_id": "email_hub",
@@ -185,7 +185,7 @@
       "fetched": 23,
       "matched": 5,
       "message": "16 email da PC-Radar + 2 bozze Muse → 23 voci",
-      "checked_at": "2026-12-28T13:30:59.365539+00:00"
+      "checked_at": "2026-12-28T14:24:57.396814+00:00"
     }
   ],
   "deals": [
@@ -321,6 +321,40 @@
       "is_manual": true,
       "status": "trattativa",
       "notes": "Sceso da 2.850 € a 2.650 € (fattura Amazon estate 2025). ASRock B850M Pro-A WiFi, 1TB TeamGroup G50. CL38 ha impatto <1% su 7800X3D in VR ma usala come leva con 1TB per chiudere a 2.300–2.350 € (max 2.400 €)."
+    },
+    {
+      "id": "manual-96567b3f50f9",
+      "title": "PC Ferrara (FE) — Ryzen 7 9850X3D + Gigabyte RTX 5070 Ti 16GB + 32GB DDR5 6000 + 1TB NVMe + AIO MSI 360mm",
+      "url": "https://www.subito.it/informatica/pc-da-gaming-5070-ti-ryzen-9850x3d-ferrara-673181118.htm",
+      "source": "Subito.it (via Bot)",
+      "source_id": "manual",
+      "category": "pc_5070ti",
+      "verdict": "WATCH_5070TI",
+      "score": 79,
+      "price": 2700.0,
+      "location": "Ferrara",
+      "is_local": true,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "Ryzen 7 9850X3D",
+      "ram": "32GB DDR5 6000",
+      "storage": "1TB NVMe",
+      "psu": "",
+      "effective_price": 2850.0,
+      "discount_pct": null,
+      "reasons": [
+        "TCO stimato 2850 € (+150 € 2° SSD) — +435 € sul cap netto 2415 €",
+        "Ritiro comodo (Fascia 1 ≤45 min): Ferrara",
+        "CPU top: Ryzen 7 9850X3D"
+      ],
+      "warnings": [
+        "Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe"
+      ],
+      "target_price_hint": "Target trattativa: 2.250 – 2.350 €",
+      "published_at": "2026-12-28T14:24:54.759513+00:00",
+      "first_seen_at": "2026-12-28T14:25:00.213564+00:00",
+      "is_manual": true,
+      "status": "nuovo",
+      "notes": "nuovo — Breunor (~6 mesi), case Noua, mobo/PSU/CL ignoti, 1 salvataggio, no contrattazione. Rivedere a metà gennaio verso 2'265 – 2'400 €."
     },
     {
       "id": "lead-crevalcore-5070ti",
