@@ -130,7 +130,8 @@
     "email_subito-e7452be8d014": "2026-12-28T11:01:12.093584+00:00",
     "email_subito-ebc8daa48a72": "2026-12-28T11:01:12.093584+00:00",
     "email_muse-5e31f32ae3e9": "2026-12-28T11:04:59.262479+00:00",
-    "tg_justtrackit-44828093c5b2": "2026-12-28T11:30:59.672556+00:00"
+    "tg_justtrackit-44828093c5b2": "2026-12-28T11:30:59.672556+00:00",
+    "email_subito-1904c039c2c1": "2026-12-28T11:45:47.610394+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -141,7 +142,7 @@
     "email_keepa-d17024cfb071"
   ],
   "telegram_offset": 790181157,
-  "last_run_utc": "2026-12-28T11:30:59.672556+00:00",
+  "last_run_utc": "2026-12-28T11:45:47.610394+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -312,36 +313,6 @@
       "notes": "Archiviato: esclusa la 4070 Ti Super per puntare solo a RTX 5070 Ti (o 4080 Super affarone). Fatture solo sulle periferiche."
     },
     {
-      "id": "tg_justtrackit-8c010e6d3c28",
-      "title": "Crucial Pro RAM DDR5 32GB Kit (2x16GB) 6000MHz CL36, Overclocking Gaming, Intel XMP 3.0 / AMD EXPO, Memoria PC, Nero - CP2K16G60C36U5B",
-      "url": "https://amzlink.to/az0sSirXZ2jYP",
-      "source": "Telegram @JustTrackIt (Amazon Drop)",
-      "source_id": "tg_justtrackit",
-      "category": "ram_ddr5_32gb",
-      "verdict": "HOT_HYBRID",
-      "score": 86,
-      "price": 313.78,
-      "location": "Amazon / UE",
-      "is_local": false,
-      "gpu": "—",
-      "cpu": "",
-      "ram": "32GB DDR5 6000 CL36",
-      "storage": "",
-      "psu": "",
-      "effective_price": 313.78,
-      "discount_pct": 40,
-      "reasons": [
-        "RAM 32GB DDR5-6000 (-40% vs 523 € su Idealo) (314 €)"
-      ],
-      "warnings": [],
-      "target_price_hint": "Target ibrido: ≤ 260 €",
-      "published_at": "2026-12-25T23:02:09+00:00",
-      "first_seen_at": "2026-12-27T23:01:48.740140+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
-    {
       "id": "email_keepa-d17024cfb071",
       "title": "ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF (Amazon Usato)",
       "url": "https://www.amazon.it/dp/B0F4359C6F?aod=1",
@@ -349,7 +320,7 @@
       "source_id": "email_keepa",
       "category": "gpu_5070ti",
       "verdict": "HOT_5070TI",
-      "score": 68,
+      "score": 84,
       "price": 1249.99,
       "location": "Amazon.it (Usato)",
       "is_local": false,
@@ -370,36 +341,6 @@
       "is_manual": false,
       "status": "nuovo",
       "notes": ""
-    },
-    {
-      "id": "email_subito-2096d57ea329",
-      "title": "5070 Ti in Tutta Italia ha 3 nuovi annunci per te",
-      "url": "https://www.subito.it/annunci-italia/vendita/elettronica/?order=datedesc&ps=1000&q=5070+ti",
-      "source": "Subito.it (Alert)",
-      "source_id": "email_subito",
-      "category": "gpu_5070ti",
-      "verdict": "CHECK_NO_PRICE",
-      "score": 45,
-      "price": null,
-      "location": "Italia / UE",
-      "is_local": false,
-      "gpu": "RTX 5070 Ti 16GB",
-      "cpu": "",
-      "ram": "",
-      "storage": "",
-      "psu": "",
-      "effective_price": null,
-      "discount_pct": null,
-      "reasons": [],
-      "warnings": [
-        "Prezzo non rilevato automaticamente: apri l'annuncio"
-      ],
-      "target_price_hint": "",
-      "published_at": "Mon, 28 Dec 2026 06:01:38 +0000 (UTC)",
-      "first_seen_at": "2026-12-28T11:01:12.120871+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
     }
   ],
   "source_health": [
@@ -410,7 +351,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T11:30:55.977230+00:00"
+      "checked_at": "2026-12-28T11:45:44.683047+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -419,7 +360,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T11:30:55.977230+00:00"
+      "checked_at": "2026-12-28T11:45:44.683047+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -428,7 +369,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T11:30:55.977230+00:00"
+      "checked_at": "2026-12-28T11:45:44.683047+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -437,7 +378,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T11:30:57.081359+00:00"
+      "checked_at": "2026-12-28T11:45:46.036863+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -446,7 +387,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T11:30:57.081359+00:00"
+      "checked_at": "2026-12-28T11:45:46.036863+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -455,16 +396,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T11:30:57.081377+00:00"
+      "checked_at": "2026-12-28T11:45:46.036881+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 10,
-      "matched": 5,
-      "message": "8 email da PC-Radar + 2 bozze Muse → 10 voci",
-      "checked_at": "2026-12-28T11:30:57.913880+00:00"
+      "fetched": 5,
+      "matched": 4,
+      "message": "8 email da PC-Radar + 2 bozze Muse → 5 voci",
+      "checked_at": "2026-12-28T11:45:46.988328+00:00"
     }
   ],
   "notified_signatures": [
