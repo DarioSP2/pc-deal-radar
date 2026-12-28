@@ -44,6 +44,74 @@ RE_SUBITO_EMPTY_PING = re.compile(
     r"\bnuov[oi]\s+annunci[o]?\s+per\s+te\b|nuovo\s+messaggio|ti\s+ha\s+risposto|messaggio\s+per\s+te",
     re.IGNORECASE,
 )
+RE_HW_TOKEN = re.compile(
+    r"\b(?:rtx|rx|geforce|ryzen|intel|core|ddr[45]|nvme|ssd|hdd|aio|psu|b650|b850|x670|x870|mhz|cl\d{2}|[124]\s*tb|(?:16|32|64)\s*gb|\d{3,4}\s*w)\b",
+    re.IGNORECASE,
+)
+RE_GENERIC_PC_PREFIX = re.compile(
+    r"^(?:pc(?:\s+da)?\s+gaming(?:\s+high[- ]?end)?|pc\s+(?:fisso|completo|assemblato|desktop)|computer(?:\s+gaming)?|build(?:\s+gaming)?)(?:\s+(?:rtx\s*)?(?:5080|5070\s*ti|4080\s*super))?\s*[–—:\-]*\s*",
+    re.IGNORECASE,
+)
+
+
+def _format_muse_pipe_line(raw_line: str) -> tuple[str, str]:
+    """Uniforma le righe pipe di Meta Muse nel formato pulito 'PC Città (XX) — Specs' + location_hint."""
+    no_url = RE_URL.sub("", raw_line).strip()
+    no_url = re.sub(r"^[\s\-•*\d.)\]]+", "", no_url).strip()
+    no_url = re.sub(r"^[^\w€$£(\[]+", "", no_url).strip()
+    if "|" not in no_url:
+        return no_url.strip(" -•*|\t:"), ""
+
+    parts = [p.strip(" -•*\t:") for p in no_url.split("|") if p.strip(" -•*\t:")]
+    if len(parts) < 2:
+        return no_url.strip(" -•*|\t:"), ""
+
+    city = ""
+    desc_parts: list[str] = []
+    for idx, p in enumerate(parts):
+        # Salta il campo prezzo (es. "2650 €", "2.600 €")
+        if len(p) <= 25 and extract_price(p) is not None and not RE_HW_TOKEN.search(p):
+            continue
+        # Riconosce il campo citta (es. "Bologna", "Prato (PO)", "Milano (MI)") verso fine riga
+        is_city_candidate = (
+            idx >= len(parts) - 2
+            and len(p) <= 40
+            and not RE_HW_TOKEN.search(p)
+            and not re.search(r"\d{3,}", p)
+            and re.search(r"[A-Za-zÀ-ÿ]{3,}", p)
+        )
+        if is_city_candidate and not city:
+            city = p
+            continue
+        desc_parts.append(p)
+
+    if not desc_parts:
+        return no_url.strip(" -•*|\t:"), city
+
+    # Rimuove prefissi generici "PC GAMING HIGH-END – " dal primo campo se seguiti da specifiche vere
+    first_stripped = RE_GENERIC_PC_PREFIX.sub("", desc_parts[0]).strip(" –—-:")
+    if len(desc_parts) >= 2 and len(first_stripped) < 4:
+        desc_parts = desc_parts[1:]
+    elif first_stripped:
+        desc_parts[0] = first_stripped
+
+    # Espande separatori " / " dentro i campi specs in " + " uniforme come in manual_leads.json
+    spec_tokens: list[str] = []
+    for dp in desc_parts:
+        for tok in re.split(r"\s+/\s+", dp):
+            t = tok.strip(" -•*\t:")
+            if t and t.lower() not in {s.lower() for s in spec_tokens}:
+                spec_tokens.append(t)
+    specs_str = " + ".join(spec_tokens)
+
+    is_pc_line = bool(
+        re.search(r"\b(?:pc|computer|build|7800x3d|9800x3d|9850x3d|9950x3d|7700|9700x|aio)\b", no_url, re.IGNORECASE)
+    )
+    if city:
+        if is_pc_line:
+            return f"PC {city} — {specs_str}", city
+        return f"{specs_str} ({city})", city
+    return specs_str, ""
 
 KEEPA_AMAZON_DOMAINS: dict[str, tuple[str, str]] = {
     "1": ("www.amazon.com", "Amazon.com"),
@@ -357,9 +425,14 @@ def parse_alert_email(
             low_anchor = anchor_text.lower()
             is_cta = low_anchor in cta_labels
             clean_title = anchor_text
+            loc_hint = ""
             if not clean_title or is_cta or clean_title.lower().startswith(("http://", "https://")) or len(clean_title) < 10:
                 ctx_no_url = RE_URL.sub("", context).strip(" -•*|\t:")
                 clean_title = ctx_no_url or subject or anchor_text
+            if from_drafts or source_id == "email_muse":
+                fmt_title, loc_hint = _format_muse_pipe_line(context if "|" in context else clean_title)
+                if len(fmt_title) >= 8:
+                    clean_title = fmt_title
 
             if len(clean_title) < 8:
                 continue
@@ -374,6 +447,7 @@ def parse_alert_email(
                     source_id=source_id,
                     body=f"{subject}\n{context}"[:2500],
                     published_at=date_header,
+                    location_hint=loc_hint,
                 )
             )
 
@@ -392,7 +466,12 @@ def parse_alert_email(
             if url in seen_urls:
                 continue
             seen_urls.add(url)
-            title = RE_URL.sub("", ln).strip(" -•*|\t:") or subject
+            loc_hint = ""
+            if from_drafts or source_id == "email_muse":
+                title, loc_hint = _format_muse_pipe_line(ln)
+                title = title or subject
+            else:
+                title = RE_URL.sub("", ln).strip(" -•*|\t:") or subject
             extracted.append(
                 RawListing(
                     id=make_stable_id(source_id, url),
@@ -402,6 +481,7 @@ def parse_alert_email(
                     source_id=source_id,
                     body=f"{subject}\n{ln}"[:2000],
                     published_at=date_header,
+                    location_hint=loc_hint,
                 )
             )
         if extracted:
@@ -427,8 +507,10 @@ def parse_alert_email(
 
     first_body_line = next((ln.strip(" -•*|\t") for ln in text_body.splitlines() if ln.strip()), "")
     first_body_clean = RE_URL.sub("", first_body_line).strip(" -•*|\t:")
+    fallback_loc = ""
     if (from_drafts or "muse marketplace" in subject.lower()) and len(first_body_clean) >= 10:
-        fallback_title = first_body_clean
+        fallback_title, fallback_loc = _format_muse_pipe_line(first_body_line)
+        fallback_title = fallback_title or first_body_clean
     else:
         fallback_title = subject or first_body_clean or text_body[:120]
 
@@ -441,6 +523,7 @@ def parse_alert_email(
             source_id=source_id,
             body=text_body[:2500],
             published_at=date_header,
+            location_hint=fallback_loc,
         )
     ]
 

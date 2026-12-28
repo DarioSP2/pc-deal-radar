@@ -334,11 +334,12 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         self.assertEqual(ev_thumb.price, 2380.0)
         self.assertEqual(ev_thumb.verdict, "HOT_5070TI")
 
-        # Muse single-item plain-text draft: titolo preso dal corpo, non "Muse Marketplace"!
+        # Muse single-item plain-text draft: titolo normalizzato in "PC Città — Specs"
         draft_txt = "- PC GAMING HIGH-END – Ryzen 7 7800X3D | RTX 5070 Ti | 2650 € | Bologna | https://www.facebook.com/marketplace/item/1156867690443405/?ref=search"
         draft_items = parse_alert_email("Muse Marketplace", "draft@muse.ai", draft_txt, "", "2026-12-28", known, from_drafts=True)
         self.assertEqual(len(draft_items), 1)
-        self.assertIn("PC GAMING HIGH-END", draft_items[0].title)
+        self.assertEqual(draft_items[0].title, "PC Bologna — Ryzen 7 7800X3D + RTX 5070 Ti")
+        self.assertEqual(draft_items[0].location_hint, "Bologna")
         self.assertEqual(draft_items[0].url, "https://www.facebook.com/marketplace/item/1156867690443405")
 
         # Rilevamento cartella Bozze Gmail IT/EN
@@ -398,11 +399,11 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         )
         self.assertEqual(empty_subito, [])
 
-        # Bozza "PC-Radar Subito" creata da Meta Muse (anche con preambolo e 1 solo annuncio) -> etichetta Subito.it (via Muse)
+        # Bozza "PC-Radar Subito" creata da Meta Muse (anche con preambolo e 1 solo annuncio) -> etichetta Subito.it (via Muse) + titolo uniforme
         muse_subito = parse_alert_email(
             "PC-Radar Subito",
             "draft@muse.ai",
-            "Trovato 1 annuncio:\n- PC GAMING 5070 Ti | 7800X3D / RTX 5070 Ti / 32GB / 2TB | 2380 € | Bologna | https://www.subito.it/informatica/pc-5070ti-bologna-12345.htm",
+            "Trovato 1 annuncio:\n- PC GAMING 5070 Ti | 7800X3D / RTX 5070 Ti / 32GB / 2TB | 2380 € | Bologna (BO) | https://www.subito.it/informatica/pc-5070ti-bologna-12345.htm",
             "",
             "Mon, 28 Dec 2026 11:03:00 +0000",
             known,
@@ -411,7 +412,8 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         self.assertEqual(len(muse_subito), 1)
         self.assertEqual(muse_subito[0].source, "Subito.it (via Muse)")
         self.assertEqual(muse_subito[0].source_id, "email_subito")
-        self.assertIn("PC GAMING 5070 Ti", muse_subito[0].title)
+        self.assertEqual(muse_subito[0].title, "PC Bologna (BO) — 7800X3D + RTX 5070 Ti + 32GB + 2TB")
+        self.assertEqual(muse_subito[0].location_hint, "Bologna (BO)")
         self.assertNotIn("Trovato 1 annuncio", muse_subito[0].title)
 
         # Notifica chat Subito con link assistenza.subito.it / Phishing -> ignorata
