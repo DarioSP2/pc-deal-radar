@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T20:20:50.697211+00:00",
+    "generated_at_utc": "2026-12-28T20:21:48.360616+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,8 +58,8 @@
       }
     },
     "counts": {
-      "active_total": 9,
-      "hot_5070ti": 1,
+      "active_total": 8,
+      "hot_5070ti": 0,
       "watch_5070ti": 6,
       "affarone_4080s": 0,
       "hybrid": 1,
@@ -72,10 +72,10 @@
   "hybrid_tracker": {
     "best_parts": {
       "gpu_5070ti": {
-        "price": 1249.99,
-        "is_live": true,
-        "title": "ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF (Amazon Usato)",
-        "url": "https://www.amazon.it/dp/B0F4359C6F?aod=1"
+        "price": 1350,
+        "is_live": false,
+        "title": "Stima mercato dic 2026",
+        "url": ""
       },
       "gpu_4080super": {
         "price": 1050,
@@ -105,15 +105,15 @@
     "scenarios": [
       {
         "name": "Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti",
-        "total": 2216.99,
+        "total": 2317.0,
         "under_cap": true,
-        "delta_vs_pcpp": 1247.09
+        "delta_vs_pcpp": 1147.08
       },
       {
         "name": "Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti",
-        "total": 2537.99,
+        "total": 2638.0,
         "under_cap": false,
-        "delta_vs_pcpp": 926.09
+        "delta_vs_pcpp": 826.08
       },
       {
         "name": "Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone)",
@@ -226,36 +226,6 @@
   ],
   "deals": [
     {
-      "id": "email_keepa-1a6932aada98",
-      "title": "ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF (Amazon Usato)",
-      "url": "https://www.amazon.it/dp/B0F4359C6F?aod=1",
-      "source": "Keepa Amazon (Alert)",
-      "source_id": "email_keepa",
-      "category": "gpu_5070ti",
-      "verdict": "HOT_5070TI",
-      "score": 83,
-      "price": 1249.99,
-      "location": "Amazon.it (Usato)",
-      "is_local": false,
-      "gpu": "RTX 5070 Ti 16GB",
-      "cpu": "",
-      "ram": "",
-      "storage": "",
-      "psu": "",
-      "effective_price": 1249.99,
-      "discount_pct": 22,
-      "reasons": [
-        "RTX 5070 Ti singola (-22% vs nuovo 1.596 €)"
-      ],
-      "warnings": [],
-      "target_price_hint": "Con blocco AM5 usato (~650 €) → totale ~2399 € (tutto nuovo ~2739 €)",
-      "published_at": "Mon, 28 Dec 2026 08:16:15 +0000 (UTC)",
-      "first_seen_at": "2026-12-28T19:01:18.411800+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
-    {
       "id": "lead-prato-5070ti",
       "title": "PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade",
       "url": "https://www.subito.it/informatica/pc-gaming-high-end-5070-ti-prato-659940202.htm",
@@ -291,7 +261,7 @@
     {
       "id": "lead-maranello-5070ti",
       "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1",
-      "url": "https://www.facebook.com/marketplace/item/2066559547358734",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -429,7 +399,7 @@
     {
       "id": "lead-crevalcore-5070ti",
       "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
-      "url": "https://www.facebook.com/marketplace/item/1613020753835445",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",

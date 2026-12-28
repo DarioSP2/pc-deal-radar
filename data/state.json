@@ -361,7 +361,7 @@
     "dealabs_gpu-266396c9c5f6"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-28T20:20:50.562683+00:00",
+  "last_run_utc": "2026-12-28T20:21:48.357571+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -434,7 +434,7 @@
     {
       "id": "lead-maranello-5070ti",
       "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1",
-      "url": "https://www.facebook.com/marketplace/item/2066559547358734",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -537,7 +537,7 @@
     {
       "id": "lead-crevalcore-5070ti",
       "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
-      "url": "https://www.facebook.com/marketplace/item/1613020753835445",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -626,36 +626,6 @@
       "target_price_hint": "Target ibrido: ≤ 190 €",
       "published_at": "Mon, 28 Dec 2026 11:28:02 -0700",
       "first_seen_at": "2026-12-28T18:31:16.195391+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
-    {
-      "id": "email_keepa-1a6932aada98",
-      "title": "ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF (Amazon Usato)",
-      "url": "https://www.amazon.it/dp/B0F4359C6F?aod=1",
-      "source": "Keepa Amazon (Alert)",
-      "source_id": "email_keepa",
-      "category": "gpu_5070ti",
-      "verdict": "HOT_5070TI",
-      "score": 83,
-      "price": 1249.99,
-      "location": "Amazon.it (Usato)",
-      "is_local": false,
-      "gpu": "RTX 5070 Ti 16GB",
-      "cpu": "",
-      "ram": "",
-      "storage": "",
-      "psu": "",
-      "effective_price": 1249.99,
-      "discount_pct": 22,
-      "reasons": [
-        "RTX 5070 Ti singola (-22% vs nuovo 1.596 €)"
-      ],
-      "warnings": [],
-      "target_price_hint": "Con blocco AM5 usato (~650 €) → totale ~2399 € (tutto nuovo ~2739 €)",
-      "published_at": "Mon, 28 Dec 2026 08:16:15 +0000 (UTC)",
-      "first_seen_at": "2026-12-28T19:01:18.411800+00:00",
       "is_manual": false,
       "status": "nuovo",
       "notes": ""
@@ -838,7 +808,8 @@
     "email_ebay-d36ad2c92756",
     "email_subito-51ca5c3dc8fc",
     "email_ebay-0eaa54c1f286",
-    "dealabs_gpu-266396c9c5f6"
+    "dealabs_gpu-266396c9c5f6",
+    "email_keepa-1a6932aada98"
   ],
   "deal_notes": {
     "email_muse-2a744e3b4dbf": "trattativa — Titano V7 (25/06/2025), MSI B650, Palit 5070 Ti GamingPro-S, 1TB, no scatola PSU, sigillo vetro. Attesa modello PSU, target 2'200 – 2'250 € (max 2'300 €)."

@@ -1,10 +1,10 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-28T20:20:50.697211+00:00`
+- **Aggiornato (UTC):** `2026-12-28T20:21:48.360616+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.200 €` PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
-- **Conteggi attivi:** `6` PC completi · `3` GPU/componenti ibridi · `1` HOT 5070 Ti/5080 · `6` trattabili.
+- **Conteggi attivi:** `6` PC completi · `2` GPU/componenti ibridi · `0` HOT 5070 Ti/5080 · `6` trattabili.
 
 ## 1. PC Completi Attivi (ordinati per Score TCO)
 
@@ -32,7 +32,7 @@
 - **Target trattativa radar:** Target trattativa: 2.150 – 2.250 € (lascia margine upgrade X3D)
 - **Avvisi:** CPU non-X3D (Ryzen 7 7700): +200 € inclusi nel TCO per eventuale upgrade X3D
 - **Note:** ASUS TUF Gaming B650-E WiFi, 32GB DDR5, Lexar NM790 2TB PCIe 4.0, Thermalright Royal Knight 120, Enermax Revolution III 850W Gold ATX 3.1, fatture 2025. Contattato il 22/12 a 2.200 €, nessuna risposta. Breve follow-up il 2–3 gennaio a 2.200–2.250 € max (margine upgrade X3D).
-- **Link:** https://www.facebook.com/marketplace/item/2066559547358734
+- **Link:** https://www.facebook.com/marketplace/
 
 ### 3. PC Genova (GE) — Ryzen 7 7800X3D + Palit RTX 5070 Ti GamingPro-S + MSI B650 + 32GB DDR5 6000 + 1TB NVMe
 - **Verdetto / Score:** `WATCH_5070TI` · **81/100** · Stato: `trattativa` · Fonte: Facebook Marketplace (via Bot/Muse)
@@ -68,21 +68,20 @@
 - **Target trattativa radar:** Target trattativa: 2.250 – 2.350 €
 - **Avvisi:** Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe; Capacità RAM da confermare (-5 pt incertezza)
 - **Note:** Miglior hardware del lotto. RAM 6400 CL30 (capacità da confermare!), SSD 1TB Crucial, PSU MSI 850W Gold, preso ad agosto (anno da verificare). Target trattativa a inizio gennaio: 2.400–2.500 €.
-- **Link:** https://www.facebook.com/marketplace/item/1613020753835445
+- **Link:** https://www.facebook.com/marketplace/
 
 ## 2. GPU Singole & Componenti Ibridi Attivi
 
 | Score | Verdetto | Categoria | Prezzo | Sconto | Fonte | Titolo | Link |
 |---:|---|---|---:|---:|---|---|---|
 | 95/100 | `HOT_HYBRID` | `ssd_2tb_pcie4` | 101 € | -65% | eBay UE (Alert) | Western Digital WD BLACK SN7... | https://www.ebay.it/itm/840251680149 |
-| 83/100 | `HOT_5070TI` | `gpu_5070ti` | 1.249,99 € | -22% | Keepa Amazon (Alert) | ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF (Amazon Usato) | https://www.amazon.it/dp/B0F4359C6F?aod=1 |
 | 52/100 | `CHECK_NO_PRICE` | `am5_bundle` | 99 € | — | MyDealz.de RAM DDR5 (Offerte UE) | Synesto Weihnachts-VPS / vServer – 6 vCPU Ryzen 9, 11,9 GB DDR5, 150 GB NVMe RAID 1, IPv4, Prepaid 8,99 €/30 Tage | https://www.mydealz.de/deals/synesto-weihnachts-vps-vserver-6-vcpu-ryzen-9-119-gb-ddr5-150-gb-nvme-raid-1-ipv4-prepaid-899-eur30-tage-2903179?utm_source=rss&utm_medium=rss&utm_campaign=group-arbeitsspeicher&utm_content=synesto-weihnachts-vps-vserver-6-vcpu-ryzen-9-119-gb-ddr5-150-gb-nvme-raid-1-ipv4-prepaid-899-eur30-tage-2903179 |
 
 ## 3. Calcolatore Ibrido Live (vs Cap netto 2.415 €)
 
-- **Migliori componenti:** 5070 Ti: **1.249,99 €** (LIVE) · 4080S: **1.050 €** (stima) · Blocco AM5: **650 €** (stima) · RAM 32GB: **523 €** (stima) · SSD 2TB: **101 €** (LIVE)
-- **Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti:** **2.216,99 €** (`ENTRO CAP`, risparmio `1.247,09 €` vs PCPartPicker)
-- **Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti:** **2.537,99 €** (`SOPRA CAP`, risparmio `926,09 €` vs PCPartPicker)
+- **Migliori componenti:** 5070 Ti: **1.350 €** (stima) · 4080S: **1.050 €** (stima) · Blocco AM5: **650 €** (stima) · RAM 32GB: **523 €** (stima) · SSD 2TB: **101 €** (LIVE)
+- **Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti:** **2.317 €** (`ENTRO CAP`, risparmio `1.147,08 €` vs PCPartPicker)
+- **Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti:** **2.638 €** (`SOPRA CAP`, risparmio `826,08 €` vs PCPartPicker)
 - **Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone):** **2.338 €** (`ENTRO CAP`, risparmio `1.126,08 €` vs PCPartPicker)
 
 ## 4. Piste Archiviate / Scartate
