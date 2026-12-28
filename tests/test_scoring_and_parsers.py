@@ -885,6 +885,49 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         assert ev_5080_high is not None
         self.assertLessEqual(ev_5080_high.score, 87)
 
+        # 6. CPU X3D standalone con "AM5" (e DDR5 spec) NON è un blocco am5_bundle; RAM 32GB DDR5 con "AM5" invece passa!
+        cpu_tray = RawListing(
+            id="mydealz-cpu",
+            title="AMD Ryzen 9 9900X3D Tray Prozessor | Sockel AM5 | unterstützt DDR5",
+            url="https://www.mydealz.de/deals/ryzen-9900x3d-123",
+            source="MyDealz",
+            source_id="mydealz_ram",
+            body="389 €",
+            price_hint=389.0,
+        )
+        self.assertIsNone(evaluate_listing(cpu_tray, RULES))
+
+        ram_am5 = RawListing(
+            id="mydealz-ram-am5",
+            title="Crucial Pro 32GB DDR5-6000 EXPO AM5",
+            url="https://www.mydealz.de/deals/crucial-am5-456",
+            source="MyDealz",
+            source_id="mydealz_ram",
+            body="289 €",
+            price_hint=289.0,
+        )
+        ev_ram_am5 = evaluate_listing(ram_am5, RULES)
+        self.assertIsNotNone(ev_ram_am5)
+        assert ev_ram_am5 is not None
+        self.assertEqual(ev_ram_am5.category, "ram_ddr5_32gb")
+
+        # 7. Intel "Ultra 7 270K" senza prefisso "Core" viene comunque riconosciuto come Intel (+350 € TCO)
+        ev_ultra = evaluate_listing(
+            RawListing(
+                id="mydealz-ultra",
+                title="Gaming-PC Ultra 7 270K + RTX 5070 Ti 16GB + 32GB DDR5 + 2TB NVMe",
+                url="https://www.mydealz.de/deals/ultra-7-pc",
+                source="MyDealz PC",
+                source_id="mydealz_pc",
+                body="2.350 €",
+                price_hint=2350.0,
+            ),
+            RULES,
+        )
+        assert ev_ultra is not None
+        self.assertEqual(ev_ultra.cpu, "Intel Core")
+        self.assertEqual(ev_ultra.effective_price, 2700.0)
+
     def test_fb_url_canonicalization_and_dedup(self) -> None:
         self.assertEqual(
             canonicalize_url("https://www.facebook.com/marketplace/item/1156867690443405/?ref=browse"),

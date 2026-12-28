@@ -55,10 +55,10 @@ CPU_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("Ryzen 5 9600X", re.compile(r"\b9600\s*x\b", re.IGNORECASE)),
     ("Ryzen 5 7600X", re.compile(r"\b7600\s*x\b", re.IGNORECASE)),
     ("Ryzen 5 7600", re.compile(r"\bryzen\s*(?:5\s*)?7600\b", re.IGNORECASE)),
-    ("Intel Core", re.compile(r"\b(?:i[579][-\s]?(?:12|13|14)\d{3}[kf]*|core\s+ultra\s+[579]\s+\d{3}[kf]*)\b", re.IGNORECASE)),
+    ("Intel Core", re.compile(r"\b(?:i[579][-\s]?(?:12|13|14)\d{3}[kf]*|(?:core\s+)?ultra\s+[579]\s+\d{3}[kf]*)\b", re.IGNORECASE)),
 ]
 
-RE_AM5_MOBO = re.compile(r"\b(?:am5|b650e?|b850|b840|x670e?|x870e?)\b", re.IGNORECASE)
+RE_AM5_MOBO = re.compile(r"\b(?:b650e?|b850|b840|x670e?|x870e?|mobo|scheda\s+madre|mainboard|motherboard)\b", re.IGNORECASE)
 RE_DDR5 = re.compile(r"\bddr5\b", re.IGNORECASE)
 RE_DDR4 = re.compile(r"\bddr4\b|\bam4\b", re.IGNORECASE)
 RE_RAM_32 = re.compile(r"\b(?:32\s*(?:gb|go)|2\s*[x×]\s*16\s*(?:gb|go)?)\b", re.IGNORECASE)
@@ -481,9 +481,10 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
         has_mobo = bool(RE_AM5_MOBO.search(full_text))
         has_bundle_words = bool(RE_BUNDLE_HINT.search(full_text))
         has_32gb_ddr5 = bool(RE_DDR5.search(full_text) and (RE_RAM_32.search(full_text) or RE_RAM_64.search(full_text)))
+        has_am5_mention = bool(re.search(r"\bam5\b", full_text, re.IGNORECASE))
 
-        if (has_x3d and (has_mobo or has_bundle_words or RE_DDR5.search(full_text))) or (
-            has_bundle_words and has_mobo and has_32gb_ddr5
+        if (has_x3d and (has_mobo or has_bundle_words or has_32gb_ddr5)) or (
+            has_bundle_words and (has_mobo or has_am5_mention) and has_32gb_ddr5
         ):
             if listing.source_id == "toms_hw_valutazione" and price is None:
                 return None

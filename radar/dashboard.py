@@ -165,7 +165,7 @@ def render_brief_markdown(payload: dict[str, Any]) -> str:
         "",
         f"- **Aggiornato (UTC):** `{gen_utc}`",
         f"- **Budget:** target `{budget.get('target_min', 2200)} – {hard_cap} €` | **Cap netto solo PC:** `{net_cap} €` (riserva `{adapter} €` adattatore PSVR2 PC)",
-        "- **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.200 €` PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.",
+        "- **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.",
         "- **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).",
         f"- **Conteggi attivi:** `{len(active_pcs)}` PC completi · `{len(active_parts)}` GPU/componenti ibridi · `{counts.get('hot_5070ti', 0)}` HOT 5070 Ti/5080 · `{counts.get('watch_5070ti', 0)}` trattabili.",
         "",
