@@ -218,13 +218,15 @@ def apply_dashboard_action(
     state: dict[str, Any],
     manual_leads: list[dict[str, Any]],
     existing_deals: dict[str, EvaluatedDeal],
+    note_text: str = "",
+    status_value: str = "",
 ) -> tuple[int, bool]:
-    """Applica delete/archive/unarchive dalla dashboard web su state.json e manual_leads.json.
+    """Applica delete/archive/unarchive/note dalla dashboard web su state.json e manual_leads.json.
 
     Restituisce (numero_modifiche, needs_full_scan).
     """
     act = (action or "").strip().lower()
-    if act not in ("delete", "archive", "unarchive"):
+    if act not in ("delete", "archive", "unarchive", "note"):
         return 0, False
     ids = [x.strip() for x in (raw_deal_ids or "").split(",") if x.strip()][:50]
     if not ids:
@@ -232,11 +234,41 @@ def apply_dashboard_action(
 
     deleted_list: list[str] = list(state.get("deleted_ids", []))
     archived_list: list[str] = list(state.get("archived_ids", []))
+    deal_notes: dict[str, str] = state.setdefault("deal_notes", {})
+    deal_statuses: dict[str, str] = state.setdefault("deal_statuses", {})
     changed = 0
     needs_full_scan = False
     manual_by_id = {m.get("id"): m for m in manual_leads if isinstance(m, dict) and m.get("id")}
 
-    if act == "delete":
+    if act == "note":
+        clean_note = (note_text or "").strip()[:1200]
+        clean_status = (status_value or "").strip().lower()
+        if clean_status not in ("", "nuovo", "contattato", "trattativa", "archiviato"):
+            clean_status = ""
+        for did in ids:
+            if did in manual_by_id:
+                manual_by_id[did]["notes"] = clean_note
+                if clean_status:
+                    manual_by_id[did]["status"] = clean_status
+                changed += 1
+            else:
+                deal_notes[did] = clean_note
+                if clean_status:
+                    deal_statuses[did] = clean_status
+                if did in existing_deals:
+                    existing_deals[did].notes = clean_note
+                    if clean_status:
+                        existing_deals[did].status = clean_status
+                if clean_status == "archiviato" and did not in archived_list:
+                    archived_list.append(did)
+                    if did in existing_deals:
+                        existing_deals[did].verdict = "ARCHIVED"
+                elif clean_status in ("nuovo", "contattato", "trattativa") and did in archived_list:
+                    archived_list.remove(did)
+                    needs_full_scan = True
+                changed += 1
+
+    elif act == "delete":
         del_set = set(ids)
         for did in ids:
             if did not in deleted_list:
@@ -310,13 +342,21 @@ def run_radar(
         d["id"]: _deal_from_dict(d) for d in state.get("deals", []) if isinstance(d, dict) and d.get("id")
     }
 
-    # 0. Gestisci eventuale azione diretta dalla dashboard web (delete/archive/unarchive via workflow_dispatch)
+    # 0. Gestisci eventuale azione diretta dalla dashboard web (delete/archive/unarchive/note via workflow_dispatch)
     dash_action = (os.environ.get("RADAR_ACTION") or "").strip().lower()
     dash_deal_ids = (os.environ.get("RADAR_DEAL_ID") or "").strip()
+    dash_note = os.environ.get("RADAR_NOTE") or ""
+    dash_status = os.environ.get("RADAR_STATUS") or ""
     fast_sync_only = False
-    if dash_action in ("delete", "archive", "unarchive") and dash_deal_ids:
+    if dash_action in ("delete", "archive", "unarchive", "note") and dash_deal_ids:
         changed_cnt, needs_full_scan = apply_dashboard_action(
-            dash_action, dash_deal_ids, state, manual_leads, existing_deals
+            dash_action,
+            dash_deal_ids,
+            state,
+            manual_leads,
+            existing_deals,
+            note_text=dash_note,
+            status_value=dash_status,
         )
         print(f"[Dashboard Sync] Azione={dash_action} | ID={dash_deal_ids} | modifiche={changed_cnt}")
         if changed_cnt > 0:

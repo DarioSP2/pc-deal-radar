@@ -495,6 +495,28 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         self.assertIn("lead-b", state["deleted_ids"])
         self.assertIn("email_ebay-1", state["deleted_ids"])
 
+        # Note + status update (manuale + automatico)
+        existing["email_ebay-2"] = EvaluatedDeal(
+            id="email_ebay-2", title="RAM 32GB", url="https://www.ebay.it/itm/2",
+            source="eBay", source_id="email_ebay", category="ram_ddr5_32gb", verdict="HOT_HYBRID",
+            score=80, price=250.0, location="UE", is_local=False, gpu="—", cpu="", ram="32GB", storage="", psu="",
+        )
+        ch_n1, scan_n1 = apply_dashboard_action(
+            "note", "lead-a", state, manual_leads, existing, note_text="Attesa fattura", status_value="contattato"
+        )
+        self.assertEqual(ch_n1, 1)
+        self.assertFalse(scan_n1)
+        self.assertEqual(manual_leads[0]["notes"], "Attesa fattura")
+        self.assertEqual(manual_leads[0]["status"], "contattato")
+
+        ch_n2, scan_n2 = apply_dashboard_action(
+            "note", "email_ebay-2", state, manual_leads, existing, note_text="Spedizione tracciata OK", status_value="trattativa"
+        )
+        self.assertEqual(ch_n2, 1)
+        self.assertFalse(scan_n2)
+        self.assertEqual(state["deal_notes"]["email_ebay-2"], "Spedizione tracciata OK")
+        self.assertEqual(state["deal_statuses"]["email_ebay-2"], "trattativa")
+
     def test_fb_url_canonicalization_and_dedup(self) -> None:
         self.assertEqual(
             canonicalize_url("https://www.facebook.com/marketplace/item/1156867690443405/?ref=browse"),

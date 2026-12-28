@@ -425,7 +425,7 @@
     }
     .modal-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
     .modal-card p { margin: 0 0 12px; font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
-    .modal-input {
+    .modal-input, .modal-textarea, .modal-select {
       width: 100%;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -434,8 +434,10 @@
       border-radius: 8px;
       font-size: 0.86rem;
       margin-bottom: 12px;
-      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-family: inherit;
     }
+    .modal-input { font-family: ui-monospace, SFMono-Regular, monospace; }
+    .modal-textarea { min-height: 96px; resize: vertical; line-height: 1.45; }
     .btn.sync-on {
       border-color: rgba(34, 197, 94, 0.45);
       background: rgba(34, 197, 94, 0.14);
@@ -557,6 +559,26 @@
     </div>
   </div>
 
+  <div class="modal-backdrop hidden" id="note-modal">
+    <div class="modal-card">
+      <h3>📝 Modifica Nota &amp; Stato</h3>
+      <p id="note-modal-title" style="color:var(--text);font-weight:600;"></p>
+      <label for="note-status-select" style="display:block;font-size:0.78rem;color:var(--muted);margin-bottom:4px;">Stato pista</label>
+      <select id="note-status-select" class="modal-select">
+        <option value="nuovo">Nuovo</option>
+        <option value="contattato">Contattato</option>
+        <option value="trattativa">Trattativa</option>
+        <option value="archiviato">Archiviato</option>
+      </select>
+      <label for="note-text-input" style="display:block;font-size:0.78rem;color:var(--muted);margin-bottom:4px;">Nota</label>
+      <textarea id="note-text-input" class="modal-textarea" placeholder="Es. Fattura Amazon estate 2025, attesa modello PSU, target 2'300 €..."></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+        <button class="btn" id="note-cancel-btn">Annulla</button>
+        <button class="btn primary" id="note-save-btn">💾 Salva &amp; Sincronizza</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">Copiato negli appunti!</div>
 
   <script>
@@ -587,7 +609,10 @@
     let searchTerm = "";
     let localArchived = new Set(JSON.parse(localStorage.getItem("pc_radar_archived") || "[]"));
     let localDeleted = new Set(JSON.parse(localStorage.getItem("pc_radar_deleted") || "[]"));
+    let localNotes = JSON.parse(localStorage.getItem("pc_radar_notes") || "{}");
+    let localStatuses = JSON.parse(localStorage.getItem("pc_radar_statuses") || "{}");
     let localUnarchived = new Set();
+    let editingNoteDealId = null;
     const GH_OWNER = "DarioSP2";
     const GH_REPO = "pc-deal-radar";
     const GH_WORKFLOW = "radar.yml";
@@ -603,10 +628,10 @@
       btn.classList.toggle("sync-on", active);
     }
 
-    async function dispatchGithubWorkflow(action, dealIds) {
+    async function dispatchGithubWorkflow(action, dealIds, extraInputs) {
       const pat = getGhPat();
       if (!pat) return false;
-      const inputs = { action };
+      const inputs = { action, ...(extraInputs || {}) };
       if (dealIds) inputs.deal_id = dealIds;
       const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW}/dispatches`;
       const res = await fetch(url, {
@@ -664,14 +689,18 @@
     function saveLocalState() {
       localStorage.setItem("pc_radar_archived", JSON.stringify([...localArchived]));
       localStorage.setItem("pc_radar_deleted", JSON.stringify([...localDeleted]));
+      localStorage.setItem("pc_radar_notes", JSON.stringify(localNotes));
+      localStorage.setItem("pc_radar_statuses", JSON.stringify(localStatuses));
     }
 
     function getEffectiveDeals() {
       return (DATA.deals || [])
         .filter(d => !localDeleted.has(d.id))
         .map(d => {
-          const isArch = !localUnarchived.has(d.id) && (d.verdict === "ARCHIVED" || localArchived.has(d.id));
-          return isArch ? { ...d, _effectiveArchived: true } : { ...d, _effectiveArchived: false };
+          const effStatus = localStatuses[d.id] || d.status;
+          const effNotes = Object.prototype.hasOwnProperty.call(localNotes, d.id) ? localNotes[d.id] : d.notes;
+          const isArch = !localUnarchived.has(d.id) && (d.verdict === "ARCHIVED" || localArchived.has(d.id) || effStatus === "archiviato");
+          return { ...d, status: effStatus, notes: effNotes, _effectiveArchived: isArch };
         });
     }
 
@@ -870,10 +899,6 @@
           deltaHtml = `<div class="price-delta ok">-${d.discount_pct}% vs nuovo</div>`;
         }
         const specs = [d.gpu, d.cpu, d.ram, d.storage, d.psu].filter(s => s && s !== "—");
-        const fastMsg = `Ciao! Molto interessato con ritiro a mano (zona Savona/Genova, Bologna/Emilia o Milano) e prova rapida a PC acceso prima del pagamento. Riesci a confermarmi modello esatto di RAM/alimentatore, presenza fatture e disponibilità da metà gennaio?`;
-        const negoTarget = d.category === "pc_4080super" ? "2.000–2.050 €" : "2.350–2.400 €";
-        const negoMsg = `Ciao, il PC mi interessa molto per ritiro a mano senza spedizione. Considerando i prezzi attuali dei nuovi preassemblati UE con garanzia 2 anni e l'upgrade SSD/adattatore, riusciremmo a chiudere intorno a ${negoTarget} con pagamento immediato sul posto dopo verifica?`;
-
         const canUnarchive = d._effectiveArchived && (Boolean(getGhPat()) || (localArchived.has(d.id) && d.verdict !== "ARCHIVED"));
 
         return `
@@ -901,8 +926,7 @@
             <div class="card-actions">
               <span style="font-size:0.76rem;color:var(--muted);">Fonte: <strong>${esc(d.source)}</strong></span>
               <div class="btn-row">
-                <button class="btn copy-btn" data-msg="${esc(fastMsg)}">💬 Msg veloce</button>
-                <button class="btn copy-btn" data-msg="${esc(negoMsg)}">🤝 Trattativa</button>
+                <button class="btn note-btn" data-id="${esc(d.id)}" title="Aggiungi o modifica nota e stato">📝 Nota</button>
                 ${!d._effectiveArchived
                   ? `<button class="btn subtle archive-btn" data-id="${esc(d.id)}" title="Sposta in Archivio">🗄️ Archivia</button>`
                   : (canUnarchive ? `<button class="btn subtle unarchive-btn" data-id="${esc(d.id)}">↩️ Ripristina</button>` : "")}
@@ -921,8 +945,8 @@
           renderAllRadar();
         });
       }
-      list.querySelectorAll(".copy-btn").forEach(btn => {
-        btn.addEventListener("click", () => copyText(btn.dataset.msg));
+      list.querySelectorAll(".note-btn").forEach(btn => {
+        btn.addEventListener("click", () => openNoteModal(btn.dataset.id));
       });
       list.querySelectorAll(".archive-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1051,12 +1075,26 @@
         document.getElementById("live-pill").innerHTML = `<span class="dot ${hasErr ? 'warn' : ''}"></span> ${hasErr ? 'Attivo (avvisi sorgenti)' : 'Radar Attivo 24/7'}`;
         const sortSel = document.getElementById("sort-select");
         sortSel.value = currentSort;
-        // Pulisce da localDeleted gli ID gia rimossi definitivamente lato server
-        const currentIds = new Set((DATA.deals || []).map(d => d.id));
+        // Pulisce da localDeleted / localNotes / localStatuses gli stati gia allineati lato server
+        const byId = new Map((DATA.deals || []).map(d => [d.id, d]));
         let cleanedLocal = false;
         for (const id of [...localDeleted]) {
-          if (!currentIds.has(id)) {
+          if (!byId.has(id)) {
             localDeleted.delete(id);
+            cleanedLocal = true;
+          }
+        }
+        for (const id of Object.keys(localNotes)) {
+          const srv = byId.get(id);
+          if (!srv || (srv.notes || "") === (localNotes[id] || "")) {
+            delete localNotes[id];
+            cleanedLocal = true;
+          }
+        }
+        for (const id of Object.keys(localStatuses)) {
+          const srv = byId.get(id);
+          if (!srv || (srv.status || "nuovo") === localStatuses[id]) {
+            delete localStatuses[id];
             cleanedLocal = true;
           }
         }
@@ -1135,6 +1173,58 @@
       const txt = buildAiBriefText();
       if (!txt) return showToast("Dati non ancora caricati");
       copyText(txt, "Briefing AI copiato! Incollalo su Gemini o Antigravity");
+    });
+
+    function openNoteModal(dealId) {
+      const deals = getEffectiveDeals();
+      const deal = deals.find(d => d.id === dealId);
+      if (!deal) return;
+      editingNoteDealId = dealId;
+      document.getElementById("note-modal-title").textContent = deal.title;
+      document.getElementById("note-status-select").value = ["nuovo", "contattato", "trattativa", "archiviato"].includes(deal.status) ? deal.status : "nuovo";
+      document.getElementById("note-text-input").value = deal.notes || "";
+      document.getElementById("note-modal").classList.remove("hidden");
+      document.getElementById("note-text-input").focus();
+    }
+
+    document.getElementById("note-cancel-btn").addEventListener("click", () => {
+      document.getElementById("note-modal").classList.add("hidden");
+      editingNoteDealId = null;
+    });
+    document.getElementById("note-modal").addEventListener("click", (e) => {
+      if (e.target.id === "note-modal") {
+        e.target.classList.add("hidden");
+        editingNoteDealId = null;
+      }
+    });
+    document.getElementById("note-save-btn").addEventListener("click", async () => {
+      if (!editingNoteDealId) return;
+      const dealId = editingNoteDealId;
+      const status = document.getElementById("note-status-select").value;
+      const note = document.getElementById("note-text-input").value.trim();
+      localNotes[dealId] = note;
+      localStatuses[dealId] = status;
+      if (status === "archiviato") {
+        localUnarchived.delete(dealId);
+        localArchived.add(dealId);
+      } else {
+        localArchived.delete(dealId);
+        localUnarchived.add(dealId);
+      }
+      saveLocalState();
+      document.getElementById("note-modal").classList.add("hidden");
+      editingNoteDealId = null;
+      renderAllRadar();
+      if (getGhPat()) {
+        try {
+          await dispatchGithubWorkflow("note", dealId, { note, status });
+          showToast("📝 Nota salvata e sincronizzata su GitHub (~30s)");
+        } catch (err) {
+          showToast(`⚠️ Nota salvata in locale, errore Sync (${err.message})`);
+        }
+      } else {
+        showToast("📝 Nota salvata in locale (attiva ⚙️ Sync per salvarla ovunque)");
+      }
     });
 
     function openSyncModal() {
