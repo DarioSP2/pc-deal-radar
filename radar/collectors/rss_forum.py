@@ -9,7 +9,9 @@ from email.utils import parsedate_to_datetime
 from typing import Any
 
 from radar.models import RawListing, SourceHealth
-from radar.scoring import make_stable_id
+from radar.scoring import extract_price, make_stable_id
+
+PEPPER_MERCHANT_TAG = "{http://www.pepper.com/rss}merchant"
 
 RE_HTML_TAGS = re.compile(r"<[^>]+>")
 RE_WHITESPACE = re.compile(r"\s+")
@@ -82,6 +84,18 @@ def parse_rss_xml(xml_bytes: bytes, source_id: str, source_name: str) -> list[Ra
             except Exception:
                 pass
 
+        # Supporto nativo Pepper RSS (MyDealz / Dealabs): prezzo e negozio esatti dal tag <pepper:merchant>
+        price_hint: float | None = None
+        location_hint = ""
+        merch = item.find(PEPPER_MERCHANT_TAG)
+        if merch is not None:
+            raw_p = (merch.attrib.get("price") or "").strip()
+            if raw_p:
+                price_hint = extract_price(raw_p)
+            m_name = (merch.attrib.get("name") or "").strip()
+            if m_name:
+                location_hint = f"UE · {m_name}"
+
         listings.append(
             RawListing(
                 id=make_stable_id(source_id, guid),
@@ -91,6 +105,8 @@ def parse_rss_xml(xml_bytes: bytes, source_id: str, source_name: str) -> list[Ra
                 source_id=source_id,
                 body=desc[:3000],
                 published_at=pub_date,
+                price_hint=price_hint,
+                location_hint=location_hint,
             )
         )
     return listings

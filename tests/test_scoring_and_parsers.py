@@ -673,6 +673,121 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         html_brief = render_brief_html(build_dashboard_payload([bo_manual], [], RULES))
         self.assertIn('class="table-wrap"', html_brief)
 
+    def test_v32_fixes_keepa_daily_id_promos_am5_intel_pepper_and_wallapop(self) -> None:
+        known = SOURCES["email_hub"]["known_sender_domains"]
+
+        # 1. Keepa ID giornaliero: stesso ASIN in due giorni diversi genera ID distinti (delete di oggi non muta domani!)
+        k_day1 = parse_alert_email(
+            "Avviso prezzo € 1,249.99: ZOTAC RTX 5070 Ti", "alerts@keepa.com",
+            "https://dyn-2.keepa.com/r/?domain=8&asin=B0F4359C6F&path=USED", "",
+            "Mon, 28 Dec 2026 08:16:15 +0000", known,
+        )
+        k_day2 = parse_alert_email(
+            "Avviso prezzo € 1,099.00: ZOTAC RTX 5070 Ti", "alerts@keepa.com",
+            "https://dyn-2.keepa.com/r/?domain=8&asin=B0F4359C6F&path=USED", "",
+            "Wed, 30 Dec 2026 09:00:00 +0000", known,
+        )
+        self.assertNotEqual(k_day1[0].id, k_day2[0].id)
+
+        # 2. Prezzi "Da X € a Y €", frecce promo "→ 299 €" e spazi francesi \u00a0
+        self.assertEqual(extract_price("Da 1.599 € a 1.249 € spedito"), 1249.0)
+        self.assertEqual(extract_price("Prezzo medio 520 € → Offerta 299 €"), 299.0)
+        self.assertEqual(extract_price("1\u00a0249,99€"), 1249.99)
+
+        # 3. gpu_5070ti a 990 € (scam_below=900) deve essere HOT_5070TI, non SUSPECT_SCAM!
+        ev_990 = evaluate_listing(
+            RawListing(id="t1", title="Zotac RTX 5070 Ti 16GB", url="https://amazon.it/dp/X", source="Test", source_id="t", body="990 €"),
+            RULES,
+        )
+        assert ev_990 is not None
+        self.assertEqual(ev_990.verdict, "HOT_5070TI")
+
+        # 4. "visto e piaciuto" -> warning -10 pt, non scarto secco
+        ev_vp = evaluate_listing(
+            RawListing(
+                id="t2", title="PC Bologna 7800X3D + RTX 5070 Ti 16GB 32GB 2TB",
+                url="https://subito.it/1.htm", source="Subito", source_id="email_subito",
+                body="2.400 € Bologna, formula visto e piaciuto ma prova dal vivo OK",
+            ),
+            RULES,
+        )
+        assert ev_vp is not None
+        self.assertTrue(any("visto e piaciuto" in w for w in ev_vp.warnings))
+
+        # 5. Blocco AM5 che cita una GPU esclusa "non inclusa" / "usavo con" NON deve essere scartato!
+        ev_am5 = evaluate_listing(
+            RawListing(
+                id="t3", title="Blocco AM5 Ryzen 7 7800X3D + MSI B650 + 32GB DDR5",
+                url="https://subito.it/2.htm", source="Subito", source_id="email_subito",
+                body="Usavo con RTX 4070 non inclusa, chiedo 600 €",
+            ),
+            RULES,
+        )
+        assert ev_am5 is not None
+        self.assertEqual(ev_am5.category, "am5_bundle")
+
+        # 6. RAM 64GB DDR5 e SSD 4TB NVMe standalone accettati se sotto watch_max
+        ev_64 = evaluate_listing(
+            RawListing(id="t4", title="Corsair 64GB DDR5 6000 CL30", url="https://amazon.it/dp/R", source="T", source_id="t", body="310 €"),
+            RULES,
+        )
+        ev_4tb = evaluate_listing(
+            RawListing(id="t5", title="Lexar NM790 4TB NVMe PCIe 4.0", url="https://amazon.it/dp/S", source="T", source_id="t", body="220 €"),
+            RULES,
+        )
+        assert ev_64 is not None and ev_4tb is not None
+        self.assertEqual(ev_64.category, "ram_ddr5_32gb")
+        self.assertEqual(ev_4tb.category, "ssd_2tb_pcie4")
+
+        # 7. PC Intel Core: +350 € TCO e warning piattaforma Intel (non "upgrade X3D")
+        ev_intel = evaluate_listing(
+            RawListing(
+                id="t6", title="PC i7-14700K + RTX 5070 Ti 16GB + 32GB + 2TB",
+                url="https://subito.it/3.htm", source="Subito", source_id="email_subito",
+                body="2.300 € Bologna",
+            ),
+            RULES,
+        )
+        assert ev_intel is not None
+        self.assertEqual(ev_intel.effective_price, 2650.0)
+        self.assertTrue(any("Intel" in w for w in ev_intel.warnings))
+
+        # 8. Wallapop link + eBay Compralo Subito con testo lungo (finestra 60 char)
+        walla_html = '<a href="https://it.wallapop.com/item/rtx-5070-ti-16gb-12345">RTX 5070 Ti 16GB PNY</a><div>1.220 €</div>'
+        w_items = parse_alert_email("Nuovo annuncio", "alerts@wallapop.com", "", walla_html, "2026-12-28", known)
+        self.assertEqual(len(w_items), 1)
+        self.assertIn("wallapop.com/item/", w_items[0].url)
+
+        ebay_wide = """
+        <html><body><table><tr><td>
+          <a href="https://www.ebay.it/itm/5070ti/444444444">PNY GeForce RTX 5070 Ti 16GB</a>
+          <div>0 offerte · Compralo Subito o Proposta d'acquisto — spedizione gratis — EUR 1.250,00</div>
+        </td></tr></table></body></html>
+        """
+        ew = parse_alert_email("Nuovi oggetti", "ebay@ebay.it", "", ebay_wide, "2026-12-28", known)
+        self.assertEqual(len(ew), 1)
+        self.assertEqual(ew[0].price_hint, 1250.0)
+
+        # 9. Pepper RSS (MyDealz/Dealabs) con <pepper:merchant price="1 249,99€"/> + gpu_5080 nell'ibrido
+        pepper_xml = b"""<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0" xmlns:pepper="http://www.pepper.com/rss"><channel><item>
+          <title>PNY GeForce RTX 5080 OC 16 Go GDDR7</title>
+          <link>https://www.dealabs.com/bons-plans/pny-5080-9999</link>
+          <pepper:merchant name="Amazon.fr" price="1 249,99&#8364;"/>
+          <description><![CDATA[Statt 1.699 EUR]]></description>
+          <pubDate>Mon, 28 Dec 2026 15:00:00 +0100</pubDate>
+          <guid>https://www.dealabs.com/bons-plans/pny-5080-9999</guid>
+        </item></channel></rss>"""
+        p_items = parse_rss_xml(pepper_xml, "dealabs_gpu", "Dealabs GPU")
+        self.assertEqual(len(p_items), 1)
+        self.assertEqual(p_items[0].price_hint, 1249.99)
+        ev_5080 = evaluate_listing(p_items[0], RULES)
+        assert ev_5080 is not None
+        self.assertEqual(ev_5080.category, "gpu_5080")
+        dash = build_dashboard_payload([ev_5080], [], RULES)
+        self.assertTrue(dash["hybrid_tracker"]["best_parts"]["gpu_5070ti"]["is_live"])
+        self.assertEqual(dash["hybrid_tracker"]["best_parts"]["gpu_5070ti"]["price"], 1249.99)
+
     def test_fb_url_canonicalization_and_dedup(self) -> None:
         self.assertEqual(
             canonicalize_url("https://www.facebook.com/marketplace/item/1156867690443405/?ref=browse"),

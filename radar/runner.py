@@ -81,6 +81,8 @@ def _deal_from_dict(d: dict[str, Any]) -> EvaluatedDeal:
 
 FLASH_AMAZON_SOURCES = {"tg_justtrackit", "email_keepa"}
 FLASH_AMAZON_TTL_HOURS = 24
+PEPPER_EU_SOURCES = {"mydealz_gpu", "mydealz_ram", "mydealz_ssd", "dealabs_gpu"}
+PEPPER_EU_TTL_HOURS = 72
 
 
 def _parse_any_timestamp(raw: str) -> datetime | None:
@@ -102,6 +104,7 @@ def _prune_old_deals(deals_by_id: dict[str, EvaluatedDeal], max_age_days: int = 
     now = datetime.now(timezone.utc)
     cutoff_default = now - timedelta(days=max_age_days)
     cutoff_flash = now - timedelta(hours=FLASH_AMAZON_TTL_HOURS)
+    cutoff_pepper = now - timedelta(hours=PEPPER_EU_TTL_HOURS)
     kept: list[EvaluatedDeal] = []
     for deal in deals_by_id.values():
         if deal.is_manual:
@@ -111,6 +114,11 @@ def _prune_old_deals(deals_by_id: dict[str, EvaluatedDeal], max_age_days: int = 
             # Drop Amazon lampo (@JustTrackIt / Keepa): usa la data di pubblicazione e scade in 24h
             ts = _parse_any_timestamp(deal.published_at) or _parse_any_timestamp(deal.first_seen_at)
             if ts is None or ts >= cutoff_flash:
+                kept.append(deal)
+            continue
+        if deal.source_id in PEPPER_EU_SOURCES:
+            ts = _parse_any_timestamp(deal.published_at) or _parse_any_timestamp(deal.first_seen_at)
+            if ts is None or ts >= cutoff_pepper:
                 kept.append(deal)
             continue
         ts = _parse_any_timestamp(deal.first_seen_at)

@@ -25,7 +25,7 @@
       "watch_max": 2800
     },
     "gpu_5070ti": {
-      "scam_below": 1050,
+      "scam_below": 900,
       "hot_max": 1280,
       "watch_max": 1380
     },
@@ -122,6 +122,7 @@
     "laptop",
     "notebook",
     "portatile",
+    "pc portable",
     "ultrabook",
     "macbook",
     "mini pc",
@@ -147,7 +148,6 @@
     "non testata",
     "per ricambi",
     "for parts",
-    "visto e piaciuto",
     "[venduto]",
     "[venduta]",
     "già venduto",

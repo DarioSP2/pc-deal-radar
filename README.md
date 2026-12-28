@@ -2,13 +2,14 @@
 
 Monitor automatico 24/7 **a costo zero** pensato per il tuo acquisto PC sim-racing PSVR2 entro metà gennaio 2027 (tetto **2.500 €**, **2.415 €** netti con adattatore PSVR2):
 
-* **Gira in cloud (GitHub Actions + `cron-job.org`)** ogni 15 minuti precisi → **Surface spento**, zero server da gestire (commit/deploy solo quando cambiano davvero i dati o heartbeat ogni 2 ore).
-* **Canali diretti inclusi:** **Telegram `@JustTrackIt`** (drop Amazon/Warehouse), DrivingItalia Mercatino Sim-Racing RSS + **Hub Email IMAP** (Subito, eBay UE, Idealo, Keepa, Geizhals e **Bozze Gmail di Meta Muse** zero-click).
+* **Gira in cloud (GitHub Actions + `cron-job.org`)** ogni 10 minuti precisi → **Surface spento**, zero server da gestire (commit/deploy solo quando cambiano davvero i dati o heartbeat ogni 2 ore).
+* **Canali diretti inclusi:** **Telegram `@JustTrackIt`** (drop Amazon/Warehouse), **MyDealz.de & Dealabs.com** (offerte UE Pepper RSS), DrivingItalia RSS + **Hub Email IMAP** (Subito, eBay UE, Idealo, Keepa, Geizhals e **Bozze Gmail di Meta Muse** zero-click per Facebook Marketplace e Subito).
+* **Integrazione AI & Sync Globale:** genera automaticamente `brief.md` e `brief.html` (zero-JS, leggibili da Antigravity Remote e app Gemini) e supporta Sync globale (`add`/`note`/`archive`/`delete`/`batch`/`scan`) via `workflow_dispatch`.
 * **Filtri rigidi fascia alta (`config/rules.json`):**
   * **Priorità assoluta:** **RTX 5080 / RTX 5070 Ti 16 GB** (PC completo `≤ 2.800 €`, alert `🔥` se `≤ 2.450 €`; GPU singola `≤ 1.380 €`).
   * **Eccezione "Affarone":** **RTX 4080 Super 16 GB** (PC completo **solo** `≤ 2.200 €`, GPU singola **solo** `≤ 1.050 €`).
   * **Componenti ibridi AM5:** Blocco X3D+Mobo+32GB (`≤ 750 €`), 32 GB DDR5-6000 (`≤ 330 €`), 2 TB NVMe PCIe 4.0 (`≤ 230 €`).
-  * **Scarto automatico:** RTX 4070 Ti Super, RTX 4080 liscia, RTX 5070 12 GB, tutte le AMD, laptop, custom loop, ITX, "visto e piaciuto", "solo scatola".
+  * **Scarto automatico:** RTX 4070 Ti Super, RTX 4080 liscia, RTX 5070 12 GB, tutte le AMD, laptop/portatili, custom loop, ITX, "solo scatola" (`visto e piaciuto` marcato con warning `-10 pt`).
   * **Anti-truffa:** qualsiasi prezzo sotto la soglia minima realistica viene marcato `⚠️ SOSPETTO TRUFFA / ESCA`.
 
 ---
@@ -22,7 +23,7 @@ Monitor automatico 24/7 **a costo zero** pensato per il tuo acquisto PC sim-raci
 
 ### 2. Carica il progetto su GitHub e attiva la Dashboard (3 minuti)
 1. Crea un repository su GitHub (es. `pc-deal-radar`).
-   * **Nota privacy:** con GitHub Free, **GitHub Pages** richiede un repository **pubblico** (il software non salva mai indirizzi email, password o cognomi di venditori nei JSON pubblici). Se preferisci un repository **privato**, puoi comunque usare **GitHub Actions + Bot Telegram** gratis (fino a 2.000 min/mese; il cron ogni 20 min consuma ~700 min/mese).
+   * **Nota privacy:** con GitHub Free, **GitHub Pages** richiede un repository **pubblico** (il software non salva mai indirizzi email, password o token nei JSON pubblici). Se preferisci un repository **privato**, puoi comunque usare **GitHub Actions + Bot Telegram** gratis (fino a 2.000 min/mese).
 2. Carica questa cartella sul repository:
    ```powershell
    git init

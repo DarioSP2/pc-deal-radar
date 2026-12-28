@@ -24,10 +24,10 @@ RE_SUBITO_ITEM = re.compile(
 )
 RE_EBAY_ITEM = re.compile(r"ebay\.[a-z]+/(?:itm|clk)/|rover\.ebay\.com|ebay\.us/", re.IGNORECASE)
 RE_EBAY_BUY_NOW = re.compile(
-    r"(?:(?:compralo\s+subito|buy\s+it\s+now|sofort[- ]?kaufen)[^€\d]{0,24}(?:€|\beur\b|\beuro\b)[ \t]*[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?"
-    r"|(?:compralo\s+subito|buy\s+it\s+now|sofort[- ]?kaufen)[^€\d]{0,24}[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?[ \t]*(?:€|\beur\b|\beuro\b)"
-    r"|(?:€|\beur\b|\beuro\b)[ \t]*[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?[^a-zA-Z]{0,16}(?:compralo\s+subito|buy\s+it\s+now|sofort[- ]?kaufen)"
-    r"|[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?[ \t]*(?:€|\beur\b|\beuro\b)[^a-zA-Z]{0,16}(?:compralo\s+subito|buy\s+it\s+now|sofort[- ]?kaufen))",
+    r"(?:(?:compralo\s+subito|buy\s+it\s+now|sofort[- ]?kaufen)[^€\d]{0,60}(?:€|\beur\b|\beuro\b)[ \t]*[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?"
+    r"|(?:compralo\s+subito|buy\s+it\s+now|sofort[- ]?kaufen)[^€\d]{0,60}[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?[ \t]*(?:€|\beur\b|\beuro\b)"
+    r"|(?:€|\beur\b|\beuro\b)[ \t]*[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?[^a-zA-Z]{0,24}(?:compralo\s+subito|buy\s+it\s+now|sofort[- ]?kaufen)"
+    r"|[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?[ \t]*(?:€|\beur\b|\beuro\b)[^a-zA-Z]{0,24}(?:compralo\s+subito|buy\s+it\s+now|sofort[- ]?kaufen))",
     re.IGNORECASE,
 )
 RE_EBAY_AUCTION = re.compile(
@@ -36,6 +36,7 @@ RE_EBAY_AUCTION = re.compile(
 )
 RE_PRODUCT_LINK = re.compile(
     r"(?:facebook\.com/marketplace/item/\d+"
+    r"|wallapop\.com/item/[^\s\"'<>]+"
     r"|idealo\.[a-z]+/(?:confronta-prezzi|preisvergleich|offer|go)/"
     r"|geizhals\.[a-z]+/.+-a\d+\.html"
     r"|trovaprezzi\.it/(?:fprezzo_|prezzo_|goto/)"
@@ -306,9 +307,19 @@ def _parse_keepa_email(
     if not clean_title:
         return []
 
+    from email.utils import parsedate_to_datetime
+    day_key = ""
+    if date_header:
+        try:
+            day_key = parsedate_to_datetime(date_header).strftime("%Y-%m-%d")
+        except Exception:
+            day_key = date_header[:10]
+    # Include la data nell'ID Keepa: eliminare un drop esaurito oggi NON silenzia per sempre quell'ASIN su cali futuri!
+    keepa_key = f"{best_url}#{day_key}" if day_key else best_url
+
     return [
         RawListing(
-            id=make_stable_id(source_id, best_url),
+            id=make_stable_id(source_id, keepa_key),
             title=clean_title[:200],
             url=best_url,
             source=source_name,
@@ -611,7 +622,8 @@ def fetch_email_hub(sources_cfg: dict[str, Any]) -> tuple[list[RawListing], Sour
             emails_read = 0
             if typ == "OK" and data and data[0]:
                 msg_ids = data[0].split()[-max_msgs:]
-                for mid in reversed(msg_ids):
+                # Ordine cronologico (piu vecchie -> piu recenti) cosi l'email/prezzo piu recente vince sempre in runner.py!
+                for mid in msg_ids:
                     typ, msg_data = imap.fetch(mid, "(RFC822)")
                     if typ != "OK" or not msg_data or not isinstance(msg_data[0], tuple):
                         continue
@@ -645,7 +657,8 @@ def fetch_email_hub(sources_cfg: dict[str, Any]) -> tuple[list[RawListing], Sour
                     opened_drafts = True
                     dtyp, ddata = imap.search(None, "SINCE", since_str)
                     if dtyp == "OK" and ddata and ddata[0]:
-                        for dmid in reversed(ddata[0].split()[-25:]):
+                        # Ordine cronologico anche sulle Bozze Muse: la bozza piu recente sovrascrive le precedenti
+                        for dmid in ddata[0].split()[-25:]:
                             ftyp, fdata = imap.fetch(dmid, "(RFC822)")
                             if ftyp != "OK" or not fdata or not isinstance(fdata[0], tuple):
                                 continue

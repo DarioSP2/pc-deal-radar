@@ -618,6 +618,7 @@
     const GH_WORKFLOW = "radar.yml";
     const getGhPat = () => (localStorage.getItem("pc_radar_gh_pat") || "").trim();
     const pendingRemote = { delete: new Set(), archive: new Set(), unarchive: new Set() };
+    const pendingNotes = new Map();
     let pendingRemoteTimer = null;
 
     function updateSyncButtonUI() {
@@ -650,17 +651,15 @@
       return true;
     }
 
-    function queueRemoteAction(action, dealId) {
-      if (!getGhPat()) return false;
-      // Rimuove eventuali azioni opposte ancora in coda per lo stesso ID
-      for (const k of ["delete", "archive", "unarchive"]) {
-        if (k !== action) pendingRemote[k].delete(dealId);
-      }
-      pendingRemote[action].add(dealId);
+    function _scheduleRemoteFlush() {
       if (pendingRemoteTimer) clearTimeout(pendingRemoteTimer);
       pendingRemoteTimer = setTimeout(async () => {
         pendingRemoteTimer = null;
         const ops = [];
+        for (const [did, payload] of pendingNotes.entries()) {
+          ops.push({ action: "note", deal_id: did, note: payload.note, status: payload.status });
+        }
+        pendingNotes.clear();
         for (const act of ["delete", "archive", "unarchive"]) {
           if (!pendingRemote[act].size) continue;
           const ids = [...pendingRemote[act]];
@@ -669,9 +668,12 @@
         }
         if (!ops.length) return;
         try {
-          if (ops.length === 1) {
+          if (ops.length === 1 && ops[0].action !== "note") {
             await dispatchGithubWorkflow(ops[0].action, ops[0].deal_id);
             showToast(`☁️ Sync GitHub (${ops[0].action}) inviato — globale tra ~30s`);
+          } else if (ops.length === 1 && ops[0].action === "note") {
+            await dispatchGithubWorkflow("note", ops[0].deal_id, { note: ops[0].note, status: ops[0].status });
+            showToast("📝 Nota sincronizzata su GitHub (~30s)");
           } else {
             await dispatchGithubWorkflow("batch", "", { payload: JSON.stringify(ops) });
             showToast(`☁️ Sync batch (${ops.length} azioni) inviato — globale tra ~30s`);
@@ -680,6 +682,23 @@
           showToast(`⚠️ Errore Sync GitHub (${err.message}): controlla il PAT`);
         }
       }, 1200);
+    }
+
+    function queueRemoteAction(action, dealId) {
+      if (!getGhPat()) return false;
+      for (const k of ["delete", "archive", "unarchive"]) {
+        if (k !== action) pendingRemote[k].delete(dealId);
+      }
+      if (action === "delete") pendingNotes.delete(dealId);
+      pendingRemote[action].add(dealId);
+      _scheduleRemoteFlush();
+      return true;
+    }
+
+    function queueRemoteNote(dealId, note, status) {
+      if (!getGhPat()) return false;
+      pendingNotes.set(dealId, { note, status });
+      _scheduleRemoteFlush();
       return true;
     }
 
@@ -1223,13 +1242,8 @@
       document.getElementById("note-modal").classList.add("hidden");
       editingNoteDealId = null;
       renderAllRadar();
-      if (getGhPat()) {
-        try {
-          await dispatchGithubWorkflow("note", dealId, { note, status });
-          showToast("📝 Nota salvata e sincronizzata su GitHub (~30s)");
-        } catch (err) {
-          showToast(`⚠️ Nota salvata in locale, errore Sync (${err.message})`);
-        }
+      if (queueRemoteNote(dealId, note, status)) {
+        showToast("📝 Nota salvata — invio Sync a GitHub…");
       } else {
         showToast("📝 Nota salvata in locale (attiva ⚙️ Sync per salvarla ovunque)");
       }

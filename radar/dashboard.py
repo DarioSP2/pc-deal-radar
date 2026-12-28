@@ -40,7 +40,10 @@ def compute_hybrid_tracker(deals: list[EvaluatedDeal], rules: dict[str, Any]) ->
         best = min(valid, key=lambda x: x.price or 99999)
         return {"price": best.price, "is_live": True, "title": best.title, "url": best.url}
 
+    best_5080 = _best_price("gpu_5080", 1800)
     best_5070ti = _best_price("gpu_5070ti", 1350)
+    if best_5080["is_live"] and best_5080["price"] <= best_5070ti["price"]:
+        best_5070ti = best_5080
     best_4080s = _best_price("gpu_4080super", 1050)
     best_bundle = _best_price("am5_bundle", 650)
     best_ram = _best_price("ram_ddr5_32gb", 523)

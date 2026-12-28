@@ -105,13 +105,18 @@ RE_PRICE_LABELED = re.compile(
     rf"\b(?:prezzo|chiedo|richiesta|vendo\s+a|sceso\s+a|ribassato\s+a|a\s+soli|solo\s+pc\s+a)[ \t]*[:=]?[ \t]*({_NUM_THOUSANDS}|{_NUM_PLAIN_34})(?![0-9%])",
     re.IGNORECASE,
 )
-# Rileva esplicitamente ribassi o "solo pc" CON valuta esplicita (evita falsi match su "solo PC 7800X3D" / "solo PC 5070 Ti")
+# Rileva esplicitamente ribassi, promo ("da 1.599 € a 1.249 €", "→ 299 €") o "solo pc" CON valuta esplicita
 RE_PRICE_DROP_EXPLICIT = re.compile(
-    r"(?:sceso\s+(?:da[^\n]{0,25})?\ba|ribassato\s+(?:da[^\n]{0,25})?\ba|solo\s+pc\s*(?:a\b|:)?)[ \t]*"
+    r"(?:sceso\s+(?:da[^\n]{0,25})?\ba|ribassato\s+(?:da[^\n]{0,25})?\ba|da[ \t]+(?:€|\beur\b|\beuro\b)?[ \t]*[0-9][0-9.,' ]{1,10}(?:[ \t]*(?:€|\beur\b|\beuro\b))?[ \t]+\ba|(?:→|->|=>)[ \t]*(?:offerta[ \t]*[:=]?)?|solo\s+pc\s*(?:a\b|:)?)[ \t]*"
     rf"(?:(?:€|\beur\b|\beuro\b)[ \t]*({_NUM_THOUSANDS}|{_NUM_PLAIN_34})(?![0-9a-zA-Z%])"
     rf"|({_NUM_THOUSANDS}|{_NUM_PLAIN_34})[ \t]*(?:€|\beur\b|\beuro\b))",
     re.IGNORECASE,
 )
+RE_NO_GPU_HINT = re.compile(
+    r"\b(?:senza\s+(?:gpu|scheda\s+video|vga)|(?:gpu|scheda\s+video)\s+non\s+inclus[ao]|non\s+inclus[ao]\s+(?:la\s+)?(?:gpu|scheda\s+video)|usavo\s+con)\b",
+    re.IGNORECASE,
+)
+RE_VISTO_PIACIUTO = re.compile(r"\bvisto\s+e\s+piaciuto\b", re.IGNORECASE)
 
 # Finestra ampia (fino a 65 char) per evitare di confondere 16GB VRAM di modelli lunghi (es. PNY Epic-X RGB Triple Fan Plus OC 16GB) con 16GB RAM
 RE_GPU_VRAM = re.compile(
@@ -181,11 +186,16 @@ def _parse_italian_number(raw: str) -> float | None:
     return round(val, 2)
 
 
+def _normalize_spaces(text: str) -> str:
+    return text.replace("\u00a0", " ").replace("\u202f", " ").replace("\u2009", " ")
+
+
 def extract_all_currency_prices(text: str) -> list[float]:
     """Restituisce tutti gli importi validi con valuta esplicita (€ / EUR / euro) ordinati per posizione."""
+    norm = _normalize_spaces(text)
     found: list[tuple[int, float]] = []
     for regex in (RE_PRICE_AFTER_CUR, RE_PRICE_BEFORE_CUR):
-        for match in regex.finditer(text):
+        for match in regex.finditer(norm):
             val = _parse_italian_number(match.group(1))
             if val is not None:
                 found.append((match.start(), val))
@@ -196,6 +206,7 @@ def extract_all_currency_prices(text: str) -> list[float]:
 def extract_price(text: str, price_hint: float | None = None) -> float | None:
     if price_hint is not None and 70 <= price_hint <= 9500:
         return round(float(price_hint), 2)
+    text = _normalize_spaces(text)
 
     # 1. Priorita assoluta a ribassi o "solo pc" espliciti (es. "sceso da 2.850 € a 2.650 €")
     drop_matches = [
@@ -423,10 +434,15 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
             return None
 
     gpu_target, gpu_excluded = detect_gpu(full_text)
-    if gpu_excluded and not listing.is_manual:
-        return None
-
     cpu = detect_cpu(full_text)
+    if gpu_excluded and not listing.is_manual:
+        # Non scartare un blocco AM5 che cita una GPU esclusa solo come "non inclusa" / "usavo con RTX 4070"
+        is_no_gpu_bundle = bool(RE_NO_GPU_HINT.search(full_text)) and (
+            bool(RE_BUNDLE_HINT.search(full_text)) or ("X3D" in cpu and bool(RE_AM5_MOBO.search(full_text)))
+        )
+        if not is_no_gpu_bundle:
+            return None
+
     ram = detect_ram(full_text)
     storage = detect_storage(full_text)
     psu = detect_psu(full_text)
@@ -461,7 +477,7 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
         has_x3d = "X3D" in cpu
         has_mobo = bool(RE_AM5_MOBO.search(full_text))
         has_bundle_words = bool(RE_BUNDLE_HINT.search(full_text))
-        has_32gb_ddr5 = bool(RE_DDR5.search(full_text) and RE_RAM_32.search(full_text))
+        has_32gb_ddr5 = bool(RE_DDR5.search(full_text) and (RE_RAM_32.search(full_text) or RE_RAM_64.search(full_text)))
 
         if (has_x3d and (has_mobo or has_bundle_words or RE_DDR5.search(full_text))) or (
             has_bundle_words and has_mobo and has_32gb_ddr5
@@ -471,17 +487,17 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
             category = "am5_bundle"
         elif (
             RE_DDR5.search(full_text)
-            and RE_RAM_32.search(full_text)
+            and (RE_RAM_32.search(full_text) or RE_RAM_64.search(full_text))
             and not is_pc
             and not has_mobo
             and not cpu
         ):
             # Evita che un kit 16GB/8GB erediti "32gb" dall'oggetto di una ricerca salvata eBay/email
-            if RE_SMALL_RAM.search(listing.title) and not RE_RAM_32.search(listing.title):
+            if RE_SMALL_RAM.search(listing.title) and not (RE_RAM_32.search(listing.title) or RE_RAM_64.search(listing.title)):
                 return None
             category = "ram_ddr5_32gb"
         elif (
-            RE_SSD_2TB.search(full_text)
+            (RE_SSD_2TB.search(full_text) or RE_SSD_4TB.search(full_text))
             and RE_NVME.search(full_text)
             and not RE_SATA_HDD.search(full_text)
             and not is_pc
@@ -526,7 +542,10 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
         if "1TB" in storage:
             tco += 150
             tco_parts.append("+150 € 2° SSD")
-        if cpu and "X3D" not in cpu:
+        if cpu and "Intel" in cpu:
+            tco += 350
+            tco_parts.append("+350 € piattaforma Intel (no upgrade X3D)")
+        elif cpu and "X3D" not in cpu:
             tco += 200
             tco_parts.append("+200 € upgrade X3D")
         if "16GB" in ram:
@@ -654,8 +673,15 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
     elif "7800X3D" in cpu:
         score += 4
         reasons.append("CPU ideale VR/sim: Ryzen 7 7800X3D")
+    elif is_pc_cat and cpu and "Intel" in cpu:
+        score -= 6
+        warnings.append("Piattaforma Intel (non aggiornabile a Ryzen X3D; +350 € inclusi nel TCO)")
     elif is_pc_cat and cpu and "X3D" not in cpu:
         warnings.append(f"CPU non-X3D ({cpu}): +200 € inclusi nel TCO per eventuale upgrade X3D")
+
+    if RE_VISTO_PIACIUTO.search(full_text):
+        score -= 10
+        warnings.append("Clausola 'visto e piaciuto' (-10 pt): verifica fatture e prova dal vivo obbligatoria")
 
     if "2TB" in storage or "4TB" in storage:
         reasons.append(f"Storage pronto ({storage})")

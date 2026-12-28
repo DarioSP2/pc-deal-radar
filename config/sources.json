@@ -22,6 +22,34 @@
       "url": "https://www.drivingitalia.net/forums/forum/33-vendo-compro-scambio.xml/",
       "enabled": true,
       "kind": "forum"
+    },
+    {
+      "id": "mydealz_gpu",
+      "name": "MyDealz.de GPU (Offerte UE)",
+      "url": "https://www.mydealz.de/rss/gruppe/grafikkarten",
+      "enabled": true,
+      "kind": "pepper_rss"
+    },
+    {
+      "id": "mydealz_ram",
+      "name": "MyDealz.de RAM DDR5 (Offerte UE)",
+      "url": "https://www.mydealz.de/rss/gruppe/arbeitsspeicher",
+      "enabled": true,
+      "kind": "pepper_rss"
+    },
+    {
+      "id": "mydealz_ssd",
+      "name": "MyDealz.de SSD NVMe (Offerte UE)",
+      "url": "https://www.mydealz.de/rss/gruppe/ssd",
+      "enabled": true,
+      "kind": "pepper_rss"
+    },
+    {
+      "id": "dealabs_gpu",
+      "name": "Dealabs.com GPU (Offerte UE)",
+      "url": "https://www.dealabs.com/rss/groupe/cartes-graphiques",
+      "enabled": true,
+      "kind": "pepper_rss"
     }
   ],
   "hwupgrade_sources": [
