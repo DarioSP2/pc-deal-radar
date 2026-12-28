@@ -232,10 +232,13 @@
     "email_muse-2a744e3b4dbf",
     "email_muse-eb8ac3db8000",
     "email_muse-c53b3a18249a",
-    "email_muse-16441c03dedc"
+    "email_muse-16441c03dedc",
+    "email_muse-f7b7210f1b52",
+    "email_muse-2435c02cc83d",
+    "email_muse-0d08fa92431c"
   ],
   "telegram_offset": 790181159,
-  "last_run_utc": "2026-12-28T14:40:52.951785+00:00",
+  "last_run_utc": "2026-12-28T14:50:50.948506+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -924,7 +927,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T14:40:48.182010+00:00"
+      "checked_at": "2026-12-28T14:50:45.962070+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -933,7 +936,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T14:40:48.182010+00:00"
+      "checked_at": "2026-12-28T14:50:45.962070+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -942,7 +945,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T14:40:48.182010+00:00"
+      "checked_at": "2026-12-28T14:50:45.962070+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -951,7 +954,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T14:40:49.093558+00:00"
+      "checked_at": "2026-12-28T14:50:47.014134+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -960,7 +963,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T14:40:49.093558+00:00"
+      "checked_at": "2026-12-28T14:50:47.014134+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -969,7 +972,7 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T14:40:49.093577+00:00"
+      "checked_at": "2026-12-28T14:50:47.014153+00:00"
     },
     {
       "source_id": "email_hub",
@@ -978,7 +981,7 @@
       "fetched": 40,
       "matched": 21,
       "message": "16 email da PC-Radar + 3 bozze Muse → 40 voci",
-      "checked_at": "2026-12-28T14:40:49.788063+00:00"
+      "checked_at": "2026-12-28T14:50:47.769964+00:00"
     }
   ],
   "notified_signatures": [
@@ -997,7 +1000,10 @@
     "email_muse|pc gaming fascia alta | amd ryzen 7 7800x3d / nvidia rt|2600",
     "email_muse|pc gaming fascia alta | amd ryzen 7 7800x3d / rtx 5070 |2500",
     "email_muse|pc gaming bianco rtx 5070 ti ryzen 7 7800x3d b850 wifi6|2550",
-    "email_muse|pc gaming | amd ryzen 7 7800x3d / msi geforce rtx 4080 |2200"
+    "email_muse|pc gaming | amd ryzen 7 7800x3d / msi geforce rtx 4080 |2200",
+    "email_muse|vendo pc da gaming fascia alta | intel core i7-14700k /|2000",
+    "email_muse|msi geforce rtx 5070 ti 16g shadow 3x oc – 16 gb gddr7 |850",
+    "email_muse|rtx 5070 ti 16gb white oc edition | n.d. / rtx 5070 ti |1000"
   ],
   "deleted_ids": [
     "tg_justtrackit-c0b61eabf067",
@@ -1021,7 +1027,10 @@
     "email_muse-2a744e3b4dbf": 2600.0,
     "email_muse-eb8ac3db8000": 2500.0,
     "email_muse-c53b3a18249a": 2550.0,
-    "email_muse-16441c03dedc": 2200.0
+    "email_muse-16441c03dedc": 2200.0,
+    "email_muse-f7b7210f1b52": 2000.0,
+    "email_muse-2435c02cc83d": 850.0,
+    "email_muse-0d08fa92431c": 1000.0
   },
   "notified_verdicts": {
     "email_muse-584ab1bea893": "WATCH_5070TI",
@@ -1039,6 +1048,9 @@
     "email_muse-2a744e3b4dbf": "WATCH_5070TI",
     "email_muse-eb8ac3db8000": "WATCH_5070TI",
     "email_muse-c53b3a18249a": "WATCH_5070TI",
-    "email_muse-16441c03dedc": "AFFARONE_4080S"
+    "email_muse-16441c03dedc": "AFFARONE_4080S",
+    "email_muse-f7b7210f1b52": "AFFARONE_4080S",
+    "email_muse-2435c02cc83d": "SUSPECT_SCAM",
+    "email_muse-0d08fa92431c": "SUSPECT_SCAM"
   }
 }

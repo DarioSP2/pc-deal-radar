@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T14:40:56.321170+00:00",
+    "generated_at_utc": "2026-12-28T14:50:52.139464+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -131,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T14:40:48.182010+00:00"
+      "checked_at": "2026-12-28T14:50:45.962070+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -140,7 +140,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T14:40:48.182010+00:00"
+      "checked_at": "2026-12-28T14:50:45.962070+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -149,7 +149,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T14:40:48.182010+00:00"
+      "checked_at": "2026-12-28T14:50:45.962070+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -158,7 +158,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T14:40:49.093558+00:00"
+      "checked_at": "2026-12-28T14:50:47.014134+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -167,7 +167,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T14:40:49.093558+00:00"
+      "checked_at": "2026-12-28T14:50:47.014134+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -176,7 +176,7 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T14:40:49.093577+00:00"
+      "checked_at": "2026-12-28T14:50:47.014153+00:00"
     },
     {
       "source_id": "email_hub",
@@ -185,7 +185,7 @@
       "fetched": 40,
       "matched": 21,
       "message": "16 email da PC-Radar + 3 bozze Muse → 40 voci",
-      "checked_at": "2026-12-28T14:40:49.788063+00:00"
+      "checked_at": "2026-12-28T14:50:47.769964+00:00"
     }
   ],
   "deals": [
