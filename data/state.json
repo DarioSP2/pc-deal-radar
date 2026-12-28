@@ -213,7 +213,8 @@
     "email_muse-7692159e2f2a": "2026-12-28T14:40:52.951785+00:00",
     "email_muse-556f35821888": "2026-12-28T14:40:52.951785+00:00",
     "manual-5f8318ba8c94": "2026-12-28T17:10:53.499458+00:00",
-    "tg_justtrackit-72228665d320": "2026-12-28T18:01:22.126964+00:00"
+    "tg_justtrackit-72228665d320": "2026-12-28T18:01:22.126964+00:00",
+    "email_subito-51ca5c3dc8fc": "2026-12-28T18:20:54.352262+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -238,10 +239,11 @@
     "email_muse-f7b7210f1b52",
     "email_muse-2435c02cc83d",
     "email_muse-0d08fa92431c",
-    "email_ebay-711b4b56fffb"
+    "email_ebay-711b4b56fffb",
+    "email_subito-51ca5c3dc8fc"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-28T18:15:28.308626+00:00",
+  "last_run_utc": "2026-12-28T18:20:54.352262+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -314,7 +316,7 @@
     {
       "id": "lead-maranello-5070ti",
       "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1",
-      "url": "https://www.facebook.com/marketplace/",
+      "url": "https://www.facebook.com/marketplace/item/2066559547358734",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -417,7 +419,7 @@
     {
       "id": "lead-crevalcore-5070ti",
       "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
-      "url": "https://www.facebook.com/marketplace/",
+      "url": "https://www.facebook.com/marketplace/item/1613020753835445",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -478,6 +480,39 @@
       "is_manual": true,
       "status": "archiviato",
       "notes": "Archiviato: esclusa la 4070 Ti Super per puntare solo a RTX 5070 Ti (o 4080 Super affarone). Fatture solo sulle periferiche."
+    },
+    {
+      "id": "email_subito-51ca5c3dc8fc",
+      "title": "PC Villa Guardia — editing RTX 5070TI 64gb RAM DDR5 + Intel Core Ultra 7 265KF + RTX 5070 Ti 16GB + 64GB DDR5 + 512GB SSD",
+      "url": "https://www.subito.it/informatica/pc-gaming-editing-rtx-5070ti-64gb-ram-como-673303079.htm",
+      "source": "Subito.it (via Muse)",
+      "source_id": "email_subito",
+      "category": "pc_5070ti",
+      "verdict": "WATCH_5070TI",
+      "score": 64,
+      "price": 2700.0,
+      "location": "Villa Guardia",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "Intel Core",
+      "ram": "64GB DDR5",
+      "storage": "",
+      "psu": "",
+      "effective_price": 2900.0,
+      "discount_pct": null,
+      "reasons": [
+        "TCO stimato 2900 € (+200 € upgrade X3D) — +485 € sul cap netto 2415 €"
+      ],
+      "warnings": [
+        "CPU non-X3D (Intel Core): +200 € inclusi nel TCO per eventuale upgrade X3D",
+        "Capacità SSD non specificata (-3 pt incertezza)"
+      ],
+      "target_price_hint": "Target trattativa: 2.150 – 2.250 € (lascia margine upgrade X3D)",
+      "published_at": "Mon, 28 Dec 2026 12:18:11 -0600",
+      "first_seen_at": "2026-12-28T18:20:54.376327+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
     }
   ],
   "source_health": [
@@ -488,7 +523,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T18:01:09.557595+00:00"
+      "checked_at": "2026-12-28T18:20:45.231893+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -497,7 +532,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T18:01:09.557595+00:00"
+      "checked_at": "2026-12-28T18:20:45.231893+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -506,7 +541,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T18:01:09.557595+00:00"
+      "checked_at": "2026-12-28T18:20:45.231893+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -515,7 +550,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T18:01:10.691309+00:00"
+      "checked_at": "2026-12-28T18:20:47.046027+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -524,7 +559,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T18:01:10.691309+00:00"
+      "checked_at": "2026-12-28T18:20:47.046027+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -533,16 +568,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T18:01:10.691330+00:00"
+      "checked_at": "2026-12-28T18:20:47.046044+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 40,
-      "matched": 6,
-      "message": "21 email da PC-Radar + 3 bozze Muse → 40 voci",
-      "checked_at": "2026-12-28T18:01:11.388747+00:00"
+      "fetched": 41,
+      "matched": 7,
+      "message": "21 email da PC-Radar + 4 bozze Muse → 41 voci",
+      "checked_at": "2026-12-28T18:20:51.655346+00:00"
     }
   ],
   "notified_signatures": [
@@ -564,7 +599,8 @@
     "email_muse|pc gaming | amd ryzen 7 7800x3d / msi geforce rtx 4080 |2200",
     "email_muse|vendo pc da gaming fascia alta | intel core i7-14700k /|2000",
     "email_muse|msi geforce rtx 5070 ti 16g shadow 3x oc – 16 gb gddr7 |850",
-    "email_muse|rtx 5070 ti 16gb white oc edition | n.d. / rtx 5070 ti |1000"
+    "email_muse|rtx 5070 ti 16gb white oc edition | n.d. / rtx 5070 ti |1000",
+    "email_subito|pc villa guardia — editing rtx 5070ti 64gb ram ddr5 + i|2700"
   ],
   "deleted_ids": [
     "tg_justtrackit-c0b61eabf067",
@@ -612,7 +648,8 @@
     "email_muse-f7b7210f1b52": 2000.0,
     "email_muse-2435c02cc83d": 850.0,
     "email_muse-0d08fa92431c": 1000.0,
-    "email_ebay-711b4b56fffb": 103.66
+    "email_ebay-711b4b56fffb": 103.66,
+    "email_subito-51ca5c3dc8fc": 2700.0
   },
   "notified_verdicts": {
     "email_muse-584ab1bea893": "WATCH_5070TI",
@@ -634,7 +671,8 @@
     "email_muse-f7b7210f1b52": "AFFARONE_4080S",
     "email_muse-2435c02cc83d": "SUSPECT_SCAM",
     "email_muse-0d08fa92431c": "SUSPECT_SCAM",
-    "email_ebay-711b4b56fffb": "HOT_HYBRID"
+    "email_ebay-711b4b56fffb": "HOT_HYBRID",
+    "email_subito-51ca5c3dc8fc": "WATCH_5070TI"
   },
   "archived_ids": []
 }

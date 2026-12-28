@@ -1,10 +1,10 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-28T18:15:28.311564+00:00`
+- **Aggiornato (UTC):** `2026-12-28T18:20:55.008336+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.200 €` PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
-- **Conteggi attivi:** `6` PC completi · `0` GPU/componenti ibridi · `0` HOT 5070 Ti/5080 · `6` trattabili.
+- **Conteggi attivi:** `7` PC completi · `0` GPU/componenti ibridi · `0` HOT 5070 Ti/5080 · `7` trattabili.
 
 ## 1. PC Completi Attivi (ordinati per Score TCO)
 
@@ -16,6 +16,7 @@
 | 4 | 81/100 | `WATCH_5070TI` | 2.650 € | 2.800 € | +385 € | Bologna (BO) | PC Bologna (BO) — Ryzen 7 7800X3D + PNY RTX 5070 Ti OC 16GB + 32GB CL38 + RM850e ATX 3.1 |
 | 5 | 79/100 | `WATCH_5070TI` | 2.700 € | 2.850 € | +435 € | Ferrara (FE) | PC Ferrara (FE) — Ryzen 7 9850X3D + Gigabyte RTX 5070 Ti 16GB + 32GB DDR5 6000 + 1TB NVMe + AIO MSI 360mm |
 | 6 | 71/100 | `WATCH_5070TI` | 2.800 € | 2.950 € | +535 € | Crevalcore (BO) | PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360 |
+| 7 | 64/100 | `WATCH_5070TI` | 2.700 € | 2.900 € | +485 € | Villa Guardia | PC Villa Guardia — editing RTX 5070TI 64gb RAM DDR5 + Intel Core Ultra 7 265KF + RTX 5070 Ti 16GB + 64GB DDR5 + 512GB SSD |
 
 ### 1. PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade
 - **Verdetto / Score:** `WATCH_5070TI` · **84/100** · Stato: `contattato` · Fonte: Subito.it (Manuale)
@@ -32,7 +33,7 @@
 - **Target trattativa radar:** Target trattativa: 2.150 – 2.250 € (lascia margine upgrade X3D)
 - **Avvisi:** CPU non-X3D (Ryzen 7 7700): +200 € inclusi nel TCO per eventuale upgrade X3D
 - **Note:** ASUS TUF Gaming B650-E WiFi, 32GB DDR5, Lexar NM790 2TB PCIe 4.0, Thermalright Royal Knight 120, Enermax Revolution III 850W Gold ATX 3.1, fatture 2025. Contattato il 22/12 a 2.200 €, nessuna risposta. Breve follow-up il 2–3 gennaio a 2.200–2.250 € max (margine upgrade X3D).
-- **Link:** https://www.facebook.com/marketplace/
+- **Link:** https://www.facebook.com/marketplace/item/2066559547358734
 
 ### 3. PC Genova (GE) — Ryzen 7 7800X3D + Palit RTX 5070 Ti GamingPro-S + MSI B650 + 32GB DDR5 6000 + 1TB NVMe
 - **Verdetto / Score:** `WATCH_5070TI` · **81/100** · Stato: `trattativa` · Fonte: Facebook Marketplace (via Bot/Muse)
@@ -68,7 +69,15 @@
 - **Target trattativa radar:** Target trattativa: 2.250 – 2.350 €
 - **Avvisi:** Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe; Capacità RAM da confermare (-5 pt incertezza)
 - **Note:** Miglior hardware del lotto. RAM 6400 CL30 (capacità da confermare!), SSD 1TB Crucial, PSU MSI 850W Gold, preso ad agosto (anno da verificare). Target trattativa a inizio gennaio: 2.400–2.500 €.
-- **Link:** https://www.facebook.com/marketplace/
+- **Link:** https://www.facebook.com/marketplace/item/1613020753835445
+
+### 7. PC Villa Guardia — editing RTX 5070TI 64gb RAM DDR5 + Intel Core Ultra 7 265KF + RTX 5070 Ti 16GB + 64GB DDR5 + 512GB SSD
+- **Verdetto / Score:** `WATCH_5070TI` · **64/100** · Stato: `nuovo` · Fonte: Subito.it (via Muse)
+- **Prezzo:** 2.700 € | **TCO stimato:** 2.900 € | **Zona:** Villa Guardia
+- **Specifiche:** RTX 5070 Ti 16GB · Intel Core · 64GB DDR5
+- **Target trattativa radar:** Target trattativa: 2.150 – 2.250 € (lascia margine upgrade X3D)
+- **Avvisi:** CPU non-X3D (Intel Core): +200 € inclusi nel TCO per eventuale upgrade X3D; Capacità SSD non specificata (-3 pt incertezza)
+- **Link:** https://www.subito.it/informatica/pc-gaming-editing-rtx-5070ti-64gb-ram-como-673303079.htm
 
 ## 2. GPU Singole & Componenti Ibridi Attivi
 
@@ -89,4 +98,4 @@ _Nessuna GPU singola o componente ibrido attivo al momento._
 
 - **DrivingItalia Mercatino Sim-Racing** (`ok`): 3 thread letti (letti=3, match=0)
 - **Telegram @JustTrackIt (Amazon Drop)** (`ok`): 20 post pubblici letti da @JustTrackIt (letti=20, match=2)
-- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 21 email da PC-Radar + 3 bozze Muse → 40 voci (letti=40, match=6)
+- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 21 email da PC-Radar + 4 bozze Muse → 41 voci (letti=41, match=7)
