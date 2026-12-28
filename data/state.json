@@ -120,7 +120,16 @@
     "email_subito-1489b9050787": "2026-12-28T06:15:45.187108+00:00",
     "email_subito-89fd7b3a0361": "2026-12-28T06:15:45.187108+00:00",
     "email_subito-b356fe167f30": "2026-12-28T06:15:45.187108+00:00",
-    "tg_justtrackit-25c07cefd601": "2026-12-28T07:45:48.162249+00:00"
+    "tg_justtrackit-25c07cefd601": "2026-12-28T07:45:48.162249+00:00",
+    "tg_justtrackit-4cfbcc0e81dc": "2026-12-28T08:31:01.808797+00:00",
+    "tg_justtrackit-d9b2befee44a": "2026-12-28T08:31:01.808797+00:00",
+    "email_keepa-0fb940af26b5": "2026-12-28T08:31:01.808797+00:00",
+    "email_keepa-01d00680f651": "2026-12-28T08:31:01.808797+00:00",
+    "email_keepa-bb7a9e5d52f8": "2026-12-28T08:31:01.808797+00:00",
+    "email_keepa-0a93cf3b0028": "2026-12-28T08:31:01.808797+00:00",
+    "email_keepa-839b07463ba1": "2026-12-28T08:31:01.808797+00:00",
+    "email_keepa-c78ee3a3585b": "2026-12-28T08:31:01.808797+00:00",
+    "email_keepa-509df78b136a": "2026-12-28T08:31:01.808797+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -130,7 +139,7 @@
     "tg_justtrackit-c5494ef942b1"
   ],
   "telegram_offset": 790181157,
-  "last_run_utc": "2026-12-28T07:45:48.162249+00:00",
+  "last_run_utc": "2026-12-28T08:31:01.808797+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -359,6 +368,216 @@
       "is_manual": false,
       "status": "nuovo",
       "notes": ""
+    },
+    {
+      "id": "email_keepa-0fb940af26b5",
+      "title": "ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF",
+      "url": "https://dyn-2.keepa.com/r/?domain=8&asin=B0F4359C6F&source=mail&path=USED",
+      "source": "Keepa Amazon (Alert)",
+      "source_id": "email_keepa",
+      "category": "gpu_5070ti",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 45,
+      "price": null,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": null,
+      "discount_pct": null,
+      "reasons": [],
+      "warnings": [
+        "Prezzo non rilevato automaticamente: apri l'annuncio"
+      ],
+      "target_price_hint": "",
+      "published_at": "Mon, 28 Dec 2026 08:16:15 +0000 (UTC)",
+      "first_seen_at": "2026-12-28T08:31:01.825554+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_keepa-01d00680f651",
+      "title": "Interrompi Monitoraggio",
+      "url": "https://dyn-2.keepa.com/user/deleteTracking?asin=B0F4359C6F&token=14dkj3qbquetpk9ad5s6jvjbpepsi9lp&l=it&sig=iekODncvlCSnxNn7z8Zj0Q",
+      "source": "Keepa Amazon (Alert)",
+      "source_id": "email_keepa",
+      "category": "gpu_5070ti",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 45,
+      "price": null,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": null,
+      "discount_pct": null,
+      "reasons": [],
+      "warnings": [
+        "Prezzo non rilevato automaticamente: apri l'annuncio"
+      ],
+      "target_price_hint": "",
+      "published_at": "Mon, 28 Dec 2026 08:16:15 +0000 (UTC)",
+      "first_seen_at": "2026-12-28T08:31:01.826458+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_keepa-bb7a9e5d52f8",
+      "title": "(i prezzi erano attuali quando l'email è stata inviata) Non riceverai altre notifiche per il tipo di prezzo che ha causato questo avviso di prezzo per 7 giorni. È possibile modificare o disattivare il",
+      "url": "https://keepa.com/product/8-B0F4359C6F",
+      "source": "Keepa Amazon (Alert)",
+      "source_id": "email_keepa",
+      "category": "gpu_5070ti",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 45,
+      "price": null,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": null,
+      "discount_pct": null,
+      "reasons": [],
+      "warnings": [
+        "Prezzo non rilevato automaticamente: apri l'annuncio"
+      ],
+      "target_price_hint": "",
+      "published_at": "Mon, 28 Dec 2026 08:16:15 +0000 (UTC)",
+      "first_seen_at": "2026-12-28T08:31:01.826917+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_keepa-0a93cf3b0028",
+      "title": "Aggiorna Monitoraggio",
+      "url": "https://keepa.com/product/8-B0F4359C6F/track",
+      "source": "Keepa Amazon (Alert)",
+      "source_id": "email_keepa",
+      "category": "gpu_5070ti",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 45,
+      "price": null,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": null,
+      "discount_pct": null,
+      "reasons": [],
+      "warnings": [
+        "Prezzo non rilevato automaticamente: apri l'annuncio"
+      ],
+      "target_price_hint": "",
+      "published_at": "Mon, 28 Dec 2026 08:16:15 +0000 (UTC)",
+      "first_seen_at": "2026-12-28T08:31:01.827939+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_keepa-839b07463ba1",
+      "title": "I Tuoi Monitoraggi Prezzi",
+      "url": "https://keepa.com/manage",
+      "source": "Keepa Amazon (Alert)",
+      "source_id": "email_keepa",
+      "category": "gpu_5070ti",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 45,
+      "price": null,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": null,
+      "discount_pct": null,
+      "reasons": [],
+      "warnings": [
+        "Prezzo non rilevato automaticamente: apri l'annuncio"
+      ],
+      "target_price_hint": "",
+      "published_at": "Mon, 28 Dec 2026 08:16:15 +0000 (UTC)",
+      "first_seen_at": "2026-12-28T08:31:01.828219+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_keepa-c78ee3a3585b",
+      "title": "Impostazioni Notifiche",
+      "url": "https://keepa.com/channels",
+      "source": "Keepa Amazon (Alert)",
+      "source_id": "email_keepa",
+      "category": "gpu_5070ti",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 45,
+      "price": null,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": null,
+      "discount_pct": null,
+      "reasons": [],
+      "warnings": [
+        "Prezzo non rilevato automaticamente: apri l'annuncio"
+      ],
+      "target_price_hint": "",
+      "published_at": "Mon, 28 Dec 2026 08:16:15 +0000 (UTC)",
+      "first_seen_at": "2026-12-28T08:31:01.828510+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_keepa-509df78b136a",
+      "title": "✜ Avviso prezzo € 1,249.99: ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF",
+      "url": "https://keepa.com",
+      "source": "Keepa Amazon (Alert)",
+      "source_id": "email_keepa",
+      "category": "gpu_5070ti",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 45,
+      "price": null,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": null,
+      "discount_pct": null,
+      "reasons": [],
+      "warnings": [
+        "Prezzo non rilevato automaticamente: apri l'annuncio"
+      ],
+      "target_price_hint": "",
+      "published_at": "Mon, 28 Dec 2026 08:16:15 +0000 (UTC)",
+      "first_seen_at": "2026-12-28T08:31:01.828789+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
     }
   ],
   "source_health": [
@@ -369,7 +588,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T07:45:44.791477+00:00"
+      "checked_at": "2026-12-28T08:30:57.657286+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -378,7 +597,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T07:45:44.791477+00:00"
+      "checked_at": "2026-12-28T08:30:57.657286+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -387,7 +606,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T07:45:44.791477+00:00"
+      "checked_at": "2026-12-28T08:30:57.657286+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -396,7 +615,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T07:45:45.696626+00:00"
+      "checked_at": "2026-12-28T08:30:59.014421+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -405,7 +624,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T07:45:45.696626+00:00"
+      "checked_at": "2026-12-28T08:30:59.014421+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -414,16 +633,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T07:45:45.696644+00:00"
+      "checked_at": "2026-12-28T08:30:59.014437+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 8,
-      "matched": 3,
-      "message": "7 email da PC-Radar + 1 bozze Muse → 8 voci",
-      "checked_at": "2026-12-28T07:45:46.350056+00:00"
+      "fetched": 15,
+      "matched": 10,
+      "message": "8 email da PC-Radar + 1 bozze Muse → 15 voci",
+      "checked_at": "2026-12-28T08:30:59.903340+00:00"
     }
   ],
   "notified_signatures": [
