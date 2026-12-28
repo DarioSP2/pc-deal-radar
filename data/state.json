@@ -361,7 +361,7 @@
     "dealabs_gpu-266396c9c5f6"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-28T21:01:12.774853+00:00",
+  "last_run_utc": "2026-12-28T21:47:03.889718+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -394,7 +394,7 @@
       "first_seen_at": "2026-12-28T01:48:43.209809+00:00",
       "is_manual": true,
       "status": "trattativa",
-      "notes": "Controfferta Lorenzo 2'400 € (28/12 20:31) su nostra apertura 2'300 € dal 15/01. Ordini Amazon 5–8/05/2025 (7800X3D, STRIX B850-F, FOIFKIN 6 PWM), GPU 5070 Ti 3ª mano eBay con fattura altrui. Controproposta chiusura a metà strada: 2'350 € (conferma 15/01 + ricevute residue prima del ritiro)."
+      "notes": "Su nostra proposta 2'350 € per il 15/01, Lorenzo (28/12 22:44): 'Probabilmente sì, devo organizzarmi, ti faccio sapere max mercoledì 30/12'. Ordini Amazon 5-8/05/2025 (7800X3D, STRIX B850-F, FOIFKIN 6 PWM), GPU 5070 Ti 3a mano eBay con fattura altrui. Appena conferma: chiedere ricevute residue, polistiroli scatola case/GPU e passaggio a Prato Centrale (zero caparre)."
     },
     {
       "id": "lead-bologna-5070ti",
@@ -434,7 +434,7 @@
     {
       "id": "lead-maranello-5070ti",
       "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1",
-      "url": "https://www.facebook.com/marketplace/item/2066559547358734",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -537,7 +537,7 @@
     {
       "id": "lead-crevalcore-5070ti",
       "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
-      "url": "https://www.facebook.com/marketplace/item/1613020753835445",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
