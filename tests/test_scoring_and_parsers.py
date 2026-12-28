@@ -10,7 +10,7 @@ from radar.collectors.hwupgrade import parse_hwupgrade_forum_html
 from radar.collectors.rss_forum import parse_rss_xml
 from radar.collectors.telegram_channel import parse_telegram_channel_html
 from radar.models import EvaluatedDeal, RawListing
-from radar.runner import deduplicate_deals
+from radar.runner import _prune_old_deals, deduplicate_deals
 from radar.scoring import canonicalize_url, evaluate_listing, extract_price
 from radar.telegram_bot import parse_manual_entry_from_text, send_new_deal_alerts, split_pasted_entries
 
@@ -186,14 +186,20 @@ class TestScoringRules(unittest.TestCase):
         # Target dinamico su Maranello (non-X3D) deve stare <= 2.250 €
         self.assertIn("2.250", maranello.target_price_hint)
 
-        # Sconto % su componente ibrido RAM Crucial 313.78 € vs 523 € Idealo = -40%
+        # Sconto % e calibrazione sulle soglie hot_max/watch_max:
+        # 5070 Ti sotto hot_max (1249.99 € <= 1280 €) deve battere nettamente una RAM CL36 sopra hot_max (313.78 € > 260 €)!
         crucial = evaluate_listing(
             self._make("Crucial Pro RAM DDR5 32GB (2x16GB) 6000MHz CL36", "313.78 €"),
             RULES,
         )
-        assert crucial
+        zotac = evaluate_listing(
+            self._make("ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF (Amazon Usato)", "1,249.99 €"),
+            RULES,
+        )
+        assert crucial and zotac
         self.assertEqual(crucial.discount_pct, 40)
-        self.assertGreaterEqual(crucial.score, 82)
+        self.assertGreaterEqual(zotac.score, 82)
+        self.assertGreater(zotac.score, crucial.score + 8)
 
     def test_excluded_gpus_and_junk(self) -> None:
         rejected_cases = [
@@ -433,6 +439,16 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         self.assertEqual(len(deduped_pc), 1)
         self.assertEqual(deduped_pc[0].id, "lead-bo")
         self.assertIn("1156867690443405", deduped_pc[0].url)
+
+        # TTL 24h sui drop Amazon lampo (@JustTrackIt / Keepa): un drop di 3 giorni fa viene rimosso automaticamente!
+        old_amz = EvaluatedDeal(
+            id="tg_justtrackit-old", title="Crucial RAM 32GB", url="https://amzlink.to/old",
+            source="@JustTrackIt", source_id="tg_justtrackit", category="ram_ddr5_32gb", verdict="HOT_HYBRID",
+            score=73, price=313.78, location="Amazon / UE", is_local=False, gpu="—", cpu="", ram="32GB DDR5",
+            storage="", psu="", published_at="2020-01-01T10:00:00+00:00", first_seen_at="2026-12-28T10:00:00+00:00",
+        )
+        kept = _prune_old_deals({"tg_justtrackit-old": old_amz, "lead-bo": pc_man})
+        self.assertEqual([d.id for d in kept], ["lead-bo"])
 
     def test_price_drop_renotification(self) -> None:
         deal = EvaluatedDeal(

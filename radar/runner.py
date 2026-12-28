@@ -5,6 +5,7 @@ import copy
 import json
 import os
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
@@ -77,18 +78,42 @@ def _deal_from_dict(d: dict[str, Any]) -> EvaluatedDeal:
     )
 
 
+FLASH_AMAZON_SOURCES = {"tg_justtrackit", "email_keepa"}
+FLASH_AMAZON_TTL_HOURS = 24
+
+
+def _parse_any_timestamp(raw: str) -> datetime | None:
+    if not raw:
+        return None
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except Exception:
+        pass
+    try:
+        dt = parsedate_to_datetime(raw)
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+
 def _prune_old_deals(deals_by_id: dict[str, EvaluatedDeal], max_age_days: int = 21) -> list[EvaluatedDeal]:
-    cutoff = datetime.now(timezone.utc) - timedelta(days=max_age_days)
+    now = datetime.now(timezone.utc)
+    cutoff_default = now - timedelta(days=max_age_days)
+    cutoff_flash = now - timedelta(hours=FLASH_AMAZON_TTL_HOURS)
     kept: list[EvaluatedDeal] = []
     for deal in deals_by_id.values():
         if deal.is_manual:
             kept.append(deal)
             continue
-        try:
-            ts = datetime.fromisoformat(deal.first_seen_at.replace("Z", "+00:00"))
-            if ts >= cutoff:
+        if deal.source_id in FLASH_AMAZON_SOURCES:
+            # Drop Amazon lampo (@JustTrackIt / Keepa): usa la data di pubblicazione e scade in 24h
+            ts = _parse_any_timestamp(deal.published_at) or _parse_any_timestamp(deal.first_seen_at)
+            if ts is None or ts >= cutoff_flash:
                 kept.append(deal)
-        except Exception:
+            continue
+        ts = _parse_any_timestamp(deal.first_seen_at)
+        if ts is None or ts >= cutoff_default:
             kept.append(deal)
     return kept
 

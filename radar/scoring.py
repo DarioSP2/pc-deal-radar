@@ -581,7 +581,16 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
             }
             base_mkt = market_baselines[category]
             discount_pct = max(0, min(75, round((1.0 - price / base_mkt) * 100)))
-            score = max(55, min(95, round(46 + discount_pct * 1.0)))
+            # Calibrazione sulle soglie reali hot_max/watch_max (watch_max ~70, hot_max ~82, sotto hot_max fino a 95)
+            span_watch = max(1.0, watch_max - hot_max)
+            span_hot = max(1.0, hot_max - scam_below)
+            if price <= hot_max:
+                score = round(82 + min(13.0, ((hot_max - price) / span_hot) * 18.0))
+            else:
+                score = round(70 + max(0.0, ((watch_max - price) / span_watch) * 11.0))
+            if category == "gpu_5080":
+                score += 4
+            score = max(65, min(98, score))
 
             if category == "gpu_5080":
                 verdict = "HOT_5080"
