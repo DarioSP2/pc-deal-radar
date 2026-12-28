@@ -97,10 +97,15 @@ def format_deal_message(deal: EvaluatedDeal, dashboard_url: str = "", price_drop
 
 
 def split_pasted_entries(raw_text: str) -> list[str]:
-    """Splitta un riepilogo multi-annuncio (es. copia-incolla da Meta Muse) in singoli blocchi."""
+    """Splitta un riepilogo multi-annuncio (es. copia-incolla da Meta Muse) SOLO se ci sono >= 2 URL distinti.
+    Evita di spezzare i pallini componenti (• CPU, • GPU, • RAM) di un singolo PC incollato da Subito/FB!"""
     cleaned = raw_text.strip()
     if not cleaned:
         return []
+
+    unique_urls = {canonicalize_url(u) for u in RE_URL.findall(cleaned)}
+    if len(unique_urls) < 2:
+        return [cleaned]
 
     lines = [ln.strip() for ln in cleaned.splitlines() if ln.strip()]
     bullet_lines = [ln for ln in lines if re.match(r"^(?:[-•*]|\d+[\.\)])\s+", ln)]

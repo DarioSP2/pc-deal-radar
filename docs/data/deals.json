@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T01:45:47.277000+00:00",
+    "generated_at_utc": "2026-12-28T01:48:43.212062+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,13 +58,13 @@
       }
     },
     "counts": {
-      "active_total": 8,
+      "active_total": 6,
       "hot_5070ti": 0,
-      "watch_5070ti": 4,
+      "watch_5070ti": 5,
       "affarone_4080s": 0,
       "hybrid": 1,
       "local": 4,
-      "manual": 6,
+      "manual": 4,
       "suspect": 0,
       "archived": 1
     }
@@ -131,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:45:43.392849+00:00"
+      "checked_at": "2026-12-28T01:48:42.436146+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -140,7 +140,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:45:43.392849+00:00"
+      "checked_at": "2026-12-28T01:48:42.436146+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -149,7 +149,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T01:45:43.392849+00:00"
+      "checked_at": "2026-12-28T01:48:42.436146+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -158,7 +158,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:45:44.848119+00:00"
+      "checked_at": "2026-12-28T01:48:42.885082+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -167,7 +167,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T01:45:44.848119+00:00"
+      "checked_at": "2026-12-28T01:48:42.885082+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -176,16 +176,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T01:45:44.848141+00:00"
+      "checked_at": "2026-12-28T01:48:42.885141+00:00"
     },
     {
       "source_id": "email_hub",
-      "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
-      "status": "ok",
-      "fetched": 3,
-      "matched": 2,
-      "message": "2 email da PC-Radar + 1 bozze Muse → 3 voci",
-      "checked_at": "2026-12-28T01:45:45.686229+00:00"
+      "name": "Hub Email IMAP",
+      "status": "skipped",
+      "fetched": 0,
+      "matched": 0,
+      "message": "Saltato (--no-email)",
+      "checked_at": ""
     }
   ],
   "deals": [
@@ -318,6 +318,36 @@
       "notes": "Fatture 2025. Contattato il 22/12 con offerta a 2.200 €, nessuna risposta. Breve follow-up il 2–3 gennaio a 2.200–2.250 € max (il 7700 non è X3D, serve margine per futuro upgrade CPU)."
     },
     {
+      "id": "lead-prato-5070ti",
+      "title": "PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade",
+      "url": "https://www.subito.it/informatica/pc-gaming-high-end-5070-ti-prato-659940202.htm",
+      "source": "Subito.it (Manuale)",
+      "source_id": "manual",
+      "category": "pc_5070ti",
+      "verdict": "WATCH_5070TI",
+      "score": 85,
+      "price": 2600.0,
+      "location": "Prato (PO)",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "Ryzen 7 7800X3D",
+      "ram": "32GB DDR5 6000",
+      "storage": "2TB NVMe PCIe 5.0",
+      "psu": "850W",
+      "reasons": [
+        "PC RTX 5070 Ti trattabile (2600 €, margine -200 €)",
+        "CPU ideale VR/sim: Ryzen 7 7800X3D",
+        "Storage adeguato (2TB NVMe PCIe 5.0)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Trattativa target: 2.300 – 2.415 €",
+      "published_at": "2026-12-28T02:45:00+01:00",
+      "first_seen_at": "2026-12-28T01:48:43.209809+00:00",
+      "is_manual": true,
+      "status": "nuovo",
+      "notes": "Componentistica eccellente: ASUS ROG STRIX B850-F ATX, 2TB Kingston FURY Renegade PCIe 4.0, MSI MPG A850G 850W Gold ATX 3.0, AIO Thermalright 360 LCD, scatole originali, prova dal vivo OK. ~55 min da Bologna: verificare presenza fatture, target trattativa 2.350–2.450 €."
+    },
+    {
       "id": "tg_justtrackit-8c010e6d3c28",
       "title": "Crucial Pro RAM DDR5 32GB Kit (2x16GB) 6000MHz CL36, Overclocking Gaming, Intel XMP 3.0 / AMD EXPO, Memoria PC, Nero - CP2K16G60C36U5B",
       "url": "https://amzlink.to/az0sSirXZ2jYP",
@@ -344,92 +374,6 @@
       "is_manual": false,
       "status": "nuovo",
       "notes": ""
-    },
-    {
-      "id": "manual-c4733cbca51b",
-      "title": "SSD: Kingston FURY Renegade PCIe 4.0 NVMe M.2 – 2 TB",
-      "url": "https://www.facebook.com/marketplace/",
-      "source": "Facebook Marketplace (via Bot/Muse)",
-      "source_id": "manual",
-      "category": "ssd_2tb_pcie4",
-      "verdict": "CHECK_NO_PRICE",
-      "score": 49,
-      "price": null,
-      "location": "Italia / UE",
-      "is_local": false,
-      "gpu": "—",
-      "cpu": "",
-      "ram": "",
-      "storage": "2TB NVMe",
-      "psu": "",
-      "reasons": [
-        "Storage adeguato (2TB NVMe)"
-      ],
-      "warnings": [
-        "Prezzo non rilevato automaticamente: apri l'annuncio"
-      ],
-      "target_price_hint": "",
-      "published_at": "2026-12-28T01:45:42.989352+00:00",
-      "first_seen_at": "2026-12-28T01:45:47.275309+00:00",
-      "is_manual": true,
-      "status": "nuovo",
-      "notes": "Aggiunto da Telegram"
-    },
-    {
-      "id": "manual-e6c392ee6fd4",
-      "title": "RAM: Corsair Vengeance RGB DDR5 – 32 GB (2×16 GB) – 6000 MHz",
-      "url": "https://www.facebook.com/marketplace/",
-      "source": "Facebook Marketplace (via Bot/Muse)",
-      "source_id": "manual",
-      "category": "ram_ddr5_32gb",
-      "verdict": "CHECK_NO_PRICE",
-      "score": 48,
-      "price": null,
-      "location": "Italia / UE",
-      "is_local": false,
-      "gpu": "—",
-      "cpu": "",
-      "ram": "32GB DDR5 6000",
-      "storage": "",
-      "psu": "",
-      "reasons": [],
-      "warnings": [
-        "Prezzo non rilevato automaticamente: apri l'annuncio"
-      ],
-      "target_price_hint": "",
-      "published_at": "2026-12-28T01:45:42.987658+00:00",
-      "first_seen_at": "2026-12-28T01:45:47.273822+00:00",
-      "is_manual": true,
-      "status": "nuovo",
-      "notes": "Aggiunto da Telegram"
-    },
-    {
-      "id": "manual-47ebb5820fd3",
-      "title": "GPU: MSI GeForce RTX 5070 Ti Shadow 3X OC",
-      "url": "https://www.facebook.com/marketplace/",
-      "source": "Facebook Marketplace (via Bot/Muse)",
-      "source_id": "manual",
-      "category": "gpu_5070ti",
-      "verdict": "CHECK_NO_PRICE",
-      "score": 45,
-      "price": null,
-      "location": "Italia / UE",
-      "is_local": false,
-      "gpu": "RTX 5070 Ti 16GB",
-      "cpu": "",
-      "ram": "",
-      "storage": "",
-      "psu": "",
-      "reasons": [],
-      "warnings": [
-        "Prezzo non rilevato automaticamente: apri l'annuncio"
-      ],
-      "target_price_hint": "",
-      "published_at": "2026-12-28T01:45:42.987345+00:00",
-      "first_seen_at": "2026-12-28T01:45:47.273550+00:00",
-      "is_manual": true,
-      "status": "nuovo",
-      "notes": "Aggiunto da Telegram"
     },
     {
       "id": "lead-bologna-4070tis-arch",

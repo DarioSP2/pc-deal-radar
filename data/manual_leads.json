@@ -24,6 +24,18 @@
     "added_at": "2026-12-27T11:50:00+01:00"
   },
   {
+    "id": "lead-prato-5070ti",
+    "title": "PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade",
+    "source": "Subito.it (Manuale)",
+    "url": "https://www.subito.it/informatica/pc-gaming-high-end-5070-ti-prato-659940202.htm",
+    "price": 2600,
+    "location": "Prato (PO)",
+    "status": "nuovo",
+    "notes": "Componentistica eccellente: ASUS ROG STRIX B850-F ATX, 2TB Kingston FURY Renegade PCIe 4.0, MSI MPG A850G 850W Gold ATX 3.0, AIO Thermalright 360 LCD, scatole originali, prova dal vivo OK. ~55 min da Bologna: verificare presenza fatture, target trattativa 2.350–2.450 €.",
+    "raw_text": "Ryzen 7 7800X3D, ASUS ROG STRIX B850-F GAMING WIFI, MSI GeForce RTX 5070 Ti Shadow 3X OC 16GB, Corsair Vengeance RGB DDR5 32 GB (2x16 GB) 6000 MHz, Thermalright FW PRO 360 AIO, MSI MPG A850G PCIE5 850W Gold ATX 3.0, Kingston FURY Renegade PCIe 4.0 NVMe M.2 2 TB, Prato 2600 euro",
+    "added_at": "2026-12-28T02:45:00+01:00"
+  },
+  {
     "id": "lead-maranello-5070ti",
     "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 2TB SSD",
     "source": "Facebook Marketplace (Manuale)",
@@ -46,101 +58,5 @@
     "notes": "Archiviato: esclusa la 4070 Ti Super per puntare solo a RTX 5070 Ti (o 4080 Super affarone). Fatture solo sulle periferiche.",
     "raw_text": "Ryzen 7 7800X3D, MSI RTX 4070 Ti Super 16 GB, 32 GB DDR5-6000 CL30, Samsung 980 PRO 1 TB, Bologna 2299 euro",
     "added_at": "2026-12-27T11:50:00+01:00"
-  },
-  {
-    "id": "manual-2617125aefb3",
-    "title": "PC GAMING HIGH-END RITIRO A MANO",
-    "source": "Subito.it (via Bot)",
-    "url": "https://www.subito.it/informatica/pc-gaming-high-end-5070-ti-prato-659940202.htm",
-    "price": null,
-    "location": "",
-    "status": "nuovo",
-    "notes": "Aggiunto da Telegram",
-    "raw_text": "https://www.subito.it/informatica/pc-gaming-high-end-5070-ti-prato-659940202.htm\nPC GAMING HIGH-END RITIRO A MANO\nVendo il mio PC da gaming per trasferimento.\nIl PC ha meno di un anno di utilizzo, è stato assemblato con componenti di fascia alta e viene venduto completo di tutte le scatole e confezioni originali dei componenti.\nConfigurazione ideale per gaming ad alte prestazioni, anche in 4K, con ottime prestazioni sia nei giochi competitivi sia nei titoli AAA.\n🔧 COMPONENTI",
-    "added_at": "2026-12-28T01:45:42.984124+00:00"
-  },
-  {
-    "id": "manual-d27a296fae3f",
-    "title": "CPU: AMD Ryzen 7 7800X3D – 3D V-Cache",
-    "source": "Facebook Marketplace (via Bot/Muse)",
-    "url": "https://www.facebook.com/marketplace/",
-    "price": null,
-    "location": "",
-    "status": "nuovo",
-    "notes": "Aggiunto da Telegram",
-    "raw_text": "CPU: AMD Ryzen 7 7800X3D – 3D V-Cache",
-    "added_at": "2026-12-28T01:45:42.986655+00:00"
-  },
-  {
-    "id": "manual-3f162d863448",
-    "title": "Scheda madre: ASUS ROG STRIX B850-F GAMING WIFI",
-    "source": "Facebook Marketplace (via Bot/Muse)",
-    "url": "https://www.facebook.com/marketplace/",
-    "price": null,
-    "location": "",
-    "status": "nuovo",
-    "notes": "Aggiunto da Telegram",
-    "raw_text": "Scheda madre: ASUS ROG STRIX B850-F GAMING WIFI",
-    "added_at": "2026-12-28T01:45:42.987029+00:00"
-  },
-  {
-    "id": "manual-47ebb5820fd3",
-    "title": "GPU: MSI GeForce RTX 5070 Ti Shadow 3X OC",
-    "source": "Facebook Marketplace (via Bot/Muse)",
-    "url": "https://www.facebook.com/marketplace/",
-    "price": null,
-    "location": "",
-    "status": "nuovo",
-    "notes": "Aggiunto da Telegram",
-    "raw_text": "GPU: MSI GeForce RTX 5070 Ti Shadow 3X OC",
-    "added_at": "2026-12-28T01:45:42.987345+00:00"
-  },
-  {
-    "id": "manual-e6c392ee6fd4",
-    "title": "RAM: Corsair Vengeance RGB DDR5 – 32 GB (2×16 GB) – 6000 MHz",
-    "source": "Facebook Marketplace (via Bot/Muse)",
-    "url": "https://www.facebook.com/marketplace/",
-    "price": null,
-    "location": "",
-    "status": "nuovo",
-    "notes": "Aggiunto da Telegram",
-    "raw_text": "RAM: Corsair Vengeance RGB DDR5 – 32 GB (2×16 GB) – 6000 MHz",
-    "added_at": "2026-12-28T01:45:42.987658+00:00"
-  },
-  {
-    "id": "manual-e2dc107409e7",
-    "title": "Dissipatore: Thermalright FW PRO 360 Black ARGB – AIO 360 mm con display LCD IPS",
-    "source": "Facebook Marketplace (via Bot/Muse)",
-    "url": "https://www.facebook.com/marketplace/",
-    "price": null,
-    "location": "",
-    "status": "nuovo",
-    "notes": "Aggiunto da Telegram",
-    "raw_text": "Dissipatore: Thermalright FW PRO 360 Black ARGB – AIO 360 mm con display LCD IPS",
-    "added_at": "2026-12-28T01:45:42.988221+00:00"
-  },
-  {
-    "id": "manual-1ed28a61932b",
-    "title": "Alimentatore: MSI MPG A850G PCIE5 – 850W – 80 Plus Gold – ATX 3.0",
-    "source": "Facebook Marketplace (via Bot/Muse)",
-    "url": "https://www.facebook.com/marketplace/",
-    "price": null,
-    "location": "",
-    "status": "nuovo",
-    "notes": "Aggiunto da Telegram",
-    "raw_text": "Alimentatore: MSI MPG A850G PCIE5 – 850W – 80 Plus Gold – ATX 3.0",
-    "added_at": "2026-12-28T01:45:42.988784+00:00"
-  },
-  {
-    "id": "manual-c4733cbca51b",
-    "title": "SSD: Kingston FURY Renegade PCIe 4.0 NVMe M.2 – 2 TB",
-    "source": "Facebook Marketplace (via Bot/Muse)",
-    "url": "https://www.facebook.com/marketplace/",
-    "price": null,
-    "location": "",
-    "status": "nuovo",
-    "notes": "Aggiunto da Telegram",
-    "raw_text": "SSD: Kingston FURY Renegade PCIe 4.0 NVMe M.2 – 2 TB\n📦 CONDIZIONI\nPC in ottime condizioni e perfettamente funzionante.\nSono disponibili le confezioni/scatole originali dei componenti.\nNON sono inclusi tastiera e mouse.\n📍 RITIRO\nNON SPEDISCO.\nSolo ritiro di persona, con possibilità di provare e verificare il corretto funzionamento del PC prima dell’acquisto.\nVendo esclusivamente per necessità di trasferimento.",
-    "added_at": "2026-12-28T01:45:42.989352+00:00"
   }
 ]

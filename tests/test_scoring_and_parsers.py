@@ -329,6 +329,21 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         self.assertEqual(lead1["price"], 2400.0)
         self.assertIn("Facebook Marketplace", lead1["source"])
 
+        # Singolo PC incollato da Subito con pallini • per i componenti -> NON deve essere spezzato!
+        single_pc_paste = (
+            "https://www.subito.it/informatica/pc-gaming-high-end-5070-ti-prato-659940202.htm\n"
+            "PC GAMING HIGH-END 2.600 €\n"
+            "• CPU: AMD Ryzen 7 7800X3D\n"
+            "• GPU: MSI GeForce RTX 5070 Ti Shadow 3X OC\n"
+            "• RAM: 32 GB DDR5 6000\n"
+            "• SSD: Kingston FURY Renegade 2 TB"
+        )
+        single_blocks = split_pasted_entries(single_pc_paste)
+        self.assertEqual(len(single_blocks), 1)
+        lead_s = parse_manual_entry_from_text(single_blocks[0])
+        self.assertEqual(lead_s["price"], 2600.0)
+        self.assertIn("Subito.it", lead_s["source"])
+
     def test_hwupgrade_parser_skips_sticky(self) -> None:
         sample = """
         <tbody id="threadbits_forum_44">
