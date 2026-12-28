@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T11:45:47.639550+00:00",
+    "generated_at_utc": "2026-12-28T12:45:54.812402+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,11 +58,11 @@
       }
     },
     "counts": {
-      "active_total": 5,
+      "active_total": 10,
       "hot_5070ti": 1,
       "watch_5070ti": 4,
       "affarone_4080s": 0,
-      "hybrid": 0,
+      "hybrid": 3,
       "local": 4,
       "manual": 4,
       "suspect": 0,
@@ -96,30 +96,30 @@
         "url": ""
       },
       "ssd_2tb_pcie4": {
-        "price": 288,
-        "is_live": false,
-        "title": "Stima mercato dic 2026",
-        "url": ""
+        "price": 103.66,
+        "is_live": true,
+        "title": "Lexar NM790 2TB 2280 SSD NVM NVME Come…",
+        "url": "https://www.ebay.it/itm/960356891880?mkevt=1&plmtId=1100001&mesgId=8604729843702962499&mkpid=0&emsid=enull.m164380.l178264&mkcid=7&ch=osgood&euid&bu=45277767522&trkId=a2494aba-1645-3cd0-a9ec-6e65d2f28685&cnvId=375debb5-2944-4697-a3db-a4f8bb676c5d&cnvCtxId=02e3ce37-f254-47c0-ae0d-55af87f80a63&osub=-1%7E1&crd=20261228053432&segname&recoId=960356891880&recoPos=1"
       }
     },
     "scenarios": [
       {
         "name": "Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti",
-        "total": 2403.99,
+        "total": 2219.65,
         "under_cap": true,
-        "delta_vs_pcpp": 1060.09
+        "delta_vs_pcpp": 1244.43
       },
       {
         "name": "Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti",
-        "total": 2724.99,
+        "total": 2540.65,
         "under_cap": false,
-        "delta_vs_pcpp": 739.09
+        "delta_vs_pcpp": 923.43
       },
       {
         "name": "Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone)",
-        "total": 2525,
-        "under_cap": false,
-        "delta_vs_pcpp": 939.08
+        "total": 2340.66,
+        "under_cap": true,
+        "delta_vs_pcpp": 1123.42
       }
     ]
   },
@@ -131,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T11:45:44.683047+00:00"
+      "checked_at": "2026-12-28T12:45:48.989068+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -140,7 +140,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T11:45:44.683047+00:00"
+      "checked_at": "2026-12-28T12:45:48.989068+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -149,7 +149,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T11:45:44.683047+00:00"
+      "checked_at": "2026-12-28T12:45:48.989068+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -158,7 +158,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T11:45:46.036863+00:00"
+      "checked_at": "2026-12-28T12:45:50.389376+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -167,7 +167,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T11:45:46.036863+00:00"
+      "checked_at": "2026-12-28T12:45:50.389376+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -176,16 +176,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T11:45:46.036881+00:00"
+      "checked_at": "2026-12-28T12:45:50.389396+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 5,
-      "matched": 4,
-      "message": "8 email da PC-Radar + 2 bozze Muse → 5 voci",
-      "checked_at": "2026-12-28T11:45:46.988328+00:00"
+      "fetched": 54,
+      "matched": 17,
+      "message": "15 email da PC-Radar + 2 bozze Muse → 54 voci",
+      "checked_at": "2026-12-28T12:45:51.315389+00:00"
     }
   ],
   "deals": [
@@ -356,6 +356,163 @@
       "is_manual": true,
       "status": "trattativa",
       "notes": "Miglior hardware del lotto. RAM 6400 CL30 (capacità da confermare!), SSD 1TB Crucial, PSU MSI 850W Gold, preso ad agosto (anno da verificare). Target trattativa a inizio gennaio: 2.400–2.500 €."
+    },
+    {
+      "id": "email_ebay-d36ad2c92756",
+      "title": "Lexar NM790 2TB 2280 SSD NVM NVME Come…",
+      "url": "https://www.ebay.it/itm/960356891880?mkevt=1&plmtId=1100001&mesgId=8604729843702962499&mkpid=0&emsid=enull.m164380.l178264&mkcid=7&ch=osgood&euid&bu=45277767522&trkId=a2494aba-1645-3cd0-a9ec-6e65d2f28685&cnvId=375debb5-2944-4697-a3db-a4f8bb676c5d&cnvCtxId=02e3ce37-f254-47c0-ae0d-55af87f80a63&osub=-1%7E1&crd=20261228053432&segname&recoId=960356891880&recoPos=1",
+      "source": "eBay UE (Alert)",
+      "source_id": "email_ebay",
+      "category": "ssd_2tb_pcie4",
+      "verdict": "HOT_HYBRID",
+      "score": 95,
+      "price": 103.66,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "—",
+      "cpu": "",
+      "ram": "",
+      "storage": "2TB NVMe",
+      "psu": "",
+      "effective_price": 103.66,
+      "discount_pct": 64,
+      "reasons": [
+        "SSD 2TB NVMe PCIe 4.0 (-64% vs 288 € su Idealo) (104 €)",
+        "Storage pronto (2TB NVMe)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Target ibrido: ≤ 190 €",
+      "published_at": "Mon, 28 Dec 2026 05:34:32 -0700",
+      "first_seen_at": "2026-12-28T12:45:53.328670+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_ebay-194ce538fbcf",
+      "title": "SSD Lexar NM790 512 GB M.2 N...",
+      "url": "https://www.ebay.it/itm/800938339474?_trkparms=itmf%3D1%26aid%3D1110006%26rkt%3D8%26algo%3DHOMESPLICE.SIM%26mech%3D3%26algv%3DDefaultOrganicWebWithV11WebTrimmedV3VisualRankerWithKnnV3AndUltBRecall%26pmt%3D0%26amclksrc%3DITM%26sd%3D960356891880%26sid%3DAQAMAAAAEHhy6fDgU1puejGT5ylhiXk%3D%26itm%3D800938339474%26noa%3D1%26brand%3DLexar%26asc%3D20251106135231%26ao%3D1%26rk%3D1%26pid%3D102961%26b%3D1%26mehot%3Dnone%26lsid%3D101%26meid%3Da954cbdc434e46db894feca0a817ca4f%26pg%3D&_trksid=pnull.c102961.m5053&mkevt=1&plmtId=1100001&mesgId=8604729843702962499&mkpid=0&emsid=enull.m164382.l178273&mkcid=7&ch=osgood&euid&bu=45277767522&trkId=a2494aba-1645-3cd0-a9ec-6e65d2f28685&cnvId=375debb5-2944-4697-a3db-a4f8bb676c5d&cnvCtxId=02e3ce37-f254-47c0-ae0d-55af87f80a63&osub=-1%7E1&crd=20261228053432&segname&recoId=800938339474&recoPos=2",
+      "source": "eBay UE (Alert)",
+      "source_id": "email_ebay",
+      "category": "ssd_2tb_pcie4",
+      "verdict": "HOT_HYBRID",
+      "score": 89,
+      "price": 143.99,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "—",
+      "cpu": "",
+      "ram": "",
+      "storage": "2TB NVMe",
+      "psu": "",
+      "effective_price": 143.99,
+      "discount_pct": 50,
+      "reasons": [
+        "SSD 2TB NVMe PCIe 4.0 (-50% vs 288 € su Idealo) (144 €)",
+        "Storage pronto (2TB NVMe)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Target ibrido: ≤ 190 €",
+      "published_at": "Mon, 28 Dec 2026 05:34:32 -0700",
+      "first_seen_at": "2026-12-28T12:45:53.331359+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_ebay-8bc7587a06ed",
+      "title": "Lexar EQ790 1TB SSD M 2 2280...",
+      "url": "https://www.ebay.it/itm/389953205562?_trkparms=itmf%3D1%26aid%3D1110006%26rkt%3D8%26mech%3D3%26algv%3DDefaultOrganicWebWithV11WebTrimmedV3VisualRankerWithKnnV3AndUltBRecall%26pmt%3D1%26amclksrc%3DITM%26sd%3D960356891880%26sid%3DAQAMAAAAELghV8Zp0EQ%2Fc9mMcTILazM%3D%26itm%3D389953205562%26noa%3D1%26plcampt%3D0%3A164972195014%26algo%3DHOMESPLICE.SIM%26brand%3DLexar%26asc%3D20251106135231%26ao%3D1%26rk%3D6%26pid%3D102961%26b%3D1%26mehot%3Dnone%26lsid%3D101%26meid%3Da954cbdc434e46db894feca0a817ca4f%26pg%3D&_trksid=pnull.c102961.m5053&mkevt=1&plmtId=1100001&mesgId=8604729843702962499&mkpid=0&emsid=enull.m164382.l178273&mkcid=7&ch=osgood&euid&bu=45277767522&trkId=a2494aba-1645-3cd0-a9ec-6e65d2f28685&cnvId=375debb5-2944-4697-a3db-a4f8bb676c5d&cnvCtxId=02e3ce37-f254-47c0-ae0d-55af87f80a63&osub=-1%7E1&crd=20261228053432&segname&recoId=389953205562&recoPos=5",
+      "source": "eBay UE (Alert)",
+      "source_id": "email_ebay",
+      "category": "ssd_2tb_pcie4",
+      "verdict": "HOT_HYBRID",
+      "score": 78,
+      "price": 199.1,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "—",
+      "cpu": "",
+      "ram": "",
+      "storage": "2TB NVMe",
+      "psu": "",
+      "effective_price": 199.1,
+      "discount_pct": 31,
+      "reasons": [
+        "SSD 2TB NVMe PCIe 4.0 (-31% vs 288 € su Idealo) (199 €)",
+        "Storage pronto (2TB NVMe)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Target ibrido: ≤ 190 €",
+      "published_at": "Mon, 28 Dec 2026 05:34:32 -0700",
+      "first_seen_at": "2026-12-28T12:45:53.334551+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_subito-27be6129aae1",
+      "title": "Vai all'annuncio",
+      "url": "https://www.subito.it/vi/659940202.htm",
+      "source": "Subito.it (Alert)",
+      "source_id": "email_subito",
+      "category": "pc_5070ti",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 37,
+      "price": null,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": null,
+      "discount_pct": null,
+      "reasons": [],
+      "warnings": [
+        "Prezzo non rilevato automaticamente: apri l'annuncio",
+        "Capacità SSD non specificata (-3 pt incertezza)",
+        "Capacità RAM da confermare (-5 pt incertezza)"
+      ],
+      "target_price_hint": "",
+      "published_at": "Mon, 28 Dec 2026 12:33:40 +0000 (UTC)",
+      "first_seen_at": "2026-12-28T12:45:53.324257+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "email_subito-41ab6e5377a8",
+      "title": "Scopri di più",
+      "url": "https://assistenza.subito.it/hc/it/articles/360001165525-Phishing",
+      "source": "Subito.it (Alert)",
+      "source_id": "email_subito",
+      "category": "pc_5070ti",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 37,
+      "price": null,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": null,
+      "discount_pct": null,
+      "reasons": [],
+      "warnings": [
+        "Prezzo non rilevato automaticamente: apri l'annuncio",
+        "Capacità SSD non specificata (-3 pt incertezza)",
+        "Capacità RAM da confermare (-5 pt incertezza)"
+      ],
+      "target_price_hint": "",
+      "published_at": "Mon, 28 Dec 2026 12:33:40 +0000 (UTC)",
+      "first_seen_at": "2026-12-28T12:45:53.324708+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
     },
     {
       "id": "lead-bologna-4070tis-arch",
