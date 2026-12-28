@@ -1,6 +1,6 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-28T15:01:11.770240+00:00`
+- **Aggiornato (UTC):** `2026-12-28T15:20:48.564749+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.200 €` PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
@@ -35,11 +35,12 @@
 - **Link:** https://www.facebook.com/marketplace/item/2066559547358734
 
 ### 3. Pc gaming fascia alta | AMD Ryzen 7 7800X3D / NVIDIA RTX 5070 Ti 16GB / 32GB DDR5 / SSD 1TB / n.d. | 2600 € | Genova (GE)
-- **Verdetto / Score:** `WATCH_5070TI` · **81/100** · Stato: `nuovo` · Fonte: Meta Muse (Marketplace)
+- **Verdetto / Score:** `WATCH_5070TI` · **81/100** · Stato: `trattativa` · Fonte: Meta Muse (Marketplace)
 - **Prezzo:** 2.600 € | **TCO stimato:** 2.750 € | **Zona:** Genova
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 7800X3D · 32GB DDR5 · 1TB NVMe
 - **Target trattativa radar:** Target trattativa: 2.215 – 2.315 €
 - **Avvisi:** Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe
+- **Note:** trattativa — Titano V7 (25/06/2025), MSI B650 Gaming Plus WiFi, Palit 5070 Ti GamingPro-S, 1TB, no scatola PSU, sigillo vetro. Attesa modello PSU, target 2'200 – 2'250 € (max 2'300 €).
 - **Link:** https://www.facebook.com/marketplace/item/1345723434325687
 
 ### 4. PC Bologna — Ryzen 7 7800X3D + PNY RTX 5070 Ti OC 16GB + 32GB CL38 + RM850e ATX 3.1
@@ -91,4 +92,4 @@
 
 - **DrivingItalia Mercatino Sim-Racing** (`ok`): 3 thread letti (letti=3, match=0)
 - **Telegram @JustTrackIt (Amazon Drop)** (`ok`): 20 post pubblici letti da @JustTrackIt (letti=20, match=2)
-- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 16 email da PC-Radar + 3 bozze Muse → 40 voci (letti=40, match=9)
+- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 21 email da PC-Radar + 3 bozze Muse → 40 voci (letti=40, match=9)

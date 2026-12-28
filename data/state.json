@@ -237,8 +237,8 @@
     "email_muse-2435c02cc83d",
     "email_muse-0d08fa92431c"
   ],
-  "telegram_offset": 790181160,
-  "last_run_utc": "2026-12-28T15:01:11.744367+00:00",
+  "telegram_offset": 790181162,
+  "last_run_utc": "2026-12-28T15:20:48.528001+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -534,8 +534,8 @@
       "published_at": "Mon, 28 Dec 2026 06:38:23 -0800",
       "first_seen_at": "2026-12-28T14:40:52.997940+00:00",
       "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
+      "status": "trattativa",
+      "notes": "trattativa — Titano V7 (25/06/2025), MSI B650 Gaming Plus WiFi, Palit 5070 Ti GamingPro-S, 1TB, no scatola PSU, sigillo vetro. Attesa modello PSU, target 2'200 – 2'250 € (max 2'300 €)."
     }
   ],
   "source_health": [
@@ -546,7 +546,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T15:01:06.716317+00:00"
+      "checked_at": "2026-12-28T15:20:43.706094+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -555,7 +555,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T15:01:06.716317+00:00"
+      "checked_at": "2026-12-28T15:20:43.706094+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -564,7 +564,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T15:01:06.716317+00:00"
+      "checked_at": "2026-12-28T15:20:43.706094+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -573,7 +573,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T15:01:07.827791+00:00"
+      "checked_at": "2026-12-28T15:20:44.583174+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -582,7 +582,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T15:01:07.827791+00:00"
+      "checked_at": "2026-12-28T15:20:44.583174+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -591,7 +591,7 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T15:01:07.827811+00:00"
+      "checked_at": "2026-12-28T15:20:44.583193+00:00"
     },
     {
       "source_id": "email_hub",
@@ -599,8 +599,8 @@
       "status": "ok",
       "fetched": 40,
       "matched": 9,
-      "message": "16 email da PC-Radar + 3 bozze Muse → 40 voci",
-      "checked_at": "2026-12-28T15:01:08.692149+00:00"
+      "message": "21 email da PC-Radar + 3 bozze Muse → 40 voci",
+      "checked_at": "2026-12-28T15:20:45.335906+00:00"
     }
   ],
   "notified_signatures": [
@@ -640,8 +640,12 @@
     "email_muse-2435c02cc83d",
     "email_muse-0d08fa92431c"
   ],
-  "deal_notes": {},
-  "deal_statuses": {},
+  "deal_notes": {
+    "email_muse-2a744e3b4dbf": "trattativa — Titano V7 (25/06/2025), MSI B650 Gaming Plus WiFi, Palit 5070 Ti GamingPro-S, 1TB, no scatola PSU, sigillo vetro. Attesa modello PSU, target 2'200 – 2'250 € (max 2'300 €)."
+  },
+  "deal_statuses": {
+    "email_muse-2a744e3b4dbf": "trattativa"
+  },
   "notified_prices": {
     "email_muse-584ab1bea893": 2650.0,
     "tg_justtrackit-8c010e6d3c28": 313.78,
