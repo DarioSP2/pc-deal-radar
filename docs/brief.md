@@ -1,10 +1,10 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-28T22:10:15.818968+00:00`
+- **Aggiornato (UTC):** `2026-12-28T22:20:54.016277+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.200 €` PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
-- **Conteggi attivi:** `6` PC completi · `1` GPU/componenti ibridi · `0` HOT 5070 Ti/5080 · `6` trattabili.
+- **Conteggi attivi:** `6` PC completi · `0` GPU/componenti ibridi · `0` HOT 5070 Ti/5080 · `6` trattabili.
 
 ## 1. PC Completi Attivi (ordinati per Score TCO)
 
@@ -22,7 +22,7 @@
 - **Prezzo:** 2.600 € | **TCO stimato:** 2.600 € | **Zona:** Prato (PO)
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 7800X3D · 32GB DDR5 6000 · 2TB NVMe · 850W
 - **Target trattativa radar:** Target trattativa: 2.315 – 2.415 €
-- **Note:** Su nostra proposta 2'350 € per il 15/01, Lorenzo (28/12 22:44): 'Probabilmente sì, devo organizzarmi, ti faccio sapere max mercoledì 30/12'. Ordini Amazon 5-8/05/2025 (7800X3D, STRIX B850-F, FOIFKIN 6 PWM), GPU 5070 Ti 3a mano eBay con fattura altrui. Appena conferma: chiedere ricevute residue, polistiroli scatola case/GPU e passaggio a Prato Centrale (zero caparre).
+- **Note:** Su proposta 2'350 € per il 15/01, venditore (28/12): risposta attesa entro mercoledì 30/12. Ordini Amazon 5-8/05/2025 (7800X3D, STRIX B850-F, FOIFKIN 6 PWM), GPU 5070 Ti 3ª mano eBay con fattura altrui. Appena conferma: chiedere ricevute residue, polistiroli scatola case/GPU e ritiro con prova (zero caparre).
 - **Link:** https://www.subito.it/informatica/pc-gaming-high-end-5070-ti-prato-659940202.htm
 
 ### 2. PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1
@@ -72,16 +72,14 @@
 
 ## 2. GPU Singole & Componenti Ibridi Attivi
 
-| Score | Verdetto | Categoria | Prezzo | Sconto | Fonte | Titolo | Link |
-|---:|---|---|---:|---:|---|---|---|
-| 95/100 | `HOT_HYBRID` | `ssd_2tb_pcie4` | 101 € | -65% | eBay UE (Alert) | Western Digital WD BLACK SN7... | https://www.ebay.it/itm/840251680149 |
+_Nessuna GPU singola o componente ibrido attivo al momento._
 
 ## 3. Calcolatore Ibrido Live (vs Cap netto 2.415 €)
 
-- **Migliori componenti:** 5070 Ti: **1.350 €** (stima) · 4080S: **1.050 €** (stima) · Blocco AM5: **650 €** (stima) · RAM 32GB: **523 €** (stima) · SSD 2TB: **101 €** (LIVE)
-- **Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti:** **2.317 €** (`ENTRO CAP`, risparmio `1.147,08 €` vs PCPartPicker)
-- **Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti:** **2.638 €** (`SOPRA CAP`, risparmio `826,08 €` vs PCPartPicker)
-- **Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone):** **2.338 €** (`ENTRO CAP`, risparmio `1.126,08 €` vs PCPartPicker)
+- **Migliori componenti:** 5070 Ti: **1.350 €** (stima) · 4080S: **1.050 €** (stima) · Blocco AM5: **650 €** (stima) · RAM 32GB: **523 €** (stima) · SSD 2TB: **288 €** (stima)
+- **Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti:** **2.504 €** (`SOPRA CAP`, risparmio `960,08 €` vs PCPartPicker)
+- **Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti:** **2.825 €** (`SOPRA CAP`, risparmio `639,08 €` vs PCPartPicker)
+- **Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone):** **2.525 €** (`SOPRA CAP`, risparmio `939,08 €` vs PCPartPicker)
 
 ## 4. Piste Archiviate / Scartate
 
@@ -93,6 +91,8 @@
 - **MyDealz.de GPU (Offerte UE)** (`ok`): 30 thread letti (letti=30, match=2)
 - **MyDealz.de RAM DDR5 (Offerte UE)** (`ok`): 17 thread letti (letti=17, match=1)
 - **MyDealz.de SSD NVMe (Offerte UE)** (`ok`): 30 thread letti (letti=30, match=0)
+- **MyDealz.de PC Gaming (Preassemblati UE)** (`ok`): 30 thread letti (letti=30, match=5)
 - **Dealabs.com GPU (Offerte UE)** (`ok`): 30 thread letti (letti=30, match=1)
+- **Dealabs.com PC Fissi (Preassemblati UE)** (`ok`): 30 thread letti (letti=30, match=1)
 - **Telegram @JustTrackIt (Amazon Drop)** (`ok`): 20 post pubblici letti da @JustTrackIt (letti=20, match=2)
-- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 22 email da PC-Radar + 4 bozze Muse → 50 voci (letti=50, match=7)
+- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 22 email da PC-Radar + 4 bozze Muse → 50 voci (letti=50, match=6)

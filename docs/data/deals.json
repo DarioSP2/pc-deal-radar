@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T22:10:15.818968+00:00",
+    "generated_at_utc": "2026-12-28T22:20:54.016277+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -34,7 +34,7 @@
       "pc_4080super": {
         "scam_below": 1450,
         "hot_max": 2050,
-        "watch_max": 2200
+        "watch_max": 2450
       },
       "gpu_4080super": {
         "scam_below": 850,
@@ -58,11 +58,11 @@
       }
     },
     "counts": {
-      "active_total": 7,
+      "active_total": 6,
       "hot_5070ti": 0,
       "watch_5070ti": 6,
       "affarone_4080s": 0,
-      "hybrid": 1,
+      "hybrid": 0,
       "local": 6,
       "manual": 6,
       "suspect": 0,
@@ -96,30 +96,30 @@
         "url": ""
       },
       "ssd_2tb_pcie4": {
-        "price": 101.0,
-        "is_live": true,
-        "title": "Western Digital WD BLACK SN7...",
-        "url": "https://www.ebay.it/itm/840251680149"
+        "price": 288,
+        "is_live": false,
+        "title": "Stima mercato dic 2026",
+        "url": ""
       }
     },
     "scenarios": [
       {
         "name": "Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti",
-        "total": 2317.0,
-        "under_cap": true,
-        "delta_vs_pcpp": 1147.08
+        "total": 2504,
+        "under_cap": false,
+        "delta_vs_pcpp": 960.08
       },
       {
         "name": "Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti",
-        "total": 2638.0,
+        "total": 2825,
         "under_cap": false,
-        "delta_vs_pcpp": 826.08
+        "delta_vs_pcpp": 639.08
       },
       {
         "name": "Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone)",
-        "total": 2338.0,
-        "under_cap": true,
-        "delta_vs_pcpp": 1126.08
+        "total": 2525,
+        "under_cap": false,
+        "delta_vs_pcpp": 939.08
       }
     ]
   },
@@ -131,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T22:01:05.978668+00:00"
+      "checked_at": "2026-12-28T22:20:46.857840+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -140,7 +140,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T22:01:05.978668+00:00"
+      "checked_at": "2026-12-28T22:20:46.857840+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -149,7 +149,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T22:01:05.978668+00:00"
+      "checked_at": "2026-12-28T22:20:46.857840+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -158,7 +158,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T22:01:05.978668+00:00"
+      "checked_at": "2026-12-28T22:20:46.857840+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -167,7 +167,7 @@
       "fetched": 17,
       "matched": 1,
       "message": "17 thread letti",
-      "checked_at": "2026-12-28T22:01:05.978668+00:00"
+      "checked_at": "2026-12-28T22:20:46.857840+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -176,7 +176,16 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T22:01:05.978668+00:00"
+      "checked_at": "2026-12-28T22:20:46.857840+00:00"
+    },
+    {
+      "source_id": "mydealz_pc",
+      "name": "MyDealz.de PC Gaming (Preassemblati UE)",
+      "status": "ok",
+      "fetched": 30,
+      "matched": 5,
+      "message": "30 thread letti",
+      "checked_at": "2026-12-28T22:20:46.857840+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -185,7 +194,16 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T22:01:05.978668+00:00"
+      "checked_at": "2026-12-28T22:20:46.857840+00:00"
+    },
+    {
+      "source_id": "dealabs_pc",
+      "name": "Dealabs.com PC Fissi (Preassemblati UE)",
+      "status": "ok",
+      "fetched": 30,
+      "matched": 1,
+      "message": "30 thread letti",
+      "checked_at": "2026-12-28T22:20:46.857840+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -194,7 +212,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T22:01:08.128152+00:00"
+      "checked_at": "2026-12-28T22:20:49.514771+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -203,7 +221,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T22:01:08.128152+00:00"
+      "checked_at": "2026-12-28T22:20:49.514771+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -212,16 +230,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T22:01:08.128169+00:00"
+      "checked_at": "2026-12-28T22:20:49.514784+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
       "fetched": 50,
-      "matched": 7,
+      "matched": 6,
       "message": "22 email da PC-Radar + 4 bozze Muse → 50 voci",
-      "checked_at": "2026-12-28T22:01:08.748843+00:00"
+      "checked_at": "2026-12-28T22:20:50.260521+00:00"
     }
   ],
   "deals": [
@@ -256,7 +274,7 @@
       "first_seen_at": "2026-12-28T01:48:43.209809+00:00",
       "is_manual": true,
       "status": "trattativa",
-      "notes": "Su nostra proposta 2'350 € per il 15/01, Lorenzo (28/12 22:44): 'Probabilmente sì, devo organizzarmi, ti faccio sapere max mercoledì 30/12'. Ordini Amazon 5-8/05/2025 (7800X3D, STRIX B850-F, FOIFKIN 6 PWM), GPU 5070 Ti 3a mano eBay con fattura altrui. Appena conferma: chiedere ricevute residue, polistiroli scatola case/GPU e passaggio a Prato Centrale (zero caparre)."
+      "notes": "Su proposta 2'350 € per il 15/01, venditore (28/12): risposta attesa entro mercoledì 30/12. Ordini Amazon 5-8/05/2025 (7800X3D, STRIX B850-F, FOIFKIN 6 PWM), GPU 5070 Ti 3ª mano eBay con fattura altrui. Appena conferma: chiedere ricevute residue, polistiroli scatola case/GPU e ritiro con prova (zero caparre)."
     },
     {
       "id": "lead-maranello-5070ti",
@@ -430,37 +448,6 @@
       "is_manual": true,
       "status": "trattativa",
       "notes": "Miglior hardware del lotto. RAM 6400 CL30 (capacità da confermare!), SSD 1TB Crucial, PSU MSI 850W Gold, preso ad agosto (anno da verificare). Target trattativa a inizio gennaio: 2.400–2.500 €."
-    },
-    {
-      "id": "email_ebay-25f7bbbfb047",
-      "title": "Western Digital WD BLACK SN7...",
-      "url": "https://www.ebay.it/itm/840251680149",
-      "source": "eBay UE (Alert)",
-      "source_id": "email_ebay",
-      "category": "ssd_2tb_pcie4",
-      "verdict": "HOT_HYBRID",
-      "score": 95,
-      "price": 101.0,
-      "location": "Italia / UE",
-      "is_local": false,
-      "gpu": "—",
-      "cpu": "",
-      "ram": "",
-      "storage": "2TB NVMe",
-      "psu": "",
-      "effective_price": 101.0,
-      "discount_pct": 65,
-      "reasons": [
-        "SSD 2TB NVMe PCIe 4.0 (-65% vs 288 € su Idealo) (101 €)",
-        "Storage pronto (2TB NVMe)"
-      ],
-      "warnings": [],
-      "target_price_hint": "Target ibrido: ≤ 190 €",
-      "published_at": "Mon, 28 Dec 2026 11:28:02 -0700",
-      "first_seen_at": "2026-12-28T18:31:16.195391+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
     },
     {
       "id": "lead-bologna-4070tis-arch",
