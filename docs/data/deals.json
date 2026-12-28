@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T11:01:12.488161+00:00",
+    "generated_at_utc": "2026-12-28T11:04:59.291053+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -131,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T11:01:08.271890+00:00"
+      "checked_at": "2026-12-28T11:04:55.525538+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -140,7 +140,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T11:01:08.271890+00:00"
+      "checked_at": "2026-12-28T11:04:55.525538+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -149,7 +149,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T11:01:08.271890+00:00"
+      "checked_at": "2026-12-28T11:04:55.525538+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -158,7 +158,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T11:01:09.847174+00:00"
+      "checked_at": "2026-12-28T11:04:56.603582+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -167,7 +167,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T11:01:09.847174+00:00"
+      "checked_at": "2026-12-28T11:04:56.603582+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -176,16 +176,16 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T11:01:09.847191+00:00"
+      "checked_at": "2026-12-28T11:04:56.603598+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 9,
-      "matched": 4,
-      "message": "8 email da PC-Radar + 1 bozze Muse → 9 voci",
-      "checked_at": "2026-12-28T11:01:10.623872+00:00"
+      "fetched": 10,
+      "matched": 5,
+      "message": "8 email da PC-Radar + 2 bozze Muse → 10 voci",
+      "checked_at": "2026-12-28T11:04:57.352584+00:00"
     }
   ],
   "deals": [
