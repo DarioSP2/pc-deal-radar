@@ -41,9 +41,11 @@ CONTEXTUAL_EXCLUDE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 
 # --- Pattern CPU / Piattaforma ---
 CPU_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("Ryzen 7 9850X3D", re.compile(r"\b9850\s*x3d\b", re.IGNORECASE)),
     ("Ryzen 7 9800X3D", re.compile(r"\b9800\s*x3d\b", re.IGNORECASE)),
     ("Ryzen 7 7800X3D", re.compile(r"\b7800\s*x3d\b", re.IGNORECASE)),
     ("Ryzen 9 9950X3D", re.compile(r"\b9950\s*x3d\b", re.IGNORECASE)),
+    ("Ryzen 9 9900X3D", re.compile(r"\b9900\s*x3d\b", re.IGNORECASE)),
     ("Ryzen 9 7950X3D", re.compile(r"\b7950\s*x3d\b", re.IGNORECASE)),
     ("Ryzen 9 7900X3D", re.compile(r"\b7900\s*x3d\b", re.IGNORECASE)),
     ("Ryzen 5 7600X3D", re.compile(r"\b7600\s*x3d\b", re.IGNORECASE)),
@@ -548,7 +550,7 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
                     reasons.append(f"PC completo 2TB trattabile — +{delta} € sul cap netto {net_cap} €")
 
             # Target di trattativa dinamico (coerente con CPU e storage!)
-            t_high = 2450 if ("9800X3D" in cpu or is_5080) else net_cap
+            t_high = 2450 if (any(x in cpu for x in ("9850X3D", "9800X3D", "9950X3D")) or is_5080) else net_cap
             if "1TB" in storage:
                 t_high -= 100
             if cpu and "X3D" not in cpu:
@@ -622,9 +624,9 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
         score += 3
         reasons.append(f"Ritiro raggiungibile (Fascia 2 ~1h): {location}")
 
-    if "9800X3D" in cpu:
+    if any(x in cpu for x in ("9850X3D", "9800X3D", "9950X3D", "9900X3D")):
         score += 6
-        reasons.append("CPU top: Ryzen 7 9800X3D")
+        reasons.append(f"CPU top: {cpu}")
     elif "7800X3D" in cpu:
         score += 4
         reasons.append("CPU ideale VR/sim: Ryzen 7 7800X3D")
