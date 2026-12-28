@@ -236,10 +236,11 @@
     "email_muse-16441c03dedc",
     "email_muse-f7b7210f1b52",
     "email_muse-2435c02cc83d",
-    "email_muse-0d08fa92431c"
+    "email_muse-0d08fa92431c",
+    "email_ebay-711b4b56fffb"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-28T17:25:08.076830+00:00",
+  "last_run_utc": "2026-12-28T17:26:18.043783+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -312,7 +313,7 @@
     {
       "id": "lead-maranello-5070ti",
       "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1",
-      "url": "https://www.facebook.com/marketplace/",
+      "url": "https://www.facebook.com/marketplace/item/2066559547358734",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -415,7 +416,7 @@
     {
       "id": "lead-crevalcore-5070ti",
       "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
-      "url": "https://www.facebook.com/marketplace/",
+      "url": "https://www.facebook.com/marketplace/item/1613020753835445",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -507,6 +508,37 @@
       "is_manual": false,
       "status": "archiviato",
       "notes": ""
+    },
+    {
+      "id": "email_ebay-711b4b56fffb",
+      "title": "Lexar NM790 2TB 2280 SSD NVM NVME Come…",
+      "url": "https://www.ebay.it/itm/960356891880",
+      "source": "eBay UE (Alert)",
+      "source_id": "email_ebay",
+      "category": "ssd_2tb_pcie4",
+      "verdict": "HOT_HYBRID",
+      "score": 95,
+      "price": 103.66,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "—",
+      "cpu": "",
+      "ram": "",
+      "storage": "2TB NVMe",
+      "psu": "",
+      "effective_price": 103.66,
+      "discount_pct": 64,
+      "reasons": [
+        "SSD 2TB NVMe PCIe 4.0 (-64% vs 288 € su Idealo) (104 €)",
+        "Storage pronto (2TB NVMe)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Target ibrido: ≤ 190 €",
+      "published_at": "Mon, 28 Dec 2026 05:34:32 -0700",
+      "first_seen_at": "2026-12-28T17:26:18.061083+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
     }
   ],
   "source_health": [
@@ -517,7 +549,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T17:20:45.364107+00:00"
+      "checked_at": "2026-12-28T17:26:10.012201+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -526,7 +558,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T17:20:45.364107+00:00"
+      "checked_at": "2026-12-28T17:26:10.012201+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -535,7 +567,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T17:20:45.364107+00:00"
+      "checked_at": "2026-12-28T17:26:10.012201+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -544,7 +576,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T17:20:46.460699+00:00"
+      "checked_at": "2026-12-28T17:26:10.936052+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -553,7 +585,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T17:20:46.460699+00:00"
+      "checked_at": "2026-12-28T17:26:10.936052+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -562,7 +594,7 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T17:20:46.460723+00:00"
+      "checked_at": "2026-12-28T17:26:10.936069+00:00"
     },
     {
       "source_id": "email_hub",
@@ -571,7 +603,7 @@
       "fetched": 40,
       "matched": 7,
       "message": "21 email da PC-Radar + 3 bozze Muse → 40 voci",
-      "checked_at": "2026-12-28T17:20:47.336599+00:00"
+      "checked_at": "2026-12-28T17:26:11.743721+00:00"
     }
   ],
   "notified_signatures": [
