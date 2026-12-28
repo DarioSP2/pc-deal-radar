@@ -249,7 +249,7 @@
     "email_ebay-0eaa54c1f286"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-28T18:31:16.181548+00:00",
+  "last_run_utc": "2026-12-28T18:36:27.713858+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -322,7 +322,7 @@
     {
       "id": "lead-maranello-5070ti",
       "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1",
-      "url": "https://www.facebook.com/marketplace/item/2066559547358734",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -425,7 +425,7 @@
     {
       "id": "lead-crevalcore-5070ti",
       "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
-      "url": "https://www.facebook.com/marketplace/item/1613020753835445",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -514,37 +514,6 @@
       "target_price_hint": "Target ibrido: ≤ 190 €",
       "published_at": "Mon, 28 Dec 2026 11:28:02 -0700",
       "first_seen_at": "2026-12-28T18:31:16.195391+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
-    {
-      "id": "email_ebay-0eaa54c1f286",
-      "title": "Western Digital Gold 3,5 Zol...",
-      "url": "https://www.ebay.it/itm/900191772934",
-      "source": "eBay UE (Alert)",
-      "source_id": "email_ebay",
-      "category": "ssd_2tb_pcie4",
-      "verdict": "HOT_HYBRID",
-      "score": 75,
-      "price": 211.0,
-      "location": "Italia / UE",
-      "is_local": false,
-      "gpu": "—",
-      "cpu": "",
-      "ram": "",
-      "storage": "2TB NVMe",
-      "psu": "",
-      "effective_price": 211.0,
-      "discount_pct": 27,
-      "reasons": [
-        "SSD 2TB NVMe PCIe 4.0 (-27% vs 288 € su Idealo) (211 €)",
-        "Storage pronto (2TB NVMe)"
-      ],
-      "warnings": [],
-      "target_price_hint": "Target ibrido: ≤ 190 €",
-      "published_at": "Mon, 28 Dec 2026 11:28:02 -0700",
-      "first_seen_at": "2026-12-28T18:31:16.196831+00:00",
       "is_manual": false,
       "status": "nuovo",
       "notes": ""
@@ -658,7 +627,8 @@
     "email_keepa-d17024cfb071",
     "email_ebay-711b4b56fffb",
     "email_ebay-d36ad2c92756",
-    "email_subito-51ca5c3dc8fc"
+    "email_subito-51ca5c3dc8fc",
+    "email_ebay-0eaa54c1f286"
   ],
   "deal_notes": {
     "email_muse-2a744e3b4dbf": "trattativa — Titano V7 (25/06/2025), MSI B650, Palit 5070 Ti GamingPro-S, 1TB, no scatola PSU, sigillo vetro. Attesa modello PSU, target 2'200 – 2'250 € (max 2'300 €)."

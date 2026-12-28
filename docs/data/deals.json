@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T18:31:16.825247+00:00",
+    "generated_at_utc": "2026-12-28T18:36:27.717953+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,11 +58,11 @@
       }
     },
     "counts": {
-      "active_total": 8,
+      "active_total": 7,
       "hot_5070ti": 0,
       "watch_5070ti": 6,
       "affarone_4080s": 0,
-      "hybrid": 2,
+      "hybrid": 1,
       "local": 6,
       "manual": 6,
       "suspect": 0,
@@ -225,7 +225,7 @@
     {
       "id": "lead-maranello-5070ti",
       "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1",
-      "url": "https://www.facebook.com/marketplace/item/2066559547358734",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -363,7 +363,7 @@
     {
       "id": "lead-crevalcore-5070ti",
       "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
-      "url": "https://www.facebook.com/marketplace/item/1613020753835445",
+      "url": "https://www.facebook.com/marketplace/",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -422,37 +422,6 @@
       "target_price_hint": "Target ibrido: ≤ 190 €",
       "published_at": "Mon, 28 Dec 2026 11:28:02 -0700",
       "first_seen_at": "2026-12-28T18:31:16.195391+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
-    {
-      "id": "email_ebay-0eaa54c1f286",
-      "title": "Western Digital Gold 3,5 Zol...",
-      "url": "https://www.ebay.it/itm/900191772934",
-      "source": "eBay UE (Alert)",
-      "source_id": "email_ebay",
-      "category": "ssd_2tb_pcie4",
-      "verdict": "HOT_HYBRID",
-      "score": 75,
-      "price": 211.0,
-      "location": "Italia / UE",
-      "is_local": false,
-      "gpu": "—",
-      "cpu": "",
-      "ram": "",
-      "storage": "2TB NVMe",
-      "psu": "",
-      "effective_price": 211.0,
-      "discount_pct": 27,
-      "reasons": [
-        "SSD 2TB NVMe PCIe 4.0 (-27% vs 288 € su Idealo) (211 €)",
-        "Storage pronto (2TB NVMe)"
-      ],
-      "warnings": [],
-      "target_price_hint": "Target ibrido: ≤ 190 €",
-      "published_at": "Mon, 28 Dec 2026 11:28:02 -0700",
-      "first_seen_at": "2026-12-28T18:31:16.196831+00:00",
       "is_manual": false,
       "status": "nuovo",
       "notes": ""
