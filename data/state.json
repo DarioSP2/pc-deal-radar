@@ -119,7 +119,8 @@
     "email_subito-598bd574b140": "2026-12-28T06:15:45.187108+00:00",
     "email_subito-1489b9050787": "2026-12-28T06:15:45.187108+00:00",
     "email_subito-89fd7b3a0361": "2026-12-28T06:15:45.187108+00:00",
-    "email_subito-b356fe167f30": "2026-12-28T06:15:45.187108+00:00"
+    "email_subito-b356fe167f30": "2026-12-28T06:15:45.187108+00:00",
+    "tg_justtrackit-25c07cefd601": "2026-12-28T07:45:48.162249+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -129,7 +130,7 @@
     "tg_justtrackit-c5494ef942b1"
   ],
   "telegram_offset": 790181157,
-  "last_run_utc": "2026-12-28T07:31:09.704103+00:00",
+  "last_run_utc": "2026-12-28T07:45:48.162249+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -368,7 +369,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T07:31:06.322799+00:00"
+      "checked_at": "2026-12-28T07:45:44.791477+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -377,16 +378,16 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T07:31:06.322799+00:00"
+      "checked_at": "2026-12-28T07:45:44.791477+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
       "name": "DrivingItalia Mercatino Sim-Racing",
-      "status": "error",
-      "fetched": 0,
+      "status": "ok",
+      "fetched": 3,
       "matched": 0,
-      "message": "ParseError: mismatched tag: line 93, column 2",
-      "checked_at": "2026-12-28T07:31:06.322799+00:00"
+      "message": "3 thread letti",
+      "checked_at": "2026-12-28T07:45:44.791477+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -395,7 +396,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T07:31:07.358251+00:00"
+      "checked_at": "2026-12-28T07:45:45.696626+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -404,7 +405,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T07:31:07.358251+00:00"
+      "checked_at": "2026-12-28T07:45:45.696626+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -413,7 +414,7 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T07:31:07.358272+00:00"
+      "checked_at": "2026-12-28T07:45:45.696644+00:00"
     },
     {
       "source_id": "email_hub",
@@ -422,7 +423,7 @@
       "fetched": 8,
       "matched": 3,
       "message": "7 email da PC-Radar + 1 bozze Muse → 8 voci",
-      "checked_at": "2026-12-28T07:31:08.475243+00:00"
+      "checked_at": "2026-12-28T07:45:46.350056+00:00"
     }
   ],
   "notified_signatures": [
