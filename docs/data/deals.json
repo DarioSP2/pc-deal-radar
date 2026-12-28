@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T21:47:03.893762+00:00",
+    "generated_at_utc": "2026-12-28T22:01:13.198430+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -131,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T21:01:05.838361+00:00"
+      "checked_at": "2026-12-28T22:01:05.978668+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -140,7 +140,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T21:01:05.838361+00:00"
+      "checked_at": "2026-12-28T22:01:05.978668+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -149,7 +149,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T21:01:05.838361+00:00"
+      "checked_at": "2026-12-28T22:01:05.978668+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -158,7 +158,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T21:01:05.838361+00:00"
+      "checked_at": "2026-12-28T22:01:05.978668+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -167,7 +167,7 @@
       "fetched": 17,
       "matched": 1,
       "message": "17 thread letti",
-      "checked_at": "2026-12-28T21:01:05.838361+00:00"
+      "checked_at": "2026-12-28T22:01:05.978668+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -176,7 +176,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T21:01:05.838361+00:00"
+      "checked_at": "2026-12-28T22:01:05.978668+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -185,7 +185,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T21:01:05.838361+00:00"
+      "checked_at": "2026-12-28T22:01:05.978668+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -194,7 +194,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T21:01:10.538582+00:00"
+      "checked_at": "2026-12-28T22:01:08.128152+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -203,7 +203,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T21:01:10.538582+00:00"
+      "checked_at": "2026-12-28T22:01:08.128152+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -212,7 +212,7 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T21:01:10.538597+00:00"
+      "checked_at": "2026-12-28T22:01:08.128169+00:00"
     },
     {
       "source_id": "email_hub",
@@ -221,7 +221,7 @@
       "fetched": 50,
       "matched": 7,
       "message": "22 email da PC-Radar + 4 bozze Muse → 50 voci",
-      "checked_at": "2026-12-28T21:01:11.432233+00:00"
+      "checked_at": "2026-12-28T22:01:08.748843+00:00"
     }
   ],
   "deals": [
@@ -261,7 +261,7 @@
     {
       "id": "lead-maranello-5070ti",
       "title": "PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1",
-      "url": "https://www.facebook.com/marketplace/",
+      "url": "https://www.facebook.com/marketplace/item/2066559547358734",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
@@ -399,7 +399,7 @@
     {
       "id": "lead-crevalcore-5070ti",
       "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
-      "url": "https://www.facebook.com/marketplace/",
+      "url": "https://www.facebook.com/marketplace/item/1613020753835445",
       "source": "Facebook Marketplace (Manuale)",
       "source_id": "manual",
       "category": "pc_5070ti",
