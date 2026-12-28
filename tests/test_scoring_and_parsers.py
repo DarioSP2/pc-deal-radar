@@ -517,6 +517,67 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         self.assertEqual(state["deal_notes"]["email_ebay-2"], "Spedizione tracciata OK")
         self.assertEqual(state["deal_statuses"]["email_ebay-2"], "trattativa")
 
+        # Action=add (sia JSON sia plain-text come /add) + aggiornamento in place su stesso URL
+        add_json = json.dumps({
+            "title": "PC Genova (GE) — Ryzen 7 7800X3D + RTX 5070 Ti",
+            "url": "https://www.facebook.com/marketplace/item/1345723434325687/?ref=search",
+            "price": 2600,
+            "location": "Genova (GE)",
+            "status": "trattativa",
+            "notes": "Titano V7 25/06/2025",
+        })
+        ch_add, scan_add = apply_dashboard_action("add", "", state, manual_leads, existing, payload_text=add_json)
+        self.assertEqual(ch_add, 1)
+        self.assertFalse(scan_add)
+        ge = [m for m in manual_leads if "Genova" in m["title"]][0]
+        self.assertEqual(ge["url"], "https://www.facebook.com/marketplace/item/1345723434325687")
+        self.assertEqual(ge["status"], "trattativa")
+
+        # Re-add stesso URL con prezzo aggiornato -> aggiorna in place senza duplicare!
+        add_json2 = json.dumps({
+            "title": "PC Genova (GE) — Ryzen 7 7800X3D + RTX 5070 Ti",
+            "url": "https://www.facebook.com/marketplace/item/1345723434325687",
+            "price": 2400,
+            "location": "Genova (GE)",
+            "status": "trattativa",
+            "notes": "Ribassato a 2400 €",
+        })
+        before_cnt = len(manual_leads)
+        apply_dashboard_action("add", "", state, manual_leads, existing, payload_text=add_json2)
+        self.assertEqual(len(manual_leads), before_cnt)
+        ge2 = [m for m in manual_leads if "Genova" in m["title"]][0]
+        self.assertEqual(ge2["price"], 2400.0)
+
+    def test_ebay_auction_filtering_and_hybrid_excludes_nonlocal_muse(self) -> None:
+        known = SOURCES["email_hub"]["known_sender_domains"]
+        ebay_html = """
+        <html><body><table>
+          <tr><td>
+            <a href="https://www.ebay.it/itm/111111111?mkevt=1">Lexar NM790 2TB NVMe PCIe 4.0 SSD</a>
+            <div>EUR 103,66 · 0 offerte</div>
+          </td></tr>
+          <tr><td>
+            <a href="https://www.ebay.it/itm/222222222?mkevt=1">Lexar NM790 2TB NVMe M.2 PCIe 4.0</a>
+            <div>EUR 103,66 · 0 offerte · Compralo Subito EUR 207,66</div>
+          </td></tr>
+        </table></body></html>
+        """
+        items = parse_alert_email("Nuovi oggetti per 2tb nvme", "ebay@ebay.it", "", ebay_html, "Mon, 28 Dec 2026", known)
+        # L'asta pura (111111111) viene scartata; l'altra usa il prezzo Compralo Subito (207.66 €), NON 103.66 €!
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0].url, "https://www.ebay.it/itm/222222222")
+        self.assertEqual(items[0].price_hint, 207.66)
+
+        # Calcolatore ibrido: una 4080 Super Meta Muse fuori zona (Caserta 950 €) NON deve inquinare best_parts!
+        caserta = EvaluatedDeal(
+            id="email_muse-ce", title="RTX 4080 Super (Caserta)", url="https://www.facebook.com/marketplace/item/1",
+            source="Meta Muse (Marketplace)", source_id="email_muse", category="gpu_4080super", verdict="AFFARONE_4080S",
+            score=90, price=950.0, location="Caserta", is_local=False, gpu="RTX 4080 Super 16GB", cpu="", ram="", storage="", psu="",
+        )
+        payload = build_dashboard_payload([caserta], [], RULES)
+        self.assertFalse(payload["hybrid_tracker"]["best_parts"]["gpu_4080super"]["is_live"])
+        self.assertEqual(payload["hybrid_tracker"]["best_parts"]["gpu_4080super"]["price"], 1050)
+
     def test_fb_url_canonicalization_and_dedup(self) -> None:
         self.assertEqual(
             canonicalize_url("https://www.facebook.com/marketplace/item/1156867690443405/?ref=browse"),

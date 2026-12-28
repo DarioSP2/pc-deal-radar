@@ -33,6 +33,7 @@ def compute_hybrid_tracker(deals: list[EvaluatedDeal], rules: dict[str, Any]) ->
             if d.category == category
             and d.verdict not in ("SUSPECT_SCAM", "ARCHIVED", "CHECK_NO_PRICE")
             and d.price is not None
+            and (d.source_id != "email_muse" or d.is_local)
         ]
         if not valid:
             return {"price": default_est, "is_live": False, "title": "Stima mercato dic 2026", "url": ""}

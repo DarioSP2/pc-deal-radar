@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "Azione opzionale (scan, delete, archive, unarchive, note)"
+        description: "Azione opzionale (scan, add, delete, archive, unarchive, note)"
         required: false
         default: "scan"
       deal_id:
@@ -14,11 +14,15 @@ on:
         required: false
         default: ""
       note:
-        description: "Testo nota aggiornata (solo per action=note)"
+        description: "Testo nota aggiornata (per action=note o action=add)"
         required: false
         default: ""
       status:
         description: "Stato opzionale (nuovo, contattato, trattativa, archiviato)"
+        required: false
+        default: ""
+      payload:
+        description: "Testo o JSON annuncio (solo per action=add)"
         required: false
         default: ""
 
@@ -56,6 +60,7 @@ jobs:
           RADAR_DEAL_ID: ${{ github.event.inputs.deal_id }}
           RADAR_NOTE: ${{ github.event.inputs.note }}
           RADAR_STATUS: ${{ github.event.inputs.status }}
+          RADAR_PAYLOAD: ${{ github.event.inputs.payload }}
         run: python -m radar.runner
 
       - name: Commit updated state and dashboard data

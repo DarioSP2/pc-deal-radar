@@ -23,6 +23,15 @@ RE_SUBITO_ITEM = re.compile(
     re.IGNORECASE,
 )
 RE_EBAY_ITEM = re.compile(r"ebay\.[a-z]+/(?:itm|clk)/|rover\.ebay\.com|ebay\.us/", re.IGNORECASE)
+RE_EBAY_BUY_NOW = re.compile(
+    r"(?:(?:compralo\s+subito|buy\s+it\s+now|sofort[- ]?kaufen)[^€\d]{0,24}(?:€|\beur\b)?[ \t]*[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?(?:[ \t]*(?:€|\beur\b))?"
+    r"|(?:€|\beur\b)?[ \t]*[0-9]{1,2}[.,' ]?[0-9]{2,3}(?:[.,][0-9]{1,2})?[ \t]*(?:€|\beur\b)?[^a-zA-Z]{0,16}(?:compralo\s+subito|buy\s+it\s+now|sofort[- ]?kaufen))",
+    re.IGNORECASE,
+)
+RE_EBAY_AUCTION = re.compile(
+    r"\b(?:\d+\s*offert[ae]|\d+\s*bids?|asta\s+online|offerta\s+corrente|gebot[e]?)\b",
+    re.IGNORECASE,
+)
 RE_PRODUCT_LINK = re.compile(
     r"(?:facebook\.com/marketplace/item/\d+"
     r"|idealo\.[a-z]+/(?:confronta-prezzi|preisvergleich|offer|go)/"
@@ -437,6 +446,15 @@ def parse_alert_email(
             if len(clean_title) < 8:
                 continue
 
+            # Su eBay: esclude le aste pure ("0 offerte" / "3 bids") e preferisce il prezzo Compralo Subito se presente
+            ebay_price_hint: float | None = None
+            if source_id == "email_ebay":
+                bn_m = RE_EBAY_BUY_NOW.search(context)
+                if bn_m:
+                    ebay_price_hint = extract_price(bn_m.group(0))
+                elif RE_EBAY_AUCTION.search(context):
+                    continue
+
             seen_urls.add(url)
             extracted.append(
                 RawListing(
@@ -447,6 +465,7 @@ def parse_alert_email(
                     source_id=source_id,
                     body=f"{subject}\n{context}"[:2500],
                     published_at=date_header,
+                    price_hint=ebay_price_hint,
                     location_hint=loc_hint,
                 )
             )

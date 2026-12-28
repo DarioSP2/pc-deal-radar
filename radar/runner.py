@@ -16,8 +16,8 @@ from radar.collectors.rss_forum import fetch_rss_sources
 from radar.collectors.telegram_channel import fetch_telegram_channels
 from radar.dashboard import build_dashboard_payload, export_dashboard_json
 from radar.models import EvaluatedDeal, RawListing, SourceHealth
-from radar.scoring import canonicalize_url, evaluate_listing
-from radar.telegram_bot import process_incoming_commands, send_new_deal_alerts
+from radar.scoring import canonicalize_url, evaluate_listing, extract_price, make_stable_id
+from radar.telegram_bot import parse_manual_entry_from_text, process_incoming_commands, send_new_deal_alerts
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 HEARTBEAT_HOURS = 2
@@ -212,6 +212,74 @@ def _heartbeat_due(last_run_utc: str | None) -> bool:
         return True
 
 
+def _build_lead_from_payload(payload_text: str, note_text: str = "", status_value: str = "") -> dict[str, Any] | None:
+    raw = (payload_text or "").strip()
+    if not raw:
+        return None
+    clean_status = (status_value or "").strip().lower()
+    if clean_status not in ("", "nuovo", "contattato", "trattativa", "archiviato"):
+        clean_status = ""
+    clean_note = (note_text or "").strip()[:1200]
+
+    if raw.startswith("{"):
+        try:
+            obj = json.loads(raw)
+        except Exception:
+            obj = None
+        if isinstance(obj, dict) and obj.get("title"):
+            url = canonicalize_url(str(obj.get("url") or "https://www.facebook.com/marketplace/"))
+            title = str(obj["title"]).strip()[:180]
+            price_val = obj.get("price")
+            if isinstance(price_val, str):
+                price_val = extract_price(price_val)
+            elif price_val is not None:
+                price_val = round(float(price_val), 2)
+            loc = str(obj.get("location") or "").strip()
+            st = clean_status or str(obj.get("status") or "nuovo").strip().lower()
+            if st not in ("nuovo", "contattato", "trattativa", "archiviato"):
+                st = "nuovo"
+            notes = clean_note or str(obj.get("notes") or obj.get("note") or "").strip()[:1200]
+            raw_body = str(obj.get("raw_text") or f"{title}\n{loc} {price_val or ''} €\n{notes}").strip()[:2500]
+            src = str(obj.get("source") or "").strip()
+            if not src:
+                low_u = url.lower()
+                if "subito.it" in low_u:
+                    src = "Subito.it (via Remote AI)"
+                elif "facebook.com" in low_u:
+                    src = "Facebook Marketplace (via Remote AI)"
+                elif "ebay." in low_u:
+                    src = "eBay (via Remote AI)"
+                else:
+                    src = "Manuale (via Remote AI)"
+            now_iso = datetime.now(timezone.utc).isoformat()
+            lid = str(obj.get("id") or "").strip() or make_stable_id(
+                "manual", url if url != "https://www.facebook.com/marketplace/" else f"{title}:{price_val}:{now_iso[:10]}"
+            )
+            return {
+                "id": lid,
+                "title": title,
+                "source": src,
+                "url": url,
+                "price": price_val,
+                "location": loc,
+                "status": st,
+                "notes": notes,
+                "raw_text": raw_body,
+                "added_at": now_iso,
+            }
+
+    lead = parse_manual_entry_from_text(raw)
+    if clean_note:
+        lead["notes"] = clean_note
+    if clean_status:
+        lead["status"] = clean_status
+    if not lead.get("location"):
+        m_loc = re.match(r"^PC\s+([^—–\-]{2,35}?)\s*[—–\-]", lead["title"])
+        if m_loc:
+            lead["location"] = m_loc.group(1).strip()
+    return lead
+
+
 def apply_dashboard_action(
     action: str,
     raw_deal_ids: str,
@@ -220,16 +288,14 @@ def apply_dashboard_action(
     existing_deals: dict[str, EvaluatedDeal],
     note_text: str = "",
     status_value: str = "",
+    payload_text: str = "",
 ) -> tuple[int, bool]:
-    """Applica delete/archive/unarchive/note dalla dashboard web su state.json e manual_leads.json.
+    """Applica add/delete/archive/unarchive/note dalla dashboard web o da Antigravity Remote.
 
     Restituisce (numero_modifiche, needs_full_scan).
     """
     act = (action or "").strip().lower()
-    if act not in ("delete", "archive", "unarchive", "note"):
-        return 0, False
-    ids = [x.strip() for x in (raw_deal_ids or "").split(",") if x.strip()][:50]
-    if not ids:
+    if act not in ("add", "delete", "archive", "unarchive", "note"):
         return 0, False
 
     deleted_list: list[str] = list(state.get("deleted_ids", []))
@@ -238,6 +304,35 @@ def apply_dashboard_action(
     deal_statuses: dict[str, str] = state.setdefault("deal_statuses", {})
     changed = 0
     needs_full_scan = False
+
+    if act == "add":
+        lead = _build_lead_from_payload(payload_text, note_text=note_text, status_value=status_value)
+        if not lead:
+            return 0, False
+        lid = lead["id"]
+        if lid in deleted_list:
+            deleted_list.remove(lid)
+        if lead.get("status") != "archiviato" and lid in archived_list:
+            archived_list.remove(lid)
+        c_url = canonicalize_url(lead.get("url", ""))
+        updated_existing = False
+        for i, prev in enumerate(manual_leads):
+            prev_url = canonicalize_url(prev.get("url", ""))
+            same_url = c_url != "https://www.facebook.com/marketplace/" and prev_url == c_url
+            if prev.get("id") == lid or same_url:
+                lead["id"] = prev["id"]
+                manual_leads[i] = lead
+                updated_existing = True
+                break
+        if not updated_existing:
+            manual_leads.append(lead)
+        state["deleted_ids"] = list(dict.fromkeys(deleted_list))[-1000:]
+        state["archived_ids"] = list(dict.fromkeys(archived_list))[-1000:]
+        return 1, False
+
+    ids = [x.strip() for x in (raw_deal_ids or "").split(",") if x.strip()][:50]
+    if not ids:
+        return 0, False
     manual_by_id = {m.get("id"): m for m in manual_leads if isinstance(m, dict) and m.get("id")}
 
     if act == "note":
@@ -342,13 +437,16 @@ def run_radar(
         d["id"]: _deal_from_dict(d) for d in state.get("deals", []) if isinstance(d, dict) and d.get("id")
     }
 
-    # 0. Gestisci eventuale azione diretta dalla dashboard web (delete/archive/unarchive/note via workflow_dispatch)
+    # 0. Gestisci eventuale azione diretta dalla dashboard web o da Antigravity Remote (add/delete/archive/unarchive/note)
     dash_action = (os.environ.get("RADAR_ACTION") or "").strip().lower()
     dash_deal_ids = (os.environ.get("RADAR_DEAL_ID") or "").strip()
     dash_note = os.environ.get("RADAR_NOTE") or ""
     dash_status = os.environ.get("RADAR_STATUS") or ""
+    dash_payload = os.environ.get("RADAR_PAYLOAD") or ""
     fast_sync_only = False
-    if dash_action in ("delete", "archive", "unarchive", "note") and dash_deal_ids:
+    if (dash_action in ("delete", "archive", "unarchive", "note") and dash_deal_ids) or (
+        dash_action == "add" and dash_payload
+    ):
         changed_cnt, needs_full_scan = apply_dashboard_action(
             dash_action,
             dash_deal_ids,
@@ -357,8 +455,9 @@ def run_radar(
             existing_deals,
             note_text=dash_note,
             status_value=dash_status,
+            payload_text=dash_payload,
         )
-        print(f"[Dashboard Sync] Azione={dash_action} | ID={dash_deal_ids} | modifiche={changed_cnt}")
+        print(f"[Dashboard Sync] Azione={dash_action} | ID={dash_deal_ids or 'add'} | modifiche={changed_cnt}")
         if changed_cnt > 0:
             force_write = True
         if not needs_full_scan:
