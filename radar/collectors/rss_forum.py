@@ -91,7 +91,7 @@ def parse_rss_xml(xml_bytes: bytes, source_id: str, source_name: str) -> list[Ra
         if merch is not None:
             raw_p = (merch.attrib.get("price") or "").strip()
             if raw_p:
-                price_hint = extract_price(raw_p)
+                price_hint = extract_price(raw_p) or extract_price(f"{raw_p} €")
             m_name = (merch.attrib.get("name") or "").strip()
             if m_name:
                 location_hint = f"UE · {m_name}"
