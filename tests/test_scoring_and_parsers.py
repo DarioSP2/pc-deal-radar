@@ -120,7 +120,14 @@ class TestScoringRules(unittest.TestCase):
         assert res_good is not None
         self.assertEqual(res_good.verdict, "AFFARONE_4080S")
 
-        too_high = self._make("PC Gaming 7800X3D + RTX 4080 Super 16GB + 32GB DDR5", "Bologna 2.450 €")
+        # 4080 Super trattabile entro watch_max (2.450 €) ora passa; oltre 2.450 € viene scartata
+        negotiable = self._make("PC Gaming 7800X3D + RTX 4080 Super 16GB + 32GB DDR5", "Bologna 2.380 €")
+        res_neg = evaluate_listing(negotiable, RULES)
+        self.assertIsNotNone(res_neg)
+        assert res_neg is not None
+        self.assertEqual(res_neg.verdict, "AFFARONE_4080S")
+
+        too_high = self._make("PC Gaming 7800X3D + RTX 4080 Super 16GB + 32GB DDR5", "Bologna 2.550 €")
         self.assertIsNone(evaluate_listing(too_high, RULES))
 
         gpu_ok = self._make("Vendo Gigabyte RTX 4080 Super 16GB", "990 € con fattura")
@@ -797,6 +804,86 @@ class TestCollectorsDedupAndBot(unittest.TestCase):
         mixed = parse_alert_email("PC-Radar Subito", "draft@muse.ai", "", mixed_draft_html, "2026-12-28", known, from_drafts=True)
         self.assertEqual(len(mixed), 3)
         self.assertEqual([m.source for m in mixed], ["Subito.it (via Muse)", "HWUpgrade (via Muse)", "Tom's Hardware (via Muse)"])
+
+    def test_v33_final_audit_fixes_sub10_ebay_trunc_fr_units_and_intel(self) -> None:
+        # 1. Prezzi sotto i 10 € (8,99 € / 9,90 €) NON devono mai essere letti come 99 € / 90 €!
+        self.assertIsNone(extract_price("Prepaid 8,99 €/30 Tage vServer"))
+        self.assertIsNone(extract_price("Spedizione 9,90 € in tutta Italia"))
+        self.assertEqual(extract_price("Crucial 32GB DDR5 299,90 € + spedizione 9,90 €"), 299.9)
+
+        # 2. eBay titolo troncato senza capacità esplicita ("WD BLACK SN7...") NON eredita "2tb" dall'oggetto email!
+        ebay_trunc_ssd = RawListing(
+            id="email_ebay-trunc",
+            title="Western Digital WD BLACK SN7...",
+            url="https://www.ebay.it/itm/123456789",
+            source="eBay UE",
+            source_id="email_ebay",
+            body="2tb nvme (nm790,sn850x) EUR 101,00 Compralo Subito",
+            price_hint=101.0,
+        )
+        self.assertIsNone(evaluate_listing(ebay_trunc_ssd, RULES))
+
+        # HDD meccanico 3,5 Zoll (tedesco) o 3.5" scartato anche se dice 2TB
+        ebay_hdd_de = RawListing(
+            id="email_ebay-hdd",
+            title="Western Digital Gold 3,5 Zoll 2TB SATA",
+            url="https://www.ebay.it/itm/987654321",
+            source="eBay UE",
+            source_id="email_ebay",
+            body="2tb nvme 120 €",
+            price_hint=120.0,
+        )
+        self.assertIsNone(evaluate_listing(ebay_hdd_de, RULES))
+
+        # 3. Dealabs francese: PC Fixe + Go/To (32 Go DDR5, SSD 1 To, RTX 5080 16 Go) -> zero penalità false!
+        dealabs_omen = RawListing(
+            id="dealabs_pc-omen",
+            title="PC Fixe HP Omen GT19-0027nf - Ryzen 9 9900X3D, RTX 5080 16 Go, RAM 32 Go DDR5, SSD 1 To",
+            url="https://www.dealabs.com/bons-plans/pc-fixe-hp-omen-12345",
+            source="Dealabs.com PC Fissi",
+            source_id="dealabs_pc",
+            body="Offre Amazon.fr 2 253,57 €",
+            price_hint=2253.57,
+        )
+        ev_fr = evaluate_listing(dealabs_omen, RULES)
+        self.assertIsNotNone(ev_fr)
+        assert ev_fr is not None
+        self.assertEqual(ev_fr.category, "pc_5080")
+        self.assertEqual(ev_fr.ram, "32GB DDR5")
+        self.assertEqual(ev_fr.storage, "1TB NVMe")
+        self.assertEqual(ev_fr.effective_price, 2403.57)
+        self.assertFalse(any("RAM da confermare" in w or "SSD non specificata" in w for w in ev_fr.warnings))
+
+        # 4. Intel target_price_hint: non deve mai suggerire "upgrade X3D" su piattaforma Intel!
+        ev_intel = evaluate_listing(
+            RawListing(
+                id="sub-intel",
+                title="PC Gaming i7-14700K + RTX 5070 Ti 16GB + 32GB + 2TB",
+                url="https://www.subito.it/informatica/pc-intel-5070ti-1.htm",
+                source="Subito.it",
+                source_id="email_subito",
+                body="2.300 € Bologna",
+            ),
+            RULES,
+        )
+        assert ev_intel is not None
+        self.assertIn("piattaforma Intel", ev_intel.target_price_hint)
+        self.assertNotIn("upgrade X3D", ev_intel.target_price_hint)
+
+        # 5. pc_5080 trattabile caro (> hot_max 2500) rispetta comunque il cap 87
+        ev_5080_high = evaluate_listing(
+            RawListing(
+                id="sub-5080-high",
+                title="PC Bologna 9800X3D + RTX 5080 16GB + 32GB + 2TB",
+                url="https://www.subito.it/informatica/pc-5080-2.htm",
+                source="Subito.it",
+                source_id="email_subito",
+                body="Fattura Amazon, Bologna 2.650 €",
+            ),
+            RULES,
+        )
+        assert ev_5080_high is not None
+        self.assertLessEqual(ev_5080_high.score, 87)
 
     def test_fb_url_canonicalization_and_dedup(self) -> None:
         self.assertEqual(

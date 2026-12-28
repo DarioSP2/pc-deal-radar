@@ -32,7 +32,7 @@
     "pc_4080super": {
       "scam_below": 1450,
       "hot_max": 2050,
-      "watch_max": 2200
+      "watch_max": 2450
     },
     "gpu_4080super": {
       "scam_below": 850,

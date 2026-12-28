@@ -61,26 +61,29 @@ CPU_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 RE_AM5_MOBO = re.compile(r"\b(?:am5|b650e?|b850|b840|x670e?|x870e?)\b", re.IGNORECASE)
 RE_DDR5 = re.compile(r"\bddr5\b", re.IGNORECASE)
 RE_DDR4 = re.compile(r"\bddr4\b|\bam4\b", re.IGNORECASE)
-RE_RAM_32 = re.compile(r"\b(?:32\s*gb|2\s*[x×]\s*16\s*(?:gb)?)\b", re.IGNORECASE)
-RE_RAM_64 = re.compile(r"\b(?:64\s*gb|2\s*[x×]\s*32\s*(?:gb)?)\b", re.IGNORECASE)
-RE_RAM_16 = re.compile(r"\b(?:16\s*gb|2\s*[x×]\s*8\s*(?:gb)?)\b", re.IGNORECASE)
+RE_RAM_32 = re.compile(r"\b(?:32\s*(?:gb|go)|2\s*[x×]\s*16\s*(?:gb|go)?)\b", re.IGNORECASE)
+RE_RAM_64 = re.compile(r"\b(?:64\s*(?:gb|go)|2\s*[x×]\s*32\s*(?:gb|go)?)\b", re.IGNORECASE)
+RE_RAM_16 = re.compile(r"\b(?:16\s*(?:gb|go)|2\s*[x×]\s*8\s*(?:gb|go)?)\b", re.IGNORECASE)
 RE_RAM_SPEED = re.compile(r"\b(5600|6000|6200|6400|6800)\s*(?:mhz|mt/s)?\b", re.IGNORECASE)
 RE_RAM_CL = re.compile(r"\bcl\s*(28|30|32|34|36|38|40)\b", re.IGNORECASE)
 
-RE_SSD_2TB = re.compile(r"\b(?:2\s*tb|2000\s*gb)\b", re.IGNORECASE)
-RE_SSD_4TB = re.compile(r"\b(?:4\s*tb|4000\s*gb)\b", re.IGNORECASE)
-RE_SSD_1TB = re.compile(r"\b(?:1\s*tb|1000\s*gb)\b", re.IGNORECASE)
+RE_SSD_2TB = re.compile(r"\b(?:2\s*(?:tb|to)|2000\s*(?:gb|go))\b", re.IGNORECASE)
+RE_SSD_4TB = re.compile(r"\b(?:4\s*(?:tb|to)|4000\s*(?:gb|go))\b", re.IGNORECASE)
+RE_SSD_1TB = re.compile(r"\b(?:1\s*(?:tb|to)|1000\s*(?:gb|go))\b", re.IGNORECASE)
 RE_NVME = re.compile(
     r"\b(?:nvme|m\.?2|pcie\s*[45](?:\.0)?|gen\s*[45]|nm790|sn850x|sn770|sn580|kc3000|990\s*pro|980\s*pro|p3\s*plus|p310|nv3|exceria|t500|fury\s*renegade)\b",
     re.IGNORECASE,
 )
 # Evita "pcie5" senza ".0" per non confondere PSU "MSI MPG A850G PCIE5" con SSD PCIe 5.0!
 RE_PCIE5_SSD = re.compile(r"\b(?:pcie\s*5\.0|gen\s*5|nm1090|t700|t705|mp700|9100\s*pro)\b", re.IGNORECASE)
-RE_SATA_HDD = re.compile(r"\b(?:hdd|hard\s*disk|sata|2\.5\"|esterno|external|usb\s*3)\b", re.IGNORECASE)
+RE_SATA_HDD = re.compile(
+    r"\b(?:hdd|hard\s*disk|sata|esterno|external|usb\s*3)\b|\b(?:2\.5|3[.,]5)\s*(?:zoll\b|\"|poll(?:ici)?\b)",
+    re.IGNORECASE,
+)
 
 RE_PSU = re.compile(r"\b(750|850|1000|1200)\s*w\b|rm850|a850gl|atx\s*3\.[01]|12v-?2x6", re.IGNORECASE)
 RE_PC_HINT = re.compile(
-    r"\b(?:pc\s+(?:completo|gaming|fisso|desktop|assemblato|vr)|computer\s+(?:fisso|gaming|completo)|build\s+(?:completa|gaming|am5)|workstation)\b",
+    r"\b(?:pc\s+(?:completo|gaming|gamer|fisso|fixe|desktop|assemblato|vr)|gaming[-\s]?pc|computer\s+(?:fisso|gaming|completo)|build\s+(?:completa|gaming|am5)|workstation)\b",
     re.IGNORECASE,
 )
 RE_BUNDLE_HINT = re.compile(r"\b(?:blocco|combo|kit\s+upgrade|bundle)\b", re.IGNORECASE)
@@ -98,7 +101,7 @@ RE_PRICE_AFTER_CUR = re.compile(
     re.IGNORECASE,
 )
 RE_PRICE_BEFORE_CUR = re.compile(
-    rf"(?<![0-9])({_NUM_THOUSANDS}|{_NUM_PLAIN})[ \t]*(?:€|\beur\b|\beuro\b)",
+    rf"(?<![0-9a-zA-Z.,])({_NUM_THOUSANDS}|{_NUM_PLAIN})[ \t]*(?:€|\beur\b|\beuro\b)",
     re.IGNORECASE,
 )
 RE_PRICE_LABELED = re.compile(
@@ -120,7 +123,7 @@ RE_VISTO_PIACIUTO = re.compile(r"\bvisto\s+e\s+piaciuto\b", re.IGNORECASE)
 
 # Finestra ampia (fino a 65 char) per evitare di confondere 16GB VRAM di modelli lunghi (es. PNY Epic-X RGB Triple Fan Plus OC 16GB) con 16GB RAM
 RE_GPU_VRAM = re.compile(
-    r"(?:(?:rtx\s*)?(?:5080|5070\s*ti|4080\s*(?:super|s)?|4070\s*ti\s*super)[^,\n]{0,65}?\b16\s*g(?:b)?\b|\b16\s*gb\s*(?:vram|gddr[67]|oc)\b)",
+    r"(?:(?:rtx\s*)?(?:5080|5070\s*ti|4080\s*(?:super|s)?|4070\s*ti\s*super)[^,\n]{0,65}?\b16\s*(?:gb|go|g)\b|\b16\s*(?:gb|go)\s*(?:vram|gddr[67]|oc)\b)",
     re.IGNORECASE,
 )
 
@@ -492,8 +495,11 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
             and not has_mobo
             and not cpu
         ):
-            # Evita che un kit 16GB/8GB erediti "32gb" dall'oggetto di una ricerca salvata eBay/email
-            if RE_SMALL_RAM.search(listing.title) and not (RE_RAM_32.search(listing.title) or RE_RAM_64.search(listing.title)):
+            # Evita che un kit 16GB/8GB o titolo troncato eBay erediti "32gb" dall'oggetto della ricerca salvata
+            has_title_ram_ok = bool(RE_RAM_32.search(listing.title) or RE_RAM_64.search(listing.title))
+            if listing.source_id == "email_ebay" and not has_title_ram_ok:
+                return None
+            if RE_SMALL_RAM.search(listing.title) and not has_title_ram_ok:
                 return None
             category = "ram_ddr5_32gb"
         elif (
@@ -504,8 +510,11 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
             and not cpu
             and not has_mobo
         ):
-            # Evita che SSD 512GB/1TB (es. suggeriti da eBay) ereditino "2tb" dall'oggetto della ricerca salvata!
-            if RE_SMALL_SSD.search(listing.title) and not (RE_SSD_2TB.search(listing.title) or RE_SSD_4TB.search(listing.title)):
+            # Evita che SSD 512GB/1TB o titoli troncati eBay ("WD BLACK SN7...") ereditino "2tb" dall'oggetto email!
+            has_title_ssd_ok = bool(RE_SSD_2TB.search(listing.title) or RE_SSD_4TB.search(listing.title))
+            if listing.source_id == "email_ebay" and not has_title_ssd_ok:
+                return None
+            if RE_SMALL_SSD.search(listing.title) and not has_title_ssd_ok:
                 return None
             category = "ssd_2tb_pcie4"
         else:
@@ -593,16 +602,23 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
                     reasons.append(f"PC completo 2TB trattabile — +{delta} € sul cap netto {net_cap} €")
 
             # Target di trattativa dinamico (coerente con CPU e storage!)
-            t_high = 2450 if (any(x in cpu for x in ("9850X3D", "9800X3D", "9950X3D")) or is_5080) else net_cap
+            t_high = 2450 if (any(x in cpu for x in ("9850X3D", "9800X3D", "9950X3D", "9900X3D")) or is_5080) else net_cap
             if "1TB" in storage:
                 t_high -= 100
-            if cpu and "X3D" not in cpu:
+            if cpu and "Intel" in cpu:
+                t_high -= 300
+            elif cpu and "X3D" not in cpu:
                 t_high -= 165
-            t_low = max(1950, t_high - 100)
+            t_low = max(1850, t_high - 100)
             if effective_price <= net_cap:
                 target_hint = f"Già entro cap netto ({net_cap} €): chiudi subito se supera il test!"
             else:
-                extra_note = " (lascia margine upgrade X3D)" if (cpu and "X3D" not in cpu) else ""
+                if cpu and "Intel" in cpu:
+                    extra_note = " (piattaforma Intel, non aggiornabile a X3D)"
+                elif cpu and "X3D" not in cpu:
+                    extra_note = " (lascia margine upgrade X3D)"
+                else:
+                    extra_note = ""
                 target_hint = f"Target trattativa: {t_low:,} – {t_high:,} €{extra_note}".replace(",", ".")
 
         elif category == "pc_4080super":
@@ -706,8 +722,9 @@ def evaluate_listing(listing: RawListing, rules: dict[str, Any]) -> EvaluatedDea
     if category == "ssd_2tb_pcie4" and RE_PCIE5_SSD.search(full_text):
         reasons.append("PCIe 5.0 a prezzo da PCIe 4.0!")
 
-    # Per PC trattabili (TCO > cap netto), cap massimo a 87 così 90-100 resta riservato ai veri affari pronti!
-    if is_pc_cat and effective_price is not None and effective_price > net_cap and verdict != "HOT_5080":
+    # Per PC trattabili (TCO > cap netto, o > hot_max per 5080), cap massimo a 87 così 90-100 resta riservato ai veri affari pronti!
+    cap_for_score = hot_max if category == "pc_5080" else net_cap
+    if is_pc_cat and effective_price is not None and effective_price > cap_for_score:
         score = min(87, score)
 
     score = max(0, min(100, score))

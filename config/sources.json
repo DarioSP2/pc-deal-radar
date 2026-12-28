@@ -45,9 +45,23 @@
       "kind": "pepper_rss"
     },
     {
+      "id": "mydealz_pc",
+      "name": "MyDealz.de PC Gaming (Preassemblati UE)",
+      "url": "https://www.mydealz.de/rss/gruppe/gaming-pc",
+      "enabled": true,
+      "kind": "pepper_rss"
+    },
+    {
       "id": "dealabs_gpu",
       "name": "Dealabs.com GPU (Offerte UE)",
       "url": "https://www.dealabs.com/rss/groupe/cartes-graphiques",
+      "enabled": true,
+      "kind": "pepper_rss"
+    },
+    {
+      "id": "dealabs_pc",
+      "name": "Dealabs.com PC Fissi (Preassemblati UE)",
+      "url": "https://www.dealabs.com/rss/groupe/ordinateurs-de-bureau",
       "enabled": true,
       "kind": "pepper_rss"
     }

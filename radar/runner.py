@@ -81,7 +81,7 @@ def _deal_from_dict(d: dict[str, Any]) -> EvaluatedDeal:
 
 FLASH_AMAZON_SOURCES = {"tg_justtrackit", "email_keepa"}
 FLASH_AMAZON_TTL_HOURS = 24
-PEPPER_EU_SOURCES = {"mydealz_gpu", "mydealz_ram", "mydealz_ssd", "dealabs_gpu"}
+PEPPER_EU_SOURCES = {"mydealz_gpu", "mydealz_ram", "mydealz_ssd", "mydealz_pc", "dealabs_gpu", "dealabs_pc"}
 PEPPER_EU_TTL_HOURS = 72
 
 
@@ -607,6 +607,9 @@ def run_radar(
             continue
         evaluated = evaluate_listing(item, rules)
         if evaluated is None:
+            # Rimuove subito eventuali deal "zombie" precedentemente salvati se ora vengono esclusi da rules.json o venduti
+            if not item.is_manual and item.id in existing_deals:
+                del existing_deals[item.id]
             continue
 
         if item.id in archived_ids:
@@ -666,8 +669,13 @@ def run_radar(
             or (
                 d.category == "ssd_2tb_pcie4"
                 and not d.is_manual
-                and bool(re.search(r"\b(?:1\s*tb|512\s*gb|500\s*gb|256\s*gb)\b", d.title or "", re.IGNORECASE))
-                and not bool(re.search(r"\b(?:2\s*tb|4\s*tb)\b", d.title or "", re.IGNORECASE))
+                and (
+                    (
+                        bool(re.search(r"\b(?:1\s*(?:tb|to)|512\s*(?:gb|go)|500\s*(?:gb|go)|256\s*(?:gb|go))\b", d.title or "", re.IGNORECASE))
+                        or d.source_id == "email_ebay"
+                    )
+                    and not bool(re.search(r"\b(?:2\s*(?:tb|to)|4\s*(?:tb|to))\b", d.title or "", re.IGNORECASE))
+                )
             )
         )
         if (
