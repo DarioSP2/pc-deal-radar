@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T19:40:49.486312+00:00",
+    "generated_at_utc": "2026-12-28T20:20:50.697211+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,7 +58,7 @@
       }
     },
     "counts": {
-      "active_total": 8,
+      "active_total": 9,
       "hot_5070ti": 1,
       "watch_5070ti": 6,
       "affarone_4080s": 0,
@@ -131,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T19:40:44.025432+00:00"
+      "checked_at": "2026-12-28T20:20:42.722794+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -140,7 +140,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T19:40:44.025432+00:00"
+      "checked_at": "2026-12-28T20:20:42.722794+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -149,7 +149,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T19:40:44.025432+00:00"
+      "checked_at": "2026-12-28T20:20:42.722794+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -158,16 +158,16 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T19:40:44.025432+00:00"
+      "checked_at": "2026-12-28T20:20:42.722794+00:00"
     },
     {
       "source_id": "mydealz_ram",
       "name": "MyDealz.de RAM DDR5 (Offerte UE)",
       "status": "ok",
-      "fetched": 17,
-      "matched": 1,
-      "message": "17 thread letti",
-      "checked_at": "2026-12-28T19:40:44.025432+00:00"
+      "fetched": 18,
+      "matched": 2,
+      "message": "18 thread letti",
+      "checked_at": "2026-12-28T20:20:42.722794+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -176,7 +176,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T19:40:44.025432+00:00"
+      "checked_at": "2026-12-28T20:20:42.722794+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -185,7 +185,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T19:40:44.025432+00:00"
+      "checked_at": "2026-12-28T20:20:42.722794+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -194,7 +194,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T19:40:46.823404+00:00"
+      "checked_at": "2026-12-28T20:20:44.643931+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -203,7 +203,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T19:40:46.823404+00:00"
+      "checked_at": "2026-12-28T20:20:44.643931+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -212,7 +212,7 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T19:40:46.823418+00:00"
+      "checked_at": "2026-12-28T20:20:44.643945+00:00"
     },
     {
       "source_id": "email_hub",
@@ -221,7 +221,7 @@
       "fetched": 50,
       "matched": 8,
       "message": "22 email da PC-Radar + 4 bozze Muse → 50 voci",
-      "checked_at": "2026-12-28T19:40:47.872093+00:00"
+      "checked_at": "2026-12-28T20:20:45.430814+00:00"
     }
   ],
   "deals": [
@@ -488,6 +488,36 @@
       "target_price_hint": "Target ibrido: ≤ 190 €",
       "published_at": "Mon, 28 Dec 2026 11:28:02 -0700",
       "first_seen_at": "2026-12-28T18:31:16.195391+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "mydealz_ram-335985d70338",
+      "title": "Synesto Weihnachts-VPS / vServer – 6 vCPU Ryzen 9, 11,9 GB DDR5, 150 GB NVMe RAID 1, IPv4, Prepaid 8,99 €/30 Tage",
+      "url": "https://www.mydealz.de/deals/synesto-weihnachts-vps-vserver-6-vcpu-ryzen-9-119-gb-ddr5-150-gb-nvme-raid-1-ipv4-prepaid-899-eur30-tage-2903179?utm_source=rss&utm_medium=rss&utm_campaign=group-arbeitsspeicher&utm_content=synesto-weihnachts-vps-vserver-6-vcpu-ryzen-9-119-gb-ddr5-150-gb-nvme-raid-1-ipv4-prepaid-899-eur30-tage-2903179",
+      "source": "MyDealz.de RAM DDR5 (Offerte UE)",
+      "source_id": "mydealz_ram",
+      "category": "am5_bundle",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 52,
+      "price": 99.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "—",
+      "cpu": "Ryzen 9 7950X3D",
+      "ram": "DDR5 (GB da confermare)",
+      "storage": "",
+      "psu": "",
+      "effective_price": 99.0,
+      "discount_pct": null,
+      "reasons": [],
+      "warnings": [
+        "Prezzo parziale/singolo pezzo (99 €): verifica se riferito all'intero blocco"
+      ],
+      "target_price_hint": "",
+      "published_at": "Mon, 28 Dec 2026 21:16:31 +0100",
+      "first_seen_at": "2026-12-28T20:20:50.593040+00:00",
       "is_manual": false,
       "status": "nuovo",
       "notes": ""

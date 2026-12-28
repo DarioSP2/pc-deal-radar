@@ -327,7 +327,8 @@
     "dealabs_gpu-4cc485d60f03": "2026-12-28T19:01:18.226736+00:00",
     "dealabs_gpu-8c0ab8e8ac7f": "2026-12-28T19:01:18.226736+00:00",
     "dealabs_gpu-2f676f48274d": "2026-12-28T19:01:18.226736+00:00",
-    "email_keepa-1a6932aada98": "2026-12-28T19:01:18.226736+00:00"
+    "email_keepa-1a6932aada98": "2026-12-28T19:01:18.226736+00:00",
+    "mydealz_ram-335985d70338": "2026-12-28T20:20:50.562683+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -360,7 +361,7 @@
     "dealabs_gpu-266396c9c5f6"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-28T19:40:49.317915+00:00",
+  "last_run_utc": "2026-12-28T20:20:50.562683+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -658,6 +659,36 @@
       "is_manual": false,
       "status": "nuovo",
       "notes": ""
+    },
+    {
+      "id": "mydealz_ram-335985d70338",
+      "title": "Synesto Weihnachts-VPS / vServer – 6 vCPU Ryzen 9, 11,9 GB DDR5, 150 GB NVMe RAID 1, IPv4, Prepaid 8,99 €/30 Tage",
+      "url": "https://www.mydealz.de/deals/synesto-weihnachts-vps-vserver-6-vcpu-ryzen-9-119-gb-ddr5-150-gb-nvme-raid-1-ipv4-prepaid-899-eur30-tage-2903179?utm_source=rss&utm_medium=rss&utm_campaign=group-arbeitsspeicher&utm_content=synesto-weihnachts-vps-vserver-6-vcpu-ryzen-9-119-gb-ddr5-150-gb-nvme-raid-1-ipv4-prepaid-899-eur30-tage-2903179",
+      "source": "MyDealz.de RAM DDR5 (Offerte UE)",
+      "source_id": "mydealz_ram",
+      "category": "am5_bundle",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 52,
+      "price": 99.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "—",
+      "cpu": "Ryzen 9 7950X3D",
+      "ram": "DDR5 (GB da confermare)",
+      "storage": "",
+      "psu": "",
+      "effective_price": 99.0,
+      "discount_pct": null,
+      "reasons": [],
+      "warnings": [
+        "Prezzo parziale/singolo pezzo (99 €): verifica se riferito all'intero blocco"
+      ],
+      "target_price_hint": "",
+      "published_at": "Mon, 28 Dec 2026 21:16:31 +0100",
+      "first_seen_at": "2026-12-28T20:20:50.593040+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
     }
   ],
   "source_health": [
@@ -668,7 +699,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T19:40:44.025432+00:00"
+      "checked_at": "2026-12-28T20:20:42.722794+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -677,7 +708,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T19:40:44.025432+00:00"
+      "checked_at": "2026-12-28T20:20:42.722794+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -686,7 +717,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T19:40:44.025432+00:00"
+      "checked_at": "2026-12-28T20:20:42.722794+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -695,16 +726,16 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T19:40:44.025432+00:00"
+      "checked_at": "2026-12-28T20:20:42.722794+00:00"
     },
     {
       "source_id": "mydealz_ram",
       "name": "MyDealz.de RAM DDR5 (Offerte UE)",
       "status": "ok",
-      "fetched": 17,
-      "matched": 1,
-      "message": "17 thread letti",
-      "checked_at": "2026-12-28T19:40:44.025432+00:00"
+      "fetched": 18,
+      "matched": 2,
+      "message": "18 thread letti",
+      "checked_at": "2026-12-28T20:20:42.722794+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -713,7 +744,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T19:40:44.025432+00:00"
+      "checked_at": "2026-12-28T20:20:42.722794+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -722,7 +753,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T19:40:44.025432+00:00"
+      "checked_at": "2026-12-28T20:20:42.722794+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -731,7 +762,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T19:40:46.823404+00:00"
+      "checked_at": "2026-12-28T20:20:44.643931+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -740,7 +771,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T19:40:46.823404+00:00"
+      "checked_at": "2026-12-28T20:20:44.643931+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -749,7 +780,7 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T19:40:46.823418+00:00"
+      "checked_at": "2026-12-28T20:20:44.643945+00:00"
     },
     {
       "source_id": "email_hub",
@@ -758,7 +789,7 @@
       "fetched": 50,
       "matched": 8,
       "message": "22 email da PC-Radar + 4 bozze Muse → 50 voci",
-      "checked_at": "2026-12-28T19:40:47.872093+00:00"
+      "checked_at": "2026-12-28T20:20:45.430814+00:00"
     }
   ],
   "notified_signatures": [

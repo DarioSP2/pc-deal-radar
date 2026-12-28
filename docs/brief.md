@@ -1,10 +1,10 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-28T19:40:49.486312+00:00`
+- **Aggiornato (UTC):** `2026-12-28T20:20:50.697211+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.200 €` PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
-- **Conteggi attivi:** `6` PC completi · `2` GPU/componenti ibridi · `1` HOT 5070 Ti/5080 · `6` trattabili.
+- **Conteggi attivi:** `6` PC completi · `3` GPU/componenti ibridi · `1` HOT 5070 Ti/5080 · `6` trattabili.
 
 ## 1. PC Completi Attivi (ordinati per Score TCO)
 
@@ -76,6 +76,7 @@
 |---:|---|---|---:|---:|---|---|---|
 | 95/100 | `HOT_HYBRID` | `ssd_2tb_pcie4` | 101 € | -65% | eBay UE (Alert) | Western Digital WD BLACK SN7... | https://www.ebay.it/itm/840251680149 |
 | 83/100 | `HOT_5070TI` | `gpu_5070ti` | 1.249,99 € | -22% | Keepa Amazon (Alert) | ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF (Amazon Usato) | https://www.amazon.it/dp/B0F4359C6F?aod=1 |
+| 52/100 | `CHECK_NO_PRICE` | `am5_bundle` | 99 € | — | MyDealz.de RAM DDR5 (Offerte UE) | Synesto Weihnachts-VPS / vServer – 6 vCPU Ryzen 9, 11,9 GB DDR5, 150 GB NVMe RAID 1, IPv4, Prepaid 8,99 €/30 Tage | https://www.mydealz.de/deals/synesto-weihnachts-vps-vserver-6-vcpu-ryzen-9-119-gb-ddr5-150-gb-nvme-raid-1-ipv4-prepaid-899-eur30-tage-2903179?utm_source=rss&utm_medium=rss&utm_campaign=group-arbeitsspeicher&utm_content=synesto-weihnachts-vps-vserver-6-vcpu-ryzen-9-119-gb-ddr5-150-gb-nvme-raid-1-ipv4-prepaid-899-eur30-tage-2903179 |
 
 ## 3. Calcolatore Ibrido Live (vs Cap netto 2.415 €)
 
@@ -92,7 +93,7 @@
 
 - **DrivingItalia Mercatino Sim-Racing** (`ok`): 3 thread letti (letti=3, match=0)
 - **MyDealz.de GPU (Offerte UE)** (`ok`): 30 thread letti (letti=30, match=2)
-- **MyDealz.de RAM DDR5 (Offerte UE)** (`ok`): 17 thread letti (letti=17, match=1)
+- **MyDealz.de RAM DDR5 (Offerte UE)** (`ok`): 18 thread letti (letti=18, match=2)
 - **MyDealz.de SSD NVMe (Offerte UE)** (`ok`): 30 thread letti (letti=30, match=0)
 - **Dealabs.com GPU (Offerte UE)** (`ok`): 30 thread letti (letti=30, match=1)
 - **Telegram @JustTrackIt (Amazon Drop)** (`ok`): 20 post pubblici letti da @JustTrackIt (letti=20, match=2)
