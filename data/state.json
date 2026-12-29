@@ -397,7 +397,24 @@
     "tg_justtrackit-7b8ece88b690": "2026-12-29T04:40:49.469288+00:00",
     "tg_justtrackit-71a32d4d5ac4": "2026-12-29T06:31:03.990991+00:00",
     "tg_justtrackit-1ed3b89f40e6": "2026-12-29T07:31:05.283258+00:00",
-    "mydealz_pc-bfb8cb05c434": "2026-12-29T09:31:17.892580+00:00"
+    "mydealz_pc-bfb8cb05c434": "2026-12-29T09:31:17.892580+00:00",
+    "tg_justtrackit-d2e19499f2ed": "2026-12-29T13:50:52.424785+00:00",
+    "tg_justtrackit-eb006f62dfe2": "2026-12-29T13:50:52.424785+00:00",
+    "tg_justtrackit-0e3fed77e1c6": "2026-12-29T13:50:52.424785+00:00",
+    "tg_justtrackit-cd18a64e3a39": "2026-12-29T13:50:52.424785+00:00",
+    "tg_justtrackit-f022867d6d4f": "2026-12-29T13:50:52.424785+00:00",
+    "tg_justtrackit-417f80e8215a": "2026-12-29T13:50:52.424785+00:00",
+    "email_ebay-e8dc599eb420": "2026-12-29T13:50:52.424785+00:00",
+    "email_ebay-687e192d776f": "2026-12-29T13:50:52.424785+00:00",
+    "email_ebay-f0e12697a8fa": "2026-12-29T13:50:52.424785+00:00",
+    "email_ebay-33cdcd2b1f51": "2026-12-29T13:50:52.424785+00:00",
+    "email_ebay-380417833a6e": "2026-12-29T13:50:52.424785+00:00",
+    "email_ebay-e12c907422b4": "2026-12-29T13:50:52.424785+00:00",
+    "email_ebay-ac6f4cc5061b": "2026-12-29T13:50:52.424785+00:00",
+    "email_ebay-2d3b3fcb0677": "2026-12-29T13:50:52.424785+00:00",
+    "email_ebay-e01b07cc323b": "2026-12-29T13:50:52.424785+00:00",
+    "email_ebay-e3d061fefab5": "2026-12-29T13:50:52.424785+00:00",
+    "email_ebay-9865789f5148": "2026-12-29T13:50:52.424785+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -433,7 +450,7 @@
     "tg_justtrackit-1ed3b89f40e6"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-29T11:48:12.334333+00:00",
+  "last_run_utc": "2026-12-29T13:50:52.424785+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -740,7 +757,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T09:30:57.961915+00:00"
+      "checked_at": "2026-12-29T13:50:46.301785+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -749,7 +766,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T09:30:57.961915+00:00"
+      "checked_at": "2026-12-29T13:50:46.301785+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -758,7 +775,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-29T09:30:57.961915+00:00"
+      "checked_at": "2026-12-29T13:50:46.301785+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -767,7 +784,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T09:30:57.961915+00:00"
+      "checked_at": "2026-12-29T13:50:46.301785+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -776,7 +793,7 @@
       "fetched": 17,
       "matched": 1,
       "message": "17 thread letti",
-      "checked_at": "2026-12-29T09:30:57.961915+00:00"
+      "checked_at": "2026-12-29T13:50:46.301785+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -785,7 +802,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T09:30:57.961915+00:00"
+      "checked_at": "2026-12-29T13:50:46.301785+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -794,7 +811,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T09:30:57.961915+00:00"
+      "checked_at": "2026-12-29T13:50:46.301785+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -803,7 +820,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T09:30:57.961915+00:00"
+      "checked_at": "2026-12-29T13:50:46.301785+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -812,7 +829,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T09:30:57.961915+00:00"
+      "checked_at": "2026-12-29T13:50:46.301785+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -821,7 +838,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T09:31:00.395048+00:00"
+      "checked_at": "2026-12-29T13:50:49.598937+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -830,7 +847,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T09:31:00.395048+00:00"
+      "checked_at": "2026-12-29T13:50:49.598937+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -839,16 +856,16 @@
       "fetched": 20,
       "matched": 0,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-29T09:31:00.395062+00:00"
+      "checked_at": "2026-12-29T13:50:49.598951+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 50,
+      "fetched": 61,
       "matched": 6,
-      "message": "27 email da PC-Radar + 4 bozze Muse → 50 voci",
-      "checked_at": "2026-12-29T09:31:01.080387+00:00"
+      "message": "28 email da PC-Radar + 4 bozze Muse → 61 voci",
+      "checked_at": "2026-12-29T13:50:50.442522+00:00"
     }
   ],
   "notified_signatures": [
