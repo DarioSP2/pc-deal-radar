@@ -392,7 +392,8 @@
     "dealabs_pc-adc8eb961a12": "2026-12-28T22:20:53.805285+00:00",
     "manual-4d4db21e38c9": "2026-12-28T22:27:38.007208+00:00",
     "manual-2d7235bf3f96": "2026-12-28T22:27:38.007208+00:00",
-    "tg_justtrackit-b9e8b788c3df": "2026-12-29T02:20:51.398789+00:00"
+    "tg_justtrackit-b9e8b788c3df": "2026-12-29T02:20:51.398789+00:00",
+    "tg_justtrackit-cc20334aca47": "2026-12-29T02:31:06.620169+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -422,10 +423,11 @@
     "email_ebay-25f7bbbfb047",
     "email_ebay-0eaa54c1f286",
     "email_keepa-1a6932aada98",
-    "dealabs_gpu-266396c9c5f6"
+    "dealabs_gpu-266396c9c5f6",
+    "tg_justtrackit-cc20334aca47"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-29T02:20:51.398789+00:00",
+  "last_run_utc": "2026-12-29T02:31:06.620169+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -722,6 +724,36 @@
       "is_manual": true,
       "status": "archiviato",
       "notes": "Archiviato per non falsare il calcolatore ibrido. Alert eBay a 101 €: probabile base d'asta o taglio da verificare direttamente su eBay prima di eventuale acquisto."
+    },
+    {
+      "id": "tg_justtrackit-cc20334aca47",
+      "title": "msi NVIDIA GeForce RTX 5070 Ti 16G Gaming Trio OC Scheda Grafica | 16GB GDDR7 (28 Gbps, 256 bit), PCIe 5.0, TRI FROZR 4 con 3 ventole STORMFORCE, RGB, HDMI 2.1b, DP 2.1b",
+      "url": "https://amzlink.to/az0DlwiNSZVs8",
+      "source": "Telegram @JustTrackIt (Amazon Drop)",
+      "source_id": "tg_justtrackit",
+      "category": "gpu_5070ti",
+      "verdict": "HOT_5070TI",
+      "score": 92,
+      "price": 1077.51,
+      "location": "Amazon / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": 1077.51,
+      "discount_pct": 32,
+      "reasons": [
+        "RTX 5070 Ti singola (-32% vs nuovo 1.596 €)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Con blocco AM5 usato (~650 €) → totale ~2227 € (tutto nuovo ~2567 €)",
+      "published_at": "2026-12-29T02:21:11+00:00",
+      "first_seen_at": "2026-12-29T02:31:06.814978+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
     }
   ],
   "source_health": [
@@ -732,7 +764,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T02:20:43.557046+00:00"
+      "checked_at": "2026-12-29T02:30:58.611819+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -741,7 +773,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T02:20:43.557046+00:00"
+      "checked_at": "2026-12-29T02:30:58.611819+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -750,7 +782,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-29T02:20:43.557046+00:00"
+      "checked_at": "2026-12-29T02:30:58.611819+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -759,7 +791,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T02:20:43.557046+00:00"
+      "checked_at": "2026-12-29T02:30:58.611819+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -768,7 +800,7 @@
       "fetched": 17,
       "matched": 1,
       "message": "17 thread letti",
-      "checked_at": "2026-12-29T02:20:43.557046+00:00"
+      "checked_at": "2026-12-29T02:30:58.611819+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -777,7 +809,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T02:20:43.557046+00:00"
+      "checked_at": "2026-12-29T02:30:58.611819+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -786,7 +818,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T02:20:43.557046+00:00"
+      "checked_at": "2026-12-29T02:30:58.611819+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -795,7 +827,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T02:20:43.557046+00:00"
+      "checked_at": "2026-12-29T02:30:58.611819+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -804,7 +836,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T02:20:43.557046+00:00"
+      "checked_at": "2026-12-29T02:30:58.611819+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -813,7 +845,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T02:20:46.739454+00:00"
+      "checked_at": "2026-12-29T02:31:01.573981+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -822,7 +854,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T02:20:46.739454+00:00"
+      "checked_at": "2026-12-29T02:31:01.573981+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -831,7 +863,7 @@
       "fetched": 20,
       "matched": 1,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-29T02:20:46.739470+00:00"
+      "checked_at": "2026-12-29T02:31:01.573996+00:00"
     },
     {
       "source_id": "email_hub",
@@ -840,7 +872,7 @@
       "fetched": 50,
       "matched": 6,
       "message": "22 email da PC-Radar + 4 bozze Muse → 50 voci",
-      "checked_at": "2026-12-29T02:20:47.427782+00:00"
+      "checked_at": "2026-12-29T02:31:02.228187+00:00"
     }
   ],
   "notified_signatures": [
@@ -866,7 +898,8 @@
     "email_subito|pc villa guardia — editing rtx 5070ti 64gb ram ddr5 + i|2700",
     "email_ebay|western digital wd black sn7...|101",
     "email_ebay|western digital gold 3,5 zol...|211",
-    "dealabs_gpu|pc fixe hp omen gt19-0027nf - ryzen 9 9900x3d, rtx 5080|2254"
+    "dealabs_gpu|pc fixe hp omen gt19-0027nf - ryzen 9 9900x3d, rtx 5080|2254",
+    "tg_justtrackit|msi nvidia geforce rtx 5070 ti 16g gaming trio oc sched|1078"
   ],
   "deleted_ids": [
     "tg_justtrackit-c0b61eabf067",
@@ -925,7 +958,8 @@
     "email_ebay-25f7bbbfb047": 101.0,
     "email_ebay-0eaa54c1f286": 211.0,
     "email_keepa-1a6932aada98": 1249.99,
-    "dealabs_gpu-266396c9c5f6": 2253.57
+    "dealabs_gpu-266396c9c5f6": 2253.57,
+    "tg_justtrackit-cc20334aca47": 1077.51
   },
   "notified_verdicts": {
     "email_muse-584ab1bea893": "WATCH_5070TI",
@@ -952,7 +986,8 @@
     "email_ebay-25f7bbbfb047": "HOT_HYBRID",
     "email_ebay-0eaa54c1f286": "HOT_HYBRID",
     "email_keepa-1a6932aada98": "HOT_5070TI",
-    "dealabs_gpu-266396c9c5f6": "HOT_5080"
+    "dealabs_gpu-266396c9c5f6": "HOT_5080",
+    "tg_justtrackit-cc20334aca47": "HOT_5070TI"
   },
   "archived_ids": []
 }
