@@ -1,6 +1,6 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-29T11:26:38.998266+00:00`
+- **Aggiornato (UTC):** `2026-12-29T11:48:12.339513+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
@@ -31,7 +31,7 @@
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 7700 · 32GB DDR5 · 2TB NVMe · 850W
 - **Target trattativa radar:** Target trattativa: 2.150 – 2.250 € (lascia margine upgrade X3D)
 - **Avvisi:** CPU non-X3D (Ryzen 7 7700): +200 € inclusi nel TCO per eventuale upgrade X3D
-- **Note:** Risposta Michael su Subito (29/12 11:56): disponibile, fattura LDLC diretta 1a mano del 22/05/2025 per Gainward RTX 5070 Ti Phoenix V1 (pagata 844,95 €), resto componenti Amazon 1a mano. Torna in Italia solo a fine gennaio. Ottimo Piano B se salta Prato il 30/12: target 2'150–2'200 € (max 2'250 € per margine upgrade X3D + nodo logistica Maranello/Modena).
+- **Note:** Risposta Michael (29/12 12:39): scatole originali di tutto, pellicola protettiva ancora sul case, vende per bisogno di soldi/trasferimento, rientra ultima settimana di gennaio (non prima del 18/01). Gainward 5070 Ti Phoenix V1 (fattura LDLC 1a mano 22/05/2025, 844,95 €), resto Amazon 1a mano, 2TB NM790. Forte Piano B: attendere esito Prato entro 30/12, poi eventuale offerta 2'150–2'200 € (max 2'250 € con margine X3D).
 - **Link:** https://www.facebook.com/marketplace/item/2066559547358734
 
 ### 3. PC Genova (GE) — Ryzen 7 7800X3D + Palit RTX 5070 Ti GamingPro-S + MSI B650 + 32GB DDR5 6000 + 1TB NVMe
