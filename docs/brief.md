@@ -1,6 +1,6 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-29T20:50:53.913592+00:00`
+- **Aggiornato (UTC):** `2026-12-29T21:09:11.265669+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
@@ -18,12 +18,12 @@
 | 6 | 71/100 | `WATCH_5070TI` | 2.800 € | 2.950 € | +535 € | Crevalcore (BO) | PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360 |
 
 ### 1. PC Ferrara (FE) — Ryzen 7 9850X3D + Gigabyte RTX 5070 Ti Gaming OC + MSI MPG White + 32GB DDR5 + 1TB NVMe + AIO 360
-- **Verdetto / Score:** `WATCH_5070TI` · **87/100** · Stato: `nuovo` · Fonte: Subito.it (via Remote AI)
+- **Verdetto / Score:** `WATCH_5070TI` · **87/100** · Stato: `contattato` · Fonte: Subito.it (via Remote AI)
 - **Prezzo:** 2.500 € | **TCO stimato:** 2.650 € | **Zona:** Ferrara (FE)
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 9850X3D · 32GB DDR5 · 1TB NVMe PCIe 5.0
 - **Target trattativa radar:** Target trattativa: 2.250 – 2.350 €
 - **Avvisi:** Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe
-- **Note:** RIBASSO 29/12 21:08: 2'700 -> 2'500 € (-200 € in 48h, 4 like, Fai una Proposta attivo). Da foto: Gigabyte 5070 Ti Gaming OC (3,5 slot), mobo MSI MPG bianca Lightning Gen 5, AIO 360 Breunor, Breunor ~6 mesi (garanzia residua ~18 mesi). Da verificare in turno 1: PSU, RAM CL, fattura/sigilli Breunor e scatole. Treno Bologna-Ferrara 30 min (~10 € A/R). Target reale 2'300-2'400 €.
+- **Note:** Ribasso 29/12 21:08 (2'700 -> 2'500 €, 4 like). Contattata Kristina su Subito 29/12 22:07 (turno 1 pulito senza cifre: ritiro a mano dal 15/01 + richiesta scheda ordine Breunor con modelli esatti e data acquisto). Da foto: Gigabyte 5070 Ti Gaming OC, MSI MPG bianca Lightning Gen 5, AIO 360 Breunor (verificare se PSU 750W di serie o 850W). Treno BO-FE 30 min (~10 € A/R). Target turno 2: 2'300-2'400 € (max 2'250-2'300 € se PSU mediocre).
 - **Link:** https://www.subito.it/informatica/pc-da-gaming-5070-ti-ryzen-9850x3d-ferrara-673181118.htm
 
 ### 2. PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade

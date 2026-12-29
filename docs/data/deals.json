@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-29T20:50:53.913592+00:00",
+    "generated_at_utc": "2026-12-29T21:09:11.265669+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -275,8 +275,8 @@
       "published_at": "2026-12-29T20:47:17.069848+00:00",
       "first_seen_at": "2026-12-28T14:25:00.213564+00:00",
       "is_manual": true,
-      "status": "nuovo",
-      "notes": "RIBASSO 29/12 21:08: 2'700 -> 2'500 € (-200 € in 48h, 4 like, Fai una Proposta attivo). Da foto: Gigabyte 5070 Ti Gaming OC (3,5 slot), mobo MSI MPG bianca Lightning Gen 5, AIO 360 Breunor, Breunor ~6 mesi (garanzia residua ~18 mesi). Da verificare in turno 1: PSU, RAM CL, fattura/sigilli Breunor e scatole. Treno Bologna-Ferrara 30 min (~10 € A/R). Target reale 2'300-2'400 €."
+      "status": "contattato",
+      "notes": "Ribasso 29/12 21:08 (2'700 -> 2'500 €, 4 like). Contattata Kristina su Subito 29/12 22:07 (turno 1 pulito senza cifre: ritiro a mano dal 15/01 + richiesta scheda ordine Breunor con modelli esatti e data acquisto). Da foto: Gigabyte 5070 Ti Gaming OC, MSI MPG bianca Lightning Gen 5, AIO 360 Breunor (verificare se PSU 750W di serie o 850W). Treno BO-FE 30 min (~10 € A/R). Target turno 2: 2'300-2'400 € (max 2'250-2'300 € se PSU mediocre)."
     },
     {
       "id": "lead-prato-5070ti",
