@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-29T09:23:24.317667+00:00",
+    "generated_at_utc": "2026-12-29T09:28:29.880739+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -309,7 +309,7 @@
       "first_seen_at": "2026-12-27T20:57:47.313634+00:00",
       "is_manual": true,
       "status": "contattato",
-      "notes": "ASUS TUF Gaming B650-E WiFi, 32GB DDR5, Lexar NM790 2TB PCIe 4.0, Thermalright Royal Knight 120, Enermax Revolution III 850W Gold ATX 3.1, fatture 2025. Contattato il 22/12 a 2.200 €, nessuna risposta. Breve follow-up il 2–3 gennaio a 2.200–2.250 € max (margine upgrade X3D)."
+      "notes": "ASUS TUF B650-E WiFi, 32GB DDR5, Lexar NM790 2TB, Royal Knight 120, Enermax Revolution III 850W ATX 3.1, fatture 2025. Contattato su FB il 22/12 (2'200 €, nessuna risposta); ricontattato pulito su Subito il 29/12 (disponibilità, modello 5070 Ti, fatture, ritiro dal 15/01). Senza stazione treni (Modena+bus): piano C, target 2'150–2'250 €."
     },
     {
       "id": "manual-5f8318ba8c94",
@@ -446,8 +446,8 @@
       "published_at": "2026-12-27T11:50:00+01:00",
       "first_seen_at": "2026-12-27T20:57:47.313289+00:00",
       "is_manual": true,
-      "status": "trattativa",
-      "notes": "Miglior hardware del lotto. RAM 6400 CL30 (capacità da confermare!), SSD 1TB Crucial, PSU MSI 850W Gold, preso ad agosto (anno da verificare). Target trattativa a inizio gennaio: 2.400–2.500 €."
+      "status": "contattato",
+      "notes": "Miglior hardware puro (9800X3D + Zotac 5070 Ti Solid + MSI B850 + AIO 360 + MSI 850W Gold), ma RAM 6'400 CL30 (GB da confermare), 1TB Crucial e anno acquisto (agosto) da verificare. Contattato su FB il 28/12, nessuna risposta finora. Target 2'250–2'350 € (max 2'400 € con 2° SSD differito)."
     },
     {
       "id": "manual-2d7235bf3f96",
