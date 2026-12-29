@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-29T18:01:27.809947+00:00",
+    "generated_at_utc": "2026-12-29T20:10:53.744849+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,7 +58,7 @@
       }
     },
     "counts": {
-      "active_total": 6,
+      "active_total": 7,
       "hot_5070ti": 0,
       "watch_5070ti": 6,
       "affarone_4080s": 0,
@@ -131,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T18:01:17.725940+00:00"
+      "checked_at": "2026-12-29T20:10:44.911074+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -140,16 +140,16 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T18:01:17.725940+00:00"
+      "checked_at": "2026-12-29T20:10:44.911074+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
       "name": "DrivingItalia Mercatino Sim-Racing",
-      "status": "error",
-      "fetched": 0,
+      "status": "ok",
+      "fetched": 3,
       "matched": 0,
-      "message": "ParseError: mismatched tag: line 93, column 2",
-      "checked_at": "2026-12-29T18:01:17.725940+00:00"
+      "message": "3 thread letti",
+      "checked_at": "2026-12-29T20:10:44.911074+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -158,7 +158,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T18:01:17.725940+00:00"
+      "checked_at": "2026-12-29T20:10:44.911074+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -167,7 +167,7 @@
       "fetched": 17,
       "matched": 1,
       "message": "17 thread letti",
-      "checked_at": "2026-12-29T18:01:17.725940+00:00"
+      "checked_at": "2026-12-29T20:10:44.911074+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -176,7 +176,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T18:01:17.725940+00:00"
+      "checked_at": "2026-12-29T20:10:44.911074+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -185,7 +185,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T18:01:17.725940+00:00"
+      "checked_at": "2026-12-29T20:10:44.911074+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -194,7 +194,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T18:01:17.725940+00:00"
+      "checked_at": "2026-12-29T20:10:44.911074+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -203,7 +203,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T18:01:17.725940+00:00"
+      "checked_at": "2026-12-29T20:10:44.911074+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -212,7 +212,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T18:01:21.577088+00:00"
+      "checked_at": "2026-12-29T20:10:48.661842+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -221,7 +221,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T18:01:21.577088+00:00"
+      "checked_at": "2026-12-29T20:10:48.661842+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -230,16 +230,16 @@
       "fetched": 20,
       "matched": 0,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-29T18:01:21.577102+00:00"
+      "checked_at": "2026-12-29T20:10:48.661857+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 61,
-      "matched": 6,
-      "message": "31 email da PC-Radar + 4 bozze Muse → 61 voci",
-      "checked_at": "2026-12-29T18:01:22.679169+00:00"
+      "fetched": 62,
+      "matched": 7,
+      "message": "32 email da PC-Radar + 4 bozze Muse → 62 voci",
+      "checked_at": "2026-12-29T20:10:49.546199+00:00"
     }
   ],
   "deals": [
@@ -448,6 +448,38 @@
       "is_manual": true,
       "status": "contattato",
       "notes": "Miglior hardware puro (9800X3D + Zotac 5070 Ti Solid + MSI B850 + AIO 360 + MSI 850W Gold), ma RAM 6'400 CL30 (GB da confermare), 1TB Crucial e anno acquisto (agosto) da verificare. Contattato su FB il 28/12 con apertura 2'400 € + 3 domande, nessuna risposta. Non insistere ora; TCO a 2'400 € = 2'550 € (+135 € sopra cap)."
+    },
+    {
+      "id": "email_subito-ec6a103ab156",
+      "title": "er-collapse: separate; background: #f9423a;\"> Vai all'annuncio <table cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" border=\"0\" style=",
+      "url": "https://www.subito.it/vi/673181118.htm?oldPrice=2700",
+      "source": "Subito.it (Alert)",
+      "source_id": "email_subito",
+      "category": "gpu_5070ti",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 51,
+      "price": null,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "Ryzen 7 9850X3D",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": null,
+      "discount_pct": null,
+      "reasons": [
+        "CPU top: Ryzen 7 9850X3D"
+      ],
+      "warnings": [
+        "Prezzo non rilevato automaticamente: apri l'annuncio"
+      ],
+      "target_price_hint": "",
+      "published_at": "Tue, 29 Dec 2026 20:08:00 +0000 (UTC)",
+      "first_seen_at": "2026-12-29T20:10:53.736647+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
     },
     {
       "id": "manual-2d7235bf3f96",
