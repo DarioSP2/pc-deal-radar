@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-29T07:31:05.550961+00:00",
+    "generated_at_utc": "2026-12-29T07:59:30.332362+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,8 +58,8 @@
       }
     },
     "counts": {
-      "active_total": 8,
-      "hot_5070ti": 2,
+      "active_total": 6,
+      "hot_5070ti": 0,
       "watch_5070ti": 6,
       "affarone_4080s": 0,
       "hybrid": 0,
@@ -72,10 +72,10 @@
   "hybrid_tracker": {
     "best_parts": {
       "gpu_5070ti": {
-        "price": 1077.51,
-        "is_live": true,
-        "title": "msi NVIDIA GeForce RTX 5070 Ti 16G Gaming Trio OC Scheda Grafica | 16GB GDDR7 (28 Gbps, 256 bit), PCIe 5.0, TRI FROZR 4 con 3 ventole STORMFORCE, RGB, HDMI 2.1b, DP 2.1b",
-        "url": "https://amzlink.to/az0DlwiNSZVs8"
+        "price": 1350,
+        "is_live": false,
+        "title": "Stima mercato dic 2026",
+        "url": ""
       },
       "gpu_4080super": {
         "price": 1050,
@@ -105,15 +105,15 @@
     "scenarios": [
       {
         "name": "Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti",
-        "total": 2231.51,
-        "under_cap": true,
-        "delta_vs_pcpp": 1232.57
+        "total": 2504,
+        "under_cap": false,
+        "delta_vs_pcpp": 960.08
       },
       {
         "name": "Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti",
-        "total": 2552.51,
+        "total": 2825,
         "under_cap": false,
-        "delta_vs_pcpp": 911.57
+        "delta_vs_pcpp": 639.08
       },
       {
         "name": "Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone)",
@@ -243,66 +243,6 @@
     }
   ],
   "deals": [
-    {
-      "id": "tg_justtrackit-cc20334aca47",
-      "title": "msi NVIDIA GeForce RTX 5070 Ti 16G Gaming Trio OC Scheda Grafica | 16GB GDDR7 (28 Gbps, 256 bit), PCIe 5.0, TRI FROZR 4 con 3 ventole STORMFORCE, RGB, HDMI 2.1b, DP 2.1b",
-      "url": "https://amzlink.to/az0DlwiNSZVs8",
-      "source": "Telegram @JustTrackIt (Amazon Drop)",
-      "source_id": "tg_justtrackit",
-      "category": "gpu_5070ti",
-      "verdict": "HOT_5070TI",
-      "score": 92,
-      "price": 1077.51,
-      "location": "Amazon / UE",
-      "is_local": false,
-      "gpu": "RTX 5070 Ti 16GB",
-      "cpu": "",
-      "ram": "",
-      "storage": "",
-      "psu": "",
-      "effective_price": 1077.51,
-      "discount_pct": 32,
-      "reasons": [
-        "RTX 5070 Ti singola (-32% vs nuovo 1.596 €)"
-      ],
-      "warnings": [],
-      "target_price_hint": "Con blocco AM5 usato (~650 €) → totale ~2227 € (tutto nuovo ~2567 €)",
-      "published_at": "2026-12-29T02:21:11+00:00",
-      "first_seen_at": "2026-12-29T02:31:06.814978+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
-    {
-      "id": "tg_justtrackit-71a32d4d5ac4",
-      "title": "PNY Scheda grafica GeForce RTX 5070 Ti OC 16GB GDDR7",
-      "url": "https://amzlink.to/az0jhwlqU4YqS",
-      "source": "Telegram @JustTrackIt (Amazon Drop)",
-      "source_id": "tg_justtrackit",
-      "category": "gpu_5070ti",
-      "verdict": "HOT_5070TI",
-      "score": 91,
-      "price": 1080.3,
-      "location": "Amazon / UE",
-      "is_local": false,
-      "gpu": "RTX 5070 Ti 16GB",
-      "cpu": "",
-      "ram": "",
-      "storage": "",
-      "psu": "",
-      "effective_price": 1080.3,
-      "discount_pct": 32,
-      "reasons": [
-        "RTX 5070 Ti singola (-32% vs nuovo 1.596 €)"
-      ],
-      "warnings": [],
-      "target_price_hint": "Con blocco AM5 usato (~650 €) → totale ~2230 € (tutto nuovo ~2570 €)",
-      "published_at": "2026-12-29T06:27:24+00:00",
-      "first_seen_at": "2026-12-29T06:31:04.186709+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
     {
       "id": "lead-prato-5070ti",
       "title": "PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade",
