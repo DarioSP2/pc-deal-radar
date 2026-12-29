@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-29T20:10:53.744849+00:00",
+    "generated_at_utc": "2026-12-29T20:47:17.074457+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,7 +58,7 @@
       }
     },
     "counts": {
-      "active_total": 7,
+      "active_total": 6,
       "hot_5070ti": 0,
       "watch_5070ti": 6,
       "affarone_4080s": 0,
@@ -244,6 +244,41 @@
   ],
   "deals": [
     {
+      "id": "manual-96567b3f50f9",
+      "title": "PC Ferrara (FE) — Ryzen 7 9850X3D + Gigabyte RTX 5070 Ti Gaming OC + MSI MPG White + 32GB DDR5 + 1TB NVMe + AIO 360",
+      "url": "https://www.subito.it/informatica/pc-da-gaming-5070-ti-ryzen-9850x3d-ferrara-673181118.htm",
+      "source": "Subito.it (via Remote AI)",
+      "source_id": "manual",
+      "category": "pc_5070ti",
+      "verdict": "WATCH_5070TI",
+      "score": 87,
+      "price": 2500.0,
+      "location": "Ferrara (FE)",
+      "is_local": true,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "Ryzen 7 9850X3D",
+      "ram": "32GB DDR5",
+      "storage": "1TB NVMe PCIe 5.0",
+      "psu": "",
+      "effective_price": 2650.0,
+      "discount_pct": null,
+      "reasons": [
+        "TCO stimato 2650 € (+150 € 2° SSD) — +235 € sul cap netto 2415 €",
+        "Ritiro comodo (Fascia 1 ≤45 min): Ferrara (FE)",
+        "CPU top: Ryzen 7 9850X3D",
+        "Menziona fattura/garanzia"
+      ],
+      "warnings": [
+        "Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe"
+      ],
+      "target_price_hint": "Target trattativa: 2.250 – 2.350 €",
+      "published_at": "2026-12-29T20:47:17.069848+00:00",
+      "first_seen_at": "2026-12-28T14:25:00.213564+00:00",
+      "is_manual": true,
+      "status": "nuovo",
+      "notes": "RIBASSO 29/12 21:08: 2'700 -> 2'500 € (-200 € in 48h, 4 like, Fai una Proposta attivo). Da foto: Gigabyte 5070 Ti Gaming OC (3,5 slot), mobo MSI MPG bianca Lightning Gen 5, AIO 360 Breunor, Breunor ~6 mesi (garanzia residua ~18 mesi). Da verificare in turno 1: PSU, RAM CL, fattura/sigilli Breunor e scatole. Treno Bologna-Ferrara 30 min (~10 € A/R). Target reale 2'300-2'400 €."
+    },
+    {
       "id": "lead-prato-5070ti",
       "title": "PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade",
       "url": "https://www.subito.it/informatica/pc-gaming-high-end-5070-ti-prato-659940202.htm",
@@ -381,40 +416,6 @@
       "notes": "Risposta Ismail (29/12 10:02): comprato da un amico (3a mano su tutto il PC, fattura Amazon altrui di PC assemblato), ha scatole. Dice offerte 2'400–2'450 € e nessuna fretta. Con 1TB G50 (+150 € SSD) TCO >= 2'550–2'600 €: fuori cap e peggio di Prato. Target reale <= 2'250 €; porta lasciata aperta per meta gennaio."
     },
     {
-      "id": "manual-96567b3f50f9",
-      "title": "PC Ferrara (FE) — Ryzen 7 9850X3D + Gigabyte RTX 5070 Ti 16GB + 32GB DDR5 6000 + 1TB NVMe + AIO MSI 360mm",
-      "url": "https://www.subito.it/informatica/pc-da-gaming-5070-ti-ryzen-9850x3d-ferrara-673181118.htm",
-      "source": "Subito.it (via Bot)",
-      "source_id": "manual",
-      "category": "pc_5070ti",
-      "verdict": "WATCH_5070TI",
-      "score": 79,
-      "price": 2700.0,
-      "location": "Ferrara (FE)",
-      "is_local": true,
-      "gpu": "RTX 5070 Ti 16GB",
-      "cpu": "Ryzen 7 9850X3D",
-      "ram": "32GB DDR5 6000",
-      "storage": "1TB NVMe",
-      "psu": "",
-      "effective_price": 2850.0,
-      "discount_pct": null,
-      "reasons": [
-        "TCO stimato 2850 € (+150 € 2° SSD) — +435 € sul cap netto 2415 €",
-        "Ritiro comodo (Fascia 1 ≤45 min): Ferrara (FE)",
-        "CPU top: Ryzen 7 9850X3D"
-      ],
-      "warnings": [
-        "Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe"
-      ],
-      "target_price_hint": "Target trattativa: 2.250 – 2.350 €",
-      "published_at": "2026-12-28T14:24:54.759513+00:00",
-      "first_seen_at": "2026-12-28T14:25:00.213564+00:00",
-      "is_manual": true,
-      "status": "nuovo",
-      "notes": "nuovo — Breunor (~6 mesi), case Noua, mobo/PSU/CL ignoti, 1 salvataggio, no contrattazione. Rivedere a metà gennaio verso 2'265 – 2'400 €."
-    },
-    {
       "id": "lead-crevalcore-5070ti",
       "title": "PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360",
       "url": "https://www.facebook.com/marketplace/item/1613020753835445",
@@ -448,38 +449,6 @@
       "is_manual": true,
       "status": "contattato",
       "notes": "Miglior hardware puro (9800X3D + Zotac 5070 Ti Solid + MSI B850 + AIO 360 + MSI 850W Gold), ma RAM 6'400 CL30 (GB da confermare), 1TB Crucial e anno acquisto (agosto) da verificare. Contattato su FB il 28/12 con apertura 2'400 € + 3 domande, nessuna risposta. Non insistere ora; TCO a 2'400 € = 2'550 € (+135 € sopra cap)."
-    },
-    {
-      "id": "email_subito-ec6a103ab156",
-      "title": "er-collapse: separate; background: #f9423a;\"> Vai all'annuncio <table cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" border=\"0\" style=",
-      "url": "https://www.subito.it/vi/673181118.htm?oldPrice=2700",
-      "source": "Subito.it (Alert)",
-      "source_id": "email_subito",
-      "category": "gpu_5070ti",
-      "verdict": "CHECK_NO_PRICE",
-      "score": 51,
-      "price": null,
-      "location": "Italia / UE",
-      "is_local": false,
-      "gpu": "RTX 5070 Ti 16GB",
-      "cpu": "Ryzen 7 9850X3D",
-      "ram": "",
-      "storage": "",
-      "psu": "",
-      "effective_price": null,
-      "discount_pct": null,
-      "reasons": [
-        "CPU top: Ryzen 7 9850X3D"
-      ],
-      "warnings": [
-        "Prezzo non rilevato automaticamente: apri l'annuncio"
-      ],
-      "target_price_hint": "",
-      "published_at": "Tue, 29 Dec 2026 20:08:00 +0000 (UTC)",
-      "first_seen_at": "2026-12-29T20:10:53.736647+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
     },
     {
       "id": "manual-2d7235bf3f96",

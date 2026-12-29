@@ -1,23 +1,32 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-29T20:10:53.744849+00:00`
+- **Aggiornato (UTC):** `2026-12-29T20:47:17.074457+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
-- **Conteggi attivi:** `6` PC completi · `1` GPU/componenti ibridi · `0` HOT 5070 Ti/5080 · `6` trattabili.
+- **Conteggi attivi:** `6` PC completi · `0` GPU/componenti ibridi · `0` HOT 5070 Ti/5080 · `6` trattabili.
 
 ## 1. PC Completi Attivi (ordinati per Score TCO)
 
 | # | Score | Verdetto | Prezzo | TCO | Delta vs Cap | Zona | Titolo |
 |---|---:|---|---:|---:|---:|---|---|
-| 1 | 84/100 | `WATCH_5070TI` | 2.600 € | 2.600 € | +185 € | Prato (PO) | PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade |
-| 2 | 81/100 | `WATCH_5070TI` | 2.499 € | 2.699 € | +284 € | Maranello (MO) | PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1 |
-| 3 | 81/100 | `WATCH_5070TI` | 2.600 € | 2.750 € | +335 € | Genova (GE) | PC Genova (GE) — Ryzen 7 7800X3D + Palit RTX 5070 Ti GamingPro-S + MSI B650 + 32GB DDR5 6000 + 1TB NVMe |
-| 4 | 81/100 | `WATCH_5070TI` | 2.650 € | 2.800 € | +385 € | Bologna (BO) | PC Bologna (BO) — Ryzen 7 7800X3D + PNY RTX 5070 Ti OC 16GB + 32GB CL38 + RM850e ATX 3.1 |
-| 5 | 79/100 | `WATCH_5070TI` | 2.700 € | 2.850 € | +435 € | Ferrara (FE) | PC Ferrara (FE) — Ryzen 7 9850X3D + Gigabyte RTX 5070 Ti 16GB + 32GB DDR5 6000 + 1TB NVMe + AIO MSI 360mm |
+| 1 | 87/100 | `WATCH_5070TI` | 2.500 € | 2.650 € | +235 € | Ferrara (FE) | PC Ferrara (FE) — Ryzen 7 9850X3D + Gigabyte RTX 5070 Ti Gaming OC + MSI MPG White + 32GB DDR5 + 1TB NVMe + AIO 360 |
+| 2 | 84/100 | `WATCH_5070TI` | 2.600 € | 2.600 € | +185 € | Prato (PO) | PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade |
+| 3 | 81/100 | `WATCH_5070TI` | 2.499 € | 2.699 € | +284 € | Maranello (MO) | PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1 |
+| 4 | 81/100 | `WATCH_5070TI` | 2.600 € | 2.750 € | +335 € | Genova (GE) | PC Genova (GE) — Ryzen 7 7800X3D + Palit RTX 5070 Ti GamingPro-S + MSI B650 + 32GB DDR5 6000 + 1TB NVMe |
+| 5 | 81/100 | `WATCH_5070TI` | 2.650 € | 2.800 € | +385 € | Bologna (BO) | PC Bologna (BO) — Ryzen 7 7800X3D + PNY RTX 5070 Ti OC 16GB + 32GB CL38 + RM850e ATX 3.1 |
 | 6 | 71/100 | `WATCH_5070TI` | 2.800 € | 2.950 € | +535 € | Crevalcore (BO) | PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360 |
 
-### 1. PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade
+### 1. PC Ferrara (FE) — Ryzen 7 9850X3D + Gigabyte RTX 5070 Ti Gaming OC + MSI MPG White + 32GB DDR5 + 1TB NVMe + AIO 360
+- **Verdetto / Score:** `WATCH_5070TI` · **87/100** · Stato: `nuovo` · Fonte: Subito.it (via Remote AI)
+- **Prezzo:** 2.500 € | **TCO stimato:** 2.650 € | **Zona:** Ferrara (FE)
+- **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 9850X3D · 32GB DDR5 · 1TB NVMe PCIe 5.0
+- **Target trattativa radar:** Target trattativa: 2.250 – 2.350 €
+- **Avvisi:** Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe
+- **Note:** RIBASSO 29/12 21:08: 2'700 -> 2'500 € (-200 € in 48h, 4 like, Fai una Proposta attivo). Da foto: Gigabyte 5070 Ti Gaming OC (3,5 slot), mobo MSI MPG bianca Lightning Gen 5, AIO 360 Breunor, Breunor ~6 mesi (garanzia residua ~18 mesi). Da verificare in turno 1: PSU, RAM CL, fattura/sigilli Breunor e scatole. Treno Bologna-Ferrara 30 min (~10 € A/R). Target reale 2'300-2'400 €.
+- **Link:** https://www.subito.it/informatica/pc-da-gaming-5070-ti-ryzen-9850x3d-ferrara-673181118.htm
+
+### 2. PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade
 - **Verdetto / Score:** `WATCH_5070TI` · **84/100** · Stato: `trattativa` · Fonte: Subito.it (Manuale)
 - **Prezzo:** 2.600 € | **TCO stimato:** 2.600 € | **Zona:** Prato (PO)
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 7800X3D · 32GB DDR5 6000 · 2TB NVMe · 850W
@@ -25,7 +34,7 @@
 - **Note:** Su proposta 2'350 € per il 15/01, venditore (28/12): risposta attesa entro mercoledì 30/12. Ordini Amazon 5-8/05/2025 (7800X3D, STRIX B850-F, FOIFKIN 6 PWM), GPU 5070 Ti 3ª mano eBay con fattura altrui. Appena conferma: chiedere ricevute residue, polistiroli scatola case/GPU e ritiro con prova (zero caparre).
 - **Link:** https://www.subito.it/informatica/pc-gaming-high-end-5070-ti-prato-659940202.htm
 
-### 2. PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1
+### 3. PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1
 - **Verdetto / Score:** `WATCH_5070TI` · **81/100** · Stato: `trattativa` · Fonte: Facebook Marketplace (Manuale)
 - **Prezzo:** 2.499 € | **TCO stimato:** 2.699 € | **Zona:** Maranello (MO)
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 7700 · 32GB DDR5 · 2TB NVMe · 850W
@@ -34,7 +43,7 @@
 - **Note:** Risposta Michael (29/12 12:39): scatole originali di tutto, pellicola protettiva ancora sul case, vende per bisogno di soldi/trasferimento, rientra ultima settimana di gennaio (non prima del 18/01). Gainward 5070 Ti Phoenix V1 (fattura LDLC 1a mano 22/05/2025, 844,95 €), resto Amazon 1a mano, 2TB NM790. Forte Piano B: attendere esito Prato entro 30/12, poi eventuale offerta 2'150–2'200 € (max 2'250 € con margine X3D).
 - **Link:** https://www.facebook.com/marketplace/item/2066559547358734
 
-### 3. PC Genova (GE) — Ryzen 7 7800X3D + Palit RTX 5070 Ti GamingPro-S + MSI B650 + 32GB DDR5 6000 + 1TB NVMe
+### 4. PC Genova (GE) — Ryzen 7 7800X3D + Palit RTX 5070 Ti GamingPro-S + MSI B650 + 32GB DDR5 6000 + 1TB NVMe
 - **Verdetto / Score:** `WATCH_5070TI` · **81/100** · Stato: `trattativa` · Fonte: Facebook Marketplace (via Bot/Muse)
 - **Prezzo:** 2.600 € | **TCO stimato:** 2.750 € | **Zona:** Genova (GE)
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 7800X3D · 32GB DDR5 6000 · 1TB NVMe
@@ -43,7 +52,7 @@
 - **Note:** Rifiutati 2'200 € (28/12 21:58); dice di aver rifiutato 2'300 €. Titano V7 (25/06/2025), B650, Palit 5070 Ti S, 1TB, sigillo vetro, PSU copiato da sito (no scatola). Non inseguire sopra 2'250 € (TCO > cap): porta lasciata aperta per inizio gennaio.
 - **Link:** https://www.facebook.com/marketplace/item/1345723434325687
 
-### 4. PC Bologna (BO) — Ryzen 7 7800X3D + PNY RTX 5070 Ti OC 16GB + 32GB CL38 + RM850e ATX 3.1
+### 5. PC Bologna (BO) — Ryzen 7 7800X3D + PNY RTX 5070 Ti OC 16GB + 32GB CL38 + RM850e ATX 3.1
 - **Verdetto / Score:** `WATCH_5070TI` · **81/100** · Stato: `contattato` · Fonte: Facebook Marketplace (Manuale)
 - **Prezzo:** 2.650 € | **TCO stimato:** 2.800 € | **Zona:** Bologna (BO)
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 7800X3D · 32GB DDR5 6000 CL38 · 1TB NVMe · RM850
@@ -51,15 +60,6 @@
 - **Avvisi:** Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe
 - **Note:** Risposta Ismail (29/12 10:02): comprato da un amico (3a mano su tutto il PC, fattura Amazon altrui di PC assemblato), ha scatole. Dice offerte 2'400–2'450 € e nessuna fretta. Con 1TB G50 (+150 € SSD) TCO >= 2'550–2'600 €: fuori cap e peggio di Prato. Target reale <= 2'250 €; porta lasciata aperta per meta gennaio.
 - **Link:** https://www.facebook.com/marketplace/item/1156867690443405
-
-### 5. PC Ferrara (FE) — Ryzen 7 9850X3D + Gigabyte RTX 5070 Ti 16GB + 32GB DDR5 6000 + 1TB NVMe + AIO MSI 360mm
-- **Verdetto / Score:** `WATCH_5070TI` · **79/100** · Stato: `nuovo` · Fonte: Subito.it (via Bot)
-- **Prezzo:** 2.700 € | **TCO stimato:** 2.850 € | **Zona:** Ferrara (FE)
-- **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 9850X3D · 32GB DDR5 6000 · 1TB NVMe
-- **Target trattativa radar:** Target trattativa: 2.250 – 2.350 €
-- **Avvisi:** Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe
-- **Note:** nuovo — Breunor (~6 mesi), case Noua, mobo/PSU/CL ignoti, 1 salvataggio, no contrattazione. Rivedere a metà gennaio verso 2'265 – 2'400 €.
-- **Link:** https://www.subito.it/informatica/pc-da-gaming-5070-ti-ryzen-9850x3d-ferrara-673181118.htm
 
 ### 6. PC Crevalcore (BO) — Ryzen 7 9800X3D + Zotac RTX 5070 Ti Solid 16GB + MSI B850 + AIO 360
 - **Verdetto / Score:** `WATCH_5070TI` · **71/100** · Stato: `contattato` · Fonte: Facebook Marketplace (Manuale)
@@ -72,9 +72,7 @@
 
 ## 2. GPU Singole & Componenti Ibridi Attivi
 
-| Score | Verdetto | Categoria | Prezzo | Sconto | Fonte | Titolo | Link |
-|---:|---|---|---:|---:|---|---|---|
-| 51/100 | `CHECK_NO_PRICE` | `gpu_5070ti` | N/D | — | Subito.it (Alert) | er-collapse: separate; background: #f9423a;"> Vai all'annuncio <table cellpadding="0" cellspacing="0" width="100%" border="0" style= | https://www.subito.it/vi/673181118.htm?oldPrice=2700 |
+_Nessuna GPU singola o componente ibrido attivo al momento._
 
 ## 3. Calcolatore Ibrido Live (vs Cap netto 2.415 €)
 
