@@ -1,6 +1,6 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-29T09:31:18.154957+00:00`
+- **Aggiornato (UTC):** `2026-12-29T09:31:46.258306+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
@@ -67,7 +67,7 @@
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 9800X3D · 6400 CL30 (GB da confermare) · 1TB NVMe · 850 W
 - **Target trattativa radar:** Target trattativa: 2.250 – 2.350 €
 - **Avvisi:** Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe; Capacità RAM da confermare (-5 pt incertezza)
-- **Note:** Miglior hardware puro (9800X3D + Zotac 5070 Ti Solid + MSI B850 + AIO 360 + MSI 850W Gold), ma RAM 6'400 CL30 (GB da confermare), 1TB Crucial e anno acquisto (agosto) da verificare. Contattato su FB il 28/12, nessuna risposta finora. Target 2'250–2'350 € (max 2'400 € con 2° SSD differito).
+- **Note:** Miglior hardware puro (9800X3D + Zotac 5070 Ti Solid + MSI B850 + AIO 360 + MSI 850W Gold), ma RAM 6'400 CL30 (GB da confermare), 1TB Crucial e anno acquisto (agosto) da verificare. Contattato su FB il 28/12 con apertura 2'400 € + 3 domande, nessuna risposta. Non insistere ora; TCO a 2'400 € = 2'550 € (+135 € sopra cap).
 - **Link:** https://www.facebook.com/marketplace/item/1613020753835445
 
 ## 2. GPU Singole & Componenti Ibridi Attivi
