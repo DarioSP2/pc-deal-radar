@@ -1,10 +1,10 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-29T04:40:49.638658+00:00`
+- **Aggiornato (UTC):** `2026-12-29T06:31:04.551972+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
-- **Conteggi attivi:** `6` PC completi · `1` GPU/componenti ibridi · `1` HOT 5070 Ti/5080 · `6` trattabili.
+- **Conteggi attivi:** `6` PC completi · `2` GPU/componenti ibridi · `2` HOT 5070 Ti/5080 · `6` trattabili.
 
 ## 1. PC Completi Attivi (ordinati per Score TCO)
 
@@ -75,6 +75,7 @@
 | Score | Verdetto | Categoria | Prezzo | Sconto | Fonte | Titolo | Link |
 |---:|---|---|---:|---:|---|---|---|
 | 92/100 | `HOT_5070TI` | `gpu_5070ti` | 1.077,51 € | -32% | Telegram @JustTrackIt (Amazon Drop) | msi NVIDIA GeForce RTX 5070 Ti 16G Gaming Trio OC Scheda Grafica | 16GB GDDR7 (28 Gbps, 256 bit), PCIe 5.0, TRI FROZR 4 con 3 ventole STORMFORCE, RGB, HDMI 2.1b, DP 2.1b | https://amzlink.to/az0DlwiNSZVs8 |
+| 91/100 | `HOT_5070TI` | `gpu_5070ti` | 1.080,30 € | -32% | Telegram @JustTrackIt (Amazon Drop) | PNY Scheda grafica GeForce RTX 5070 Ti OC 16GB GDDR7 | https://amzlink.to/az0jhwlqU4YqS |
 
 ## 3. Calcolatore Ibrido Live (vs Cap netto 2.415 €)
 
@@ -98,5 +99,5 @@
 - **MyDealz.de PC Gaming (Preassemblati UE)** (`ok`): 30 thread letti (letti=30, match=5)
 - **Dealabs.com GPU (Offerte UE)** (`ok`): 30 thread letti (letti=30, match=1)
 - **Dealabs.com PC Fissi (Preassemblati UE)** (`ok`): 30 thread letti (letti=30, match=1)
-- **Telegram @JustTrackIt (Amazon Drop)** (`ok`): 20 post pubblici letti da @JustTrackIt (letti=20, match=1)
-- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 22 email da PC-Radar + 4 bozze Muse → 50 voci (letti=50, match=6)
+- **Telegram @JustTrackIt (Amazon Drop)** (`ok`): 20 post pubblici letti da @JustTrackIt (letti=20, match=2)
+- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 27 email da PC-Radar + 4 bozze Muse → 50 voci (letti=50, match=6)
