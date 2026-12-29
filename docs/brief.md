@@ -1,6 +1,6 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-29T09:31:46.258306+00:00`
+- **Aggiornato (UTC):** `2026-12-29T11:26:38.998266+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
@@ -26,12 +26,12 @@
 - **Link:** https://www.subito.it/informatica/pc-gaming-high-end-5070-ti-prato-659940202.htm
 
 ### 2. PC Maranello (MO) — Ryzen 7 7700 + RTX 5070 Ti 16GB + 32GB DDR5 + Lexar NM790 2TB + Enermax 850W ATX 3.1
-- **Verdetto / Score:** `WATCH_5070TI` · **81/100** · Stato: `contattato` · Fonte: Facebook Marketplace (Manuale)
+- **Verdetto / Score:** `WATCH_5070TI` · **81/100** · Stato: `trattativa` · Fonte: Facebook Marketplace (Manuale)
 - **Prezzo:** 2.499 € | **TCO stimato:** 2.699 € | **Zona:** Maranello (MO)
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 7700 · 32GB DDR5 · 2TB NVMe · 850W
 - **Target trattativa radar:** Target trattativa: 2.150 – 2.250 € (lascia margine upgrade X3D)
 - **Avvisi:** CPU non-X3D (Ryzen 7 7700): +200 € inclusi nel TCO per eventuale upgrade X3D
-- **Note:** ASUS TUF B650-E WiFi, 32GB DDR5, Lexar NM790 2TB, Royal Knight 120, Enermax Revolution III 850W ATX 3.1, fatture 2025. Contattato su FB il 22/12 (2'200 €, nessuna risposta); ricontattato pulito su Subito il 29/12 (disponibilità, modello 5070 Ti, fatture, ritiro dal 15/01). Senza stazione treni (Modena+bus): piano C, target 2'150–2'250 €.
+- **Note:** Risposta Michael su Subito (29/12 11:56): disponibile, fattura LDLC diretta 1a mano del 22/05/2025 per Gainward RTX 5070 Ti Phoenix V1 (pagata 844,95 €), resto componenti Amazon 1a mano. Torna in Italia solo a fine gennaio. Ottimo Piano B se salta Prato il 30/12: target 2'150–2'200 € (max 2'250 € per margine upgrade X3D + nodo logistica Maranello/Modena).
 - **Link:** https://www.facebook.com/marketplace/item/2066559547358734
 
 ### 3. PC Genova (GE) — Ryzen 7 7800X3D + Palit RTX 5070 Ti GamingPro-S + MSI B650 + 32GB DDR5 6000 + 1TB NVMe
