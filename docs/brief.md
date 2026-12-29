@@ -1,10 +1,10 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-29T09:04:55.791984+00:00`
+- **Aggiornato (UTC):** `2026-12-29T09:23:24.317667+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
-- **Conteggi attivi:** `6` PC completi · `1` GPU/componenti ibridi · `1` HOT 5070 Ti/5080 · `6` trattabili.
+- **Conteggi attivi:** `6` PC completi · `0` GPU/componenti ibridi · `0` HOT 5070 Ti/5080 · `6` trattabili.
 
 ## 1. PC Completi Attivi (ordinati per Score TCO)
 
@@ -72,15 +72,13 @@
 
 ## 2. GPU Singole & Componenti Ibridi Attivi
 
-| Score | Verdetto | Categoria | Prezzo | Sconto | Fonte | Titolo | Link |
-|---:|---|---|---:|---:|---|---|---|
-| 91/100 | `HOT_5070TI` | `gpu_5070ti` | 1.080,30 € | -32% | Telegram @JustTrackIt (Amazon Drop) | PNY Scheda grafica GeForce RTX 5070 Ti OC 16GB GDDR7 | https://amzlink.to/az07LKilER00g |
+_Nessuna GPU singola o componente ibrido attivo al momento._
 
 ## 3. Calcolatore Ibrido Live (vs Cap netto 2.415 €)
 
-- **Migliori componenti:** 5070 Ti: **1.080,30 €** (LIVE) · 4080S: **1.050 €** (stima) · Blocco AM5: **650 €** (stima) · RAM 32GB: **523 €** (stima) · SSD 2TB: **288 €** (stima)
-- **Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti:** **2.234,30 €** (`ENTRO CAP`, risparmio `1.229,78 €` vs PCPartPicker)
-- **Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti:** **2.555,30 €** (`SOPRA CAP`, risparmio `908,78 €` vs PCPartPicker)
+- **Migliori componenti:** 5070 Ti: **1.350 €** (stima) · 4080S: **1.050 €** (stima) · Blocco AM5: **650 €** (stima) · RAM 32GB: **523 €** (stima) · SSD 2TB: **288 €** (stima)
+- **Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti:** **2.504 €** (`SOPRA CAP`, risparmio `960,08 €` vs PCPartPicker)
+- **Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti:** **2.825 €** (`SOPRA CAP`, risparmio `639,08 €` vs PCPartPicker)
 - **Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone):** **2.525 €** (`SOPRA CAP`, risparmio `939,08 €` vs PCPartPicker)
 
 ## 4. Piste Archiviate / Scartate
