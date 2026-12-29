@@ -417,7 +417,9 @@
     "email_ebay-9865789f5148": "2026-12-29T13:50:52.424785+00:00",
     "dealabs_gpu-051d706757c9": "2026-12-29T15:50:55.013460+00:00",
     "mydealz_ssd-3f22e0b814cd": "2026-12-29T17:50:59.594209+00:00",
-    "dealabs_gpu-08cc99f9bed5": "2026-12-29T17:50:59.594209+00:00"
+    "dealabs_gpu-08cc99f9bed5": "2026-12-29T17:50:59.594209+00:00",
+    "dealabs_gpu-8df63c6d09f2": "2026-12-29T18:01:27.629440+00:00",
+    "dealabs_gpu-99ba38224b65": "2026-12-29T18:01:27.629440+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -453,7 +455,7 @@
     "tg_justtrackit-1ed3b89f40e6"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-29T17:50:59.594209+00:00",
+  "last_run_utc": "2026-12-29T18:01:27.629440+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -760,7 +762,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T17:50:44.301174+00:00"
+      "checked_at": "2026-12-29T18:01:17.725940+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -769,16 +771,16 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T17:50:44.301174+00:00"
+      "checked_at": "2026-12-29T18:01:17.725940+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
       "name": "DrivingItalia Mercatino Sim-Racing",
-      "status": "ok",
-      "fetched": 3,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": "3 thread letti",
-      "checked_at": "2026-12-29T17:50:44.301174+00:00"
+      "message": "ParseError: mismatched tag: line 93, column 2",
+      "checked_at": "2026-12-29T18:01:17.725940+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -787,7 +789,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T17:50:44.301174+00:00"
+      "checked_at": "2026-12-29T18:01:17.725940+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -796,7 +798,7 @@
       "fetched": 17,
       "matched": 1,
       "message": "17 thread letti",
-      "checked_at": "2026-12-29T17:50:44.301174+00:00"
+      "checked_at": "2026-12-29T18:01:17.725940+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -805,7 +807,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T17:50:44.301174+00:00"
+      "checked_at": "2026-12-29T18:01:17.725940+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -814,16 +816,16 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T17:50:44.301174+00:00"
+      "checked_at": "2026-12-29T18:01:17.725940+00:00"
     },
     {
       "source_id": "dealabs_gpu",
       "name": "Dealabs.com GPU (Offerte UE)",
       "status": "ok",
       "fetched": 30,
-      "matched": 1,
+      "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T17:50:44.301174+00:00"
+      "checked_at": "2026-12-29T18:01:17.725940+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -832,7 +834,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T17:50:44.301174+00:00"
+      "checked_at": "2026-12-29T18:01:17.725940+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -841,7 +843,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T17:50:46.912420+00:00"
+      "checked_at": "2026-12-29T18:01:21.577088+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -850,7 +852,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T17:50:46.912420+00:00"
+      "checked_at": "2026-12-29T18:01:21.577088+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -859,7 +861,7 @@
       "fetched": 20,
       "matched": 0,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-29T17:50:46.912436+00:00"
+      "checked_at": "2026-12-29T18:01:21.577102+00:00"
     },
     {
       "source_id": "email_hub",
@@ -868,7 +870,7 @@
       "fetched": 61,
       "matched": 6,
       "message": "31 email da PC-Radar + 4 bozze Muse → 61 voci",
-      "checked_at": "2026-12-29T17:50:47.560823+00:00"
+      "checked_at": "2026-12-29T18:01:22.679169+00:00"
     }
   ],
   "notified_signatures": [
