@@ -1,6 +1,6 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-29T08:10:49.630236+00:00`
+- **Aggiornato (UTC):** `2026-12-29T09:04:55.791984+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
@@ -44,12 +44,12 @@
 - **Link:** https://www.facebook.com/marketplace/item/1345723434325687
 
 ### 4. PC Bologna (BO) — Ryzen 7 7800X3D + PNY RTX 5070 Ti OC 16GB + 32GB CL38 + RM850e ATX 3.1
-- **Verdetto / Score:** `WATCH_5070TI` · **81/100** · Stato: `nuovo` · Fonte: Facebook Marketplace (Manuale)
+- **Verdetto / Score:** `WATCH_5070TI` · **81/100** · Stato: `contattato` · Fonte: Facebook Marketplace (Manuale)
 - **Prezzo:** 2.650 € | **TCO stimato:** 2.800 € | **Zona:** Bologna (BO)
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 7800X3D · 32GB DDR5 6000 CL38 · 1TB NVMe · RM850
 - **Target trattativa radar:** Target trattativa: 2.215 – 2.315 €
 - **Avvisi:** Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe
-- **Note:** Sceso da 2'850 € a 2'650 € (fattura Amazon estate 2025). ASRock B850M Pro-A WiFi, 1TB TeamGroup G50, 32GB CL38. Mai contattato: target 2'215 – 2'350 € (max 2'400 € con 2° SSD differito).
+- **Note:** Risposta Ismail (29/12 10:02): comprato da un amico (3a mano su tutto il PC, fattura Amazon altrui di PC assemblato), ha scatole. Dice offerte 2'400–2'450 € e nessuna fretta. Con 1TB G50 (+150 € SSD) TCO >= 2'550–2'600 €: fuori cap e peggio di Prato. Target reale <= 2'250 €; porta lasciata aperta per meta gennaio.
 - **Link:** https://www.facebook.com/marketplace/item/1156867690443405
 
 ### 5. PC Ferrara (FE) — Ryzen 7 9850X3D + Gigabyte RTX 5070 Ti 16GB + 32GB DDR5 6000 + 1TB NVMe + AIO MSI 360mm
