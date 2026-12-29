@@ -424,7 +424,7 @@
     "dealabs_gpu-266396c9c5f6"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-28T22:27:38.007208+00:00",
+  "last_run_utc": "2026-12-29T00:31:12.699360+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -731,7 +731,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T22:20:46.857840+00:00"
+      "checked_at": "2026-12-29T00:30:59.189501+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -740,7 +740,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T22:20:46.857840+00:00"
+      "checked_at": "2026-12-29T00:30:59.189501+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -749,7 +749,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-28T22:20:46.857840+00:00"
+      "checked_at": "2026-12-29T00:30:59.189501+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -758,7 +758,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T22:20:46.857840+00:00"
+      "checked_at": "2026-12-29T00:30:59.189501+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -767,7 +767,7 @@
       "fetched": 17,
       "matched": 1,
       "message": "17 thread letti",
-      "checked_at": "2026-12-28T22:20:46.857840+00:00"
+      "checked_at": "2026-12-29T00:30:59.189501+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -776,7 +776,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T22:20:46.857840+00:00"
+      "checked_at": "2026-12-29T00:30:59.189501+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -785,7 +785,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T22:20:46.857840+00:00"
+      "checked_at": "2026-12-29T00:30:59.189501+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -794,7 +794,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T22:20:46.857840+00:00"
+      "checked_at": "2026-12-29T00:30:59.189501+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -803,7 +803,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-28T22:20:46.857840+00:00"
+      "checked_at": "2026-12-29T00:30:59.189501+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -812,7 +812,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T22:20:49.514771+00:00"
+      "checked_at": "2026-12-29T00:31:03.840809+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -821,7 +821,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-28T22:20:49.514771+00:00"
+      "checked_at": "2026-12-29T00:31:03.840809+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -830,7 +830,7 @@
       "fetched": 20,
       "matched": 2,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-28T22:20:49.514784+00:00"
+      "checked_at": "2026-12-29T00:31:03.840823+00:00"
     },
     {
       "source_id": "email_hub",
@@ -839,7 +839,7 @@
       "fetched": 50,
       "matched": 6,
       "message": "22 email da PC-Radar + 4 bozze Muse → 50 voci",
-      "checked_at": "2026-12-28T22:20:50.260521+00:00"
+      "checked_at": "2026-12-29T00:31:04.674760+00:00"
     }
   ],
   "notified_signatures": [
