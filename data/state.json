@@ -428,10 +428,11 @@
     "email_keepa-1a6932aada98",
     "dealabs_gpu-266396c9c5f6",
     "tg_justtrackit-cc20334aca47",
-    "tg_justtrackit-71a32d4d5ac4"
+    "tg_justtrackit-71a32d4d5ac4",
+    "tg_justtrackit-1ed3b89f40e6"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-29T07:59:30.323568+00:00",
+  "last_run_utc": "2026-12-29T08:01:54.903094+00:00",
   "deals": [
     {
       "id": "lead-prato-5070ti",
@@ -728,6 +729,36 @@
       "is_manual": true,
       "status": "archiviato",
       "notes": "Archiviato per non falsare il calcolatore ibrido. Alert eBay a 101 €: probabile base d'asta o taglio da verificare direttamente su eBay prima di eventuale acquisto."
+    },
+    {
+      "id": "tg_justtrackit-1ed3b89f40e6",
+      "title": "PNY Scheda grafica GeForce RTX 5070 Ti OC 16GB GDDR7",
+      "url": "https://amzlink.to/az07LKilER00g",
+      "source": "Telegram @JustTrackIt (Amazon Drop)",
+      "source_id": "tg_justtrackit",
+      "category": "gpu_5070ti",
+      "verdict": "HOT_5070TI",
+      "score": 91,
+      "price": 1080.3,
+      "location": "Amazon / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": 1080.3,
+      "discount_pct": 32,
+      "reasons": [
+        "RTX 5070 Ti singola (-32% vs nuovo 1.596 €)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Con blocco AM5 usato (~650 €) → totale ~2230 € (tutto nuovo ~2570 €)",
+      "published_at": "2026-12-29T07:27:22+00:00",
+      "first_seen_at": "2026-12-29T08:01:55.046016+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
     }
   ],
   "source_health": [
@@ -738,7 +769,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T07:30:57.522473+00:00"
+      "checked_at": "2026-12-29T08:01:06.212557+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -747,7 +778,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T07:30:57.522473+00:00"
+      "checked_at": "2026-12-29T08:01:06.212557+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -756,7 +787,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-29T07:30:57.522473+00:00"
+      "checked_at": "2026-12-29T08:01:06.212557+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -765,7 +796,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T07:30:57.522473+00:00"
+      "checked_at": "2026-12-29T08:01:06.212557+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -774,7 +805,7 @@
       "fetched": 17,
       "matched": 1,
       "message": "17 thread letti",
-      "checked_at": "2026-12-29T07:30:57.522473+00:00"
+      "checked_at": "2026-12-29T08:01:06.212557+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -783,7 +814,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T07:30:57.522473+00:00"
+      "checked_at": "2026-12-29T08:01:06.212557+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -792,7 +823,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T07:30:57.522473+00:00"
+      "checked_at": "2026-12-29T08:01:06.212557+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -801,7 +832,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T07:30:57.522473+00:00"
+      "checked_at": "2026-12-29T08:01:06.212557+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -810,7 +841,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-29T07:30:57.522473+00:00"
+      "checked_at": "2026-12-29T08:01:06.212557+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -819,7 +850,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T07:30:59.990785+00:00"
+      "checked_at": "2026-12-29T08:01:09.249101+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -828,16 +859,16 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-29T07:30:59.990785+00:00"
+      "checked_at": "2026-12-29T08:01:09.249101+00:00"
     },
     {
       "source_id": "tg_justtrackit",
       "name": "Telegram @JustTrackIt (Amazon Drop)",
       "status": "ok",
       "fetched": 20,
-      "matched": 3,
+      "matched": 1,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-29T07:30:59.990800+00:00"
+      "checked_at": "2026-12-29T08:01:09.249114+00:00"
     },
     {
       "source_id": "email_hub",
@@ -846,7 +877,7 @@
       "fetched": 50,
       "matched": 6,
       "message": "27 email da PC-Radar + 4 bozze Muse → 50 voci",
-      "checked_at": "2026-12-29T07:31:00.738796+00:00"
+      "checked_at": "2026-12-29T08:01:10.129973+00:00"
     }
   ],
   "notified_signatures": [
