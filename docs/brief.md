@@ -1,6 +1,6 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-30T09:09:21.751261+00:00`
+- **Aggiornato (UTC):** `2026-12-30T09:18:56.273318+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
@@ -23,7 +23,7 @@
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 9850X3D · 32GB DDR5 · 1TB NVMe PCIe 5.0
 - **Target trattativa radar:** Target trattativa: 2.250 – 2.350 €
 - **Avvisi:** Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe
-- **Note:** Ribasso 29/12 21:08 (2'700 -> 2'500 €, 4 like). Urgenza liquidità 30/12 07:02. Ordine Breunor #9483 (giuseppecardinale972727): BREUNOR DOMINUS 1TB/32GB pagato 2'899,99 € + 24,99 € = 2'924,98 €, consegnato 06/07/2026 (garanzia al 06/07/2028 se privato). CONFERMA SCRITTA BREUNOR WA (30/12 09:59-10:08): OK montare 2° SSD M.2 senza sigilli/decadenza; OK apertura RMA diretta dal 2° proprietario con numero ordine + fattura + conferma passaggio PC (scrittura privata). Attesa lista componenti esatti (PSU 750W vs 850W) e scatole da Kristina.
+- **Note:** Ribasso 29/12 21:08 (2'700 -> 2'500 €, 4 like). Urgenza liquidità 30/12 07:02. Ordine Breunor #9483 (giuseppecardinale972727): DOMINUS 1TB/32GB pagato 2'899,99 € + 24,99 € = 2'924,98 €, consegnato 06/07/2026 (garanzia al 06/07/2028 se privato). OK SCRITTO BREUNOR WA (30/12 09:59-10:08): via libera 2° SSD M.2 (zero sigilli) + RMA diretto al 2° proprietario con n. ordine, fattura e scrittura privata. Risposta Kristina 30/12 10:09: manca scatola case Breunor, ha tutte le altre scatole, manda foto componenti al rientro dalla palestra. Piano: aprire 2'100 € (tetto 2'200 € auto / 2'300 € treno).
 - **Link:** https://www.subito.it/informatica/pc-da-gaming-5070-ti-ryzen-9850x3d-ferrara-673181118.htm
 
 ### 2. PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade
@@ -40,7 +40,7 @@
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 7700 · 32GB DDR5 · 2TB NVMe · 850W
 - **Target trattativa radar:** Target trattativa: 2.150 – 2.250 € (lascia margine upgrade X3D)
 - **Avvisi:** CPU non-X3D (Ryzen 7 7700): +200 € inclusi nel TCO per eventuale upgrade X3D
-- **Note:** Risposta Michael (29/12 12:39): scatole originali di tutto, pellicola protettiva ancora sul case, vende per bisogno di soldi/trasferimento, rientra ultima settimana di gennaio (non prima del 18/01). Gainward 5070 Ti Phoenix V1 (fattura LDLC 1a mano 22/05/2025, 844,95 €), resto Amazon 1a mano, 2TB NM790. Forte Piano B: attendere esito Prato entro 30/12, poi eventuale offerta 2'150–2'200 € (max 2'250 € con margine X3D).
+- **Note:** Michael (29/12 11:56-12:39): Gainward 5070 Ti Phoenix V1 (fattura LDLC 1a mano 22/05/2025, 844,95 €), resto Amazon 1a mano, 2TB NM790, scatole di tutto e pellicola sul case, rientra dopo 18/01. Inviata offerta su Subito 29/12 ~12:55 (2'100/2'150 €): nessuna risposta finora (~21 h). Non sollecitare prima di sabato 02/01 (solo se Prato e Ferrara non chiudono).
 - **Link:** https://www.facebook.com/marketplace/item/2066559547358734
 
 ### 4. PC Genova (GE) — Ryzen 7 7800X3D + Palit RTX 5070 Ti GamingPro-S + MSI B650 + 32GB DDR5 6000 + 1TB NVMe
