@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-30T12:02:48.961351+00:00",
+    "generated_at_utc": "2026-12-30T12:50:54.309263+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,11 +58,11 @@
       }
     },
     "counts": {
-      "active_total": 6,
+      "active_total": 7,
       "hot_5070ti": 0,
       "watch_5070ti": 6,
       "affarone_4080s": 0,
-      "hybrid": 0,
+      "hybrid": 1,
       "local": 6,
       "manual": 6,
       "suspect": 0,
@@ -84,10 +84,10 @@
         "url": ""
       },
       "am5_bundle": {
-        "price": 650,
-        "is_live": false,
-        "title": "Stima mercato dic 2026",
-        "url": ""
+        "price": 580.0,
+        "is_live": true,
+        "title": "BUNDLE GIGABYTE B850 GAMING WIFI…",
+        "url": "https://www.ebay.it/itm/117587249662"
       },
       "ram_ddr5_32gb": {
         "price": 523,
@@ -105,9 +105,9 @@
     "scenarios": [
       {
         "name": "Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti",
-        "total": 2504,
+        "total": 2434.0,
         "under_cap": false,
-        "delta_vs_pcpp": 960.08
+        "delta_vs_pcpp": 1030.08
       },
       {
         "name": "Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti",
@@ -131,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -140,7 +140,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -149,7 +149,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -158,7 +158,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -167,7 +167,7 @@
       "fetched": 17,
       "matched": 1,
       "message": "17 thread letti",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -176,7 +176,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -185,7 +185,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -194,7 +194,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -203,7 +203,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -212,7 +212,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T11:20:50.520902+00:00"
+      "checked_at": "2026-12-30T12:50:49.402271+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -221,7 +221,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T11:20:50.520902+00:00"
+      "checked_at": "2026-12-30T12:50:49.402271+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -230,16 +230,16 @@
       "fetched": 20,
       "matched": 0,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-30T11:20:50.520918+00:00"
+      "checked_at": "2026-12-30T12:50:49.402288+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 63,
-      "matched": 6,
-      "message": "38 email da PC-Radar + 4 bozze Muse → 63 voci",
-      "checked_at": "2026-12-30T11:20:51.376613+00:00"
+      "fetched": 85,
+      "matched": 7,
+      "message": "41 email da PC-Radar + 4 bozze Muse → 85 voci",
+      "checked_at": "2026-12-30T12:50:50.270944+00:00"
     }
   ],
   "deals": [
@@ -449,6 +449,37 @@
       "is_manual": true,
       "status": "contattato",
       "notes": "Miglior hardware puro (9800X3D + Zotac 5070 Ti Solid + MSI B850 + AIO 360 + MSI 850W Gold), ma RAM 6'400 CL30 (GB da confermare), 1TB Crucial e anno acquisto (agosto) da verificare. Contattato su FB il 28/12 con apertura 2'400 € + 3 domande, nessuna risposta. Non insistere ora; TCO a 2'400 € = 2'550 € (+135 € sopra cap)."
+    },
+    {
+      "id": "email_ebay-8bd20a2e3144",
+      "title": "BUNDLE GIGABYTE B850 GAMING WIFI…",
+      "url": "https://www.ebay.it/itm/117587249662",
+      "source": "eBay UE (Alert)",
+      "source_id": "email_ebay",
+      "category": "am5_bundle",
+      "verdict": "HOT_HYBRID",
+      "score": 92,
+      "price": 580.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "—",
+      "cpu": "Ryzen 7 9800X3D",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": 580.0,
+      "discount_pct": 40,
+      "reasons": [
+        "Blocco AM5 usato (-40% vs ~970 € nuovi) (580 €)",
+        "CPU top: Ryzen 7 9800X3D"
+      ],
+      "warnings": [],
+      "target_price_hint": "Target ibrido: ≤ 650 €",
+      "published_at": "Wed, 30 Dec 2026 05:50:17 -0700",
+      "first_seen_at": "2026-12-30T12:50:53.822152+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
     },
     {
       "id": "manual-2d7235bf3f96",

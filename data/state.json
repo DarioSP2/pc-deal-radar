@@ -427,7 +427,29 @@
     "tg_justtrackit-aa4621fb036b": "2026-12-30T07:41:04.015250+00:00",
     "tg_justtrackit-8687a15cd2b4": "2026-12-30T07:41:04.015250+00:00",
     "tg_justtrackit-86ec51b79a15": "2026-12-30T11:20:56.418042+00:00",
-    "tg_justtrackit-fdb3aaf48006": "2026-12-30T11:20:56.418042+00:00"
+    "tg_justtrackit-fdb3aaf48006": "2026-12-30T11:20:56.418042+00:00",
+    "email_ebay-8bd20a2e3144": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-b81d32dadc8a": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-4419980cc147": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-b3daa4966bf8": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-897c291ee463": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-41fca2879c34": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-2e9eecad4012": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-b4bc8b63447c": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-bd439b708772": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-820ec11fd1e3": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-fa45a5a5e183": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-1e97a1e29b1a": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-9c63df0235cc": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-127f87cad099": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-46db8b6569d0": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-319d4e479c70": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-0fb3512bfc7c": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-41ec5dd30eb8": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-864e88d55b65": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-74c314855dd7": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-c32f969f4c1a": "2026-12-30T12:50:53.592588+00:00",
+    "email_ebay-3832f7f0ba15": "2026-12-30T12:50:53.592588+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -460,10 +482,11 @@
     "dealabs_gpu-266396c9c5f6",
     "tg_justtrackit-cc20334aca47",
     "tg_justtrackit-71a32d4d5ac4",
-    "tg_justtrackit-1ed3b89f40e6"
+    "tg_justtrackit-1ed3b89f40e6",
+    "email_ebay-8bd20a2e3144"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-30T12:02:48.957477+00:00",
+  "last_run_utc": "2026-12-30T12:50:53.592588+00:00",
   "deals": [
     {
       "id": "manual-96567b3f50f9",
@@ -761,6 +784,37 @@
       "is_manual": true,
       "status": "archiviato",
       "notes": "Archiviato per non falsare il calcolatore ibrido. Alert eBay a 101 €: probabile base d'asta o taglio da verificare direttamente su eBay prima di eventuale acquisto."
+    },
+    {
+      "id": "email_ebay-8bd20a2e3144",
+      "title": "BUNDLE GIGABYTE B850 GAMING WIFI…",
+      "url": "https://www.ebay.it/itm/117587249662",
+      "source": "eBay UE (Alert)",
+      "source_id": "email_ebay",
+      "category": "am5_bundle",
+      "verdict": "HOT_HYBRID",
+      "score": 92,
+      "price": 580.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "—",
+      "cpu": "Ryzen 7 9800X3D",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": 580.0,
+      "discount_pct": 40,
+      "reasons": [
+        "Blocco AM5 usato (-40% vs ~970 € nuovi) (580 €)",
+        "CPU top: Ryzen 7 9800X3D"
+      ],
+      "warnings": [],
+      "target_price_hint": "Target ibrido: ≤ 650 €",
+      "published_at": "Wed, 30 Dec 2026 05:50:17 -0700",
+      "first_seen_at": "2026-12-30T12:50:53.822152+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
     }
   ],
   "source_health": [
@@ -771,7 +825,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -780,7 +834,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -789,7 +843,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -798,7 +852,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -807,7 +861,7 @@
       "fetched": 17,
       "matched": 1,
       "message": "17 thread letti",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -816,7 +870,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -825,7 +879,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -834,7 +888,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -843,7 +897,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T11:20:47.686451+00:00"
+      "checked_at": "2026-12-30T12:50:45.707116+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -852,7 +906,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T11:20:50.520902+00:00"
+      "checked_at": "2026-12-30T12:50:49.402271+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -861,7 +915,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T11:20:50.520902+00:00"
+      "checked_at": "2026-12-30T12:50:49.402271+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -870,16 +924,16 @@
       "fetched": 20,
       "matched": 0,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-30T11:20:50.520918+00:00"
+      "checked_at": "2026-12-30T12:50:49.402288+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 63,
-      "matched": 6,
-      "message": "38 email da PC-Radar + 4 bozze Muse → 63 voci",
-      "checked_at": "2026-12-30T11:20:51.376613+00:00"
+      "fetched": 85,
+      "matched": 7,
+      "message": "41 email da PC-Radar + 4 bozze Muse → 85 voci",
+      "checked_at": "2026-12-30T12:50:50.270944+00:00"
     }
   ],
   "notified_signatures": [
@@ -907,7 +961,8 @@
     "email_ebay|western digital gold 3,5 zol...|211",
     "dealabs_gpu|pc fixe hp omen gt19-0027nf - ryzen 9 9900x3d, rtx 5080|2254",
     "tg_justtrackit|msi nvidia geforce rtx 5070 ti 16g gaming trio oc sched|1078",
-    "tg_justtrackit|pny scheda grafica geforce rtx 5070 ti oc 16gb gddr7|1080"
+    "tg_justtrackit|pny scheda grafica geforce rtx 5070 ti oc 16gb gddr7|1080",
+    "email_ebay|bundle gigabyte b850 gaming wifi…|580"
   ],
   "deleted_ids": [
     "tg_justtrackit-c0b61eabf067",
@@ -973,7 +1028,8 @@
     "dealabs_gpu-266396c9c5f6": 2253.57,
     "tg_justtrackit-cc20334aca47": 1077.51,
     "tg_justtrackit-71a32d4d5ac4": 1080.3,
-    "tg_justtrackit-1ed3b89f40e6": 1080.3
+    "tg_justtrackit-1ed3b89f40e6": 1080.3,
+    "email_ebay-8bd20a2e3144": 580.0
   },
   "notified_verdicts": {
     "email_muse-584ab1bea893": "WATCH_5070TI",
@@ -1003,7 +1059,8 @@
     "dealabs_gpu-266396c9c5f6": "HOT_5080",
     "tg_justtrackit-cc20334aca47": "HOT_5070TI",
     "tg_justtrackit-71a32d4d5ac4": "HOT_5070TI",
-    "tg_justtrackit-1ed3b89f40e6": "HOT_5070TI"
+    "tg_justtrackit-1ed3b89f40e6": "HOT_5070TI",
+    "email_ebay-8bd20a2e3144": "HOT_HYBRID"
   },
   "archived_ids": []
 }
