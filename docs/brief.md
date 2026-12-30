@@ -1,6 +1,6 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-30T19:08:47.159918+00:00`
+- **Aggiornato (UTC):** `2026-12-30T19:34:37.555836+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
@@ -23,7 +23,7 @@
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 9850X3D · 32GB DDR5 · 1TB NVMe PCIe 5.0
 - **Target trattativa radar:** Target trattativa: 2.250 – 2.350 €
 - **Avvisi:** Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe
-- **Note:** Ribasso 29/12 21:08 (2'700 -> 2'500 €) -> controfferta 30/12 12:58 (2'400 €) -> NUOVO RIBASSO PUBBLICO 30/12 ~20:00 a 2'300 € (5 like, spedizione attiva)! Urgenza reale confermata. Ordine Breunor #9483 (giuseppecardinale972727, consegnato 06/07/2026, pagato 2'899,99 €). OK Breunor WA su 2° SSD e RMA diretto con ricevuta privata. Hardware foto 12:33: 9850X3D, Gigabyte 5070 Ti Gaming OC, MSI B850 Gaming Plus WiFi6E (2x M.2), Fury Beast 32 GB EXPO, M470 PRO 1 TB (320 TBW), MAG 750 W Gold, NOUA (no scatola case). Turno 2 pronto: 2'200 € ritiro 3 gennaio (o 2-3/01) + check fattura PDF CF vs P.IVA.
+- **Note:** Ribasso 29/12 21:08 (2'700 -> 2'500 €) -> controfferta 30/12 12:58 (2'400 €) -> ribasso pubblico 30/12 ~20:00 a 2'300 € (5 like, spedizione attiva). Ordine Breunor #9483 (giuseppecardinale972727, consegnato 06/07/2026, pagato 2'899,99 €). OK Breunor WA su 2° SSD e RMA diretto con ricevuta privata. Hardware foto 12:33: 9850X3D, Gigabyte 5070 Ti Gaming OC, MSI B850 Gaming Plus WiFi6E (2x M.2), Fury Beast 32 GB EXPO, M470 PRO 1 TB (320 TBW), MAG 750 W Gold, NOUA (no scatola case). Turno 2 INVIATO 30/12 ~20:30: 2'200 € per domenica 3 gennaio (prova veloce + bonifico istantaneo). In attesa risposta; appena accetta verificare fattura PDF (CF privato 24 mesi vs P.IVA 12 mesi), pausa annuncio e ricevuta cessione.
 - **Link:** https://www.subito.it/informatica/pc-da-gaming-5070-ti-ryzen-9850x3d-ferrara-673181118.htm
 
 ### 2. PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade
