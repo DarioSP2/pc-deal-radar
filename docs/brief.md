@@ -1,6 +1,6 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-30T08:05:17.550510+00:00`
+- **Aggiornato (UTC):** `2026-12-30T08:17:33.756155+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
@@ -23,7 +23,7 @@
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 9850X3D · 32GB DDR5 · 1TB NVMe PCIe 5.0
 - **Target trattativa radar:** Target trattativa: 2.250 – 2.350 €
 - **Avvisi:** Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe
-- **Note:** Ribasso 29/12 21:08 (2'700 -> 2'500 €, 4 like). Contattata 29/12 22:07. Risposta Kristina 30/12 07:02: 'sto cercando di venderlo prima, con urgenza, necessito di liquidità' (non ha ancora inviato scheda ordine Breunor). Forte leva per chiusura rapida in auto da Savona (~660 km A/R, ~135-145 €): apertura proposta 2'100 € (target 2'150-2'250 €) subordinata a scheda ordine Breunor (PSU 750W vs 850W, data, privato vs P.IVA) e zero caparre.
+- **Note:** Ribasso 29/12 21:08 (2'700 -> 2'500 €, 4 like). Contattata 29/12 22:07. Risposta Kristina 30/12 07:02: urgenza liquidità (vuole vendere prima del 15/01). Inviata risposta 30/12 09:17 chiedendo data limite reale + scheda ordine Breunor (modelli esatti/PSU/data acquisto) con bonifico istantaneo sul posto. Da foto: Gigabyte 5070 Ti Gaming OC, MSI MPG bianca Lightning Gen 5, AIO 360 Breunor.
 - **Link:** https://www.subito.it/informatica/pc-da-gaming-5070-ti-ryzen-9850x3d-ferrara-673181118.htm
 
 ### 2. PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade
