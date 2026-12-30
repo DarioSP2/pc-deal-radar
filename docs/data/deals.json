@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-30T12:50:54.309263+00:00",
+    "generated_at_utc": "2026-12-30T13:24:08.154786+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,15 +58,15 @@
       }
     },
     "counts": {
-      "active_total": 7,
+      "active_total": 6,
       "hot_5070ti": 0,
       "watch_5070ti": 6,
       "affarone_4080s": 0,
-      "hybrid": 1,
+      "hybrid": 0,
       "local": 6,
       "manual": 6,
       "suspect": 0,
-      "archived": 3
+      "archived": 4
     }
   },
   "hybrid_tracker": {
@@ -84,10 +84,10 @@
         "url": ""
       },
       "am5_bundle": {
-        "price": 580.0,
-        "is_live": true,
-        "title": "BUNDLE GIGABYTE B850 GAMING WIFI…",
-        "url": "https://www.ebay.it/itm/117587249662"
+        "price": 650,
+        "is_live": false,
+        "title": "Stima mercato dic 2026",
+        "url": ""
       },
       "ram_ddr5_32gb": {
         "price": 523,
@@ -105,9 +105,9 @@
     "scenarios": [
       {
         "name": "Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti",
-        "total": 2434.0,
+        "total": 2504,
         "under_cap": false,
-        "delta_vs_pcpp": 1030.08
+        "delta_vs_pcpp": 960.08
       },
       {
         "name": "Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti",
@@ -451,37 +451,6 @@
       "notes": "Miglior hardware puro (9800X3D + Zotac 5070 Ti Solid + MSI B850 + AIO 360 + MSI 850W Gold), ma RAM 6'400 CL30 (GB da confermare), 1TB Crucial e anno acquisto (agosto) da verificare. Contattato su FB il 28/12 con apertura 2'400 € + 3 domande, nessuna risposta. Non insistere ora; TCO a 2'400 € = 2'550 € (+135 € sopra cap)."
     },
     {
-      "id": "email_ebay-8bd20a2e3144",
-      "title": "BUNDLE GIGABYTE B850 GAMING WIFI…",
-      "url": "https://www.ebay.it/itm/117587249662",
-      "source": "eBay UE (Alert)",
-      "source_id": "email_ebay",
-      "category": "am5_bundle",
-      "verdict": "HOT_HYBRID",
-      "score": 92,
-      "price": 580.0,
-      "location": "Italia / UE",
-      "is_local": false,
-      "gpu": "—",
-      "cpu": "Ryzen 7 9800X3D",
-      "ram": "",
-      "storage": "",
-      "psu": "",
-      "effective_price": 580.0,
-      "discount_pct": 40,
-      "reasons": [
-        "Blocco AM5 usato (-40% vs ~970 € nuovi) (580 €)",
-        "CPU top: Ryzen 7 9800X3D"
-      ],
-      "warnings": [],
-      "target_price_hint": "Target ibrido: ≤ 650 €",
-      "published_at": "Wed, 30 Dec 2026 05:50:17 -0700",
-      "first_seen_at": "2026-12-30T12:50:53.822152+00:00",
-      "is_manual": false,
-      "status": "nuovo",
-      "notes": ""
-    },
-    {
       "id": "manual-2d7235bf3f96",
       "title": "SSD eBay — Western Digital WD_BLACK SN7... (alert 101 €)",
       "url": "https://www.ebay.it/itm/840251680149",
@@ -570,6 +539,37 @@
       "is_manual": true,
       "status": "archiviato",
       "notes": "Archiviato: esclusa la 4070 Ti Super per puntare solo a RTX 5070 Ti (o 4080 Super affarone). Fatture solo sulle periferiche."
+    },
+    {
+      "id": "email_ebay-8bd20a2e3144",
+      "title": "BUNDLE GIGABYTE B850 GAMING WIFI…",
+      "url": "https://www.ebay.it/itm/117587249662",
+      "source": "eBay UE (Alert)",
+      "source_id": "email_ebay",
+      "category": "am5_bundle",
+      "verdict": "ARCHIVED",
+      "score": 92,
+      "price": 580.0,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "—",
+      "cpu": "Ryzen 7 9800X3D",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": 580.0,
+      "discount_pct": 40,
+      "reasons": [
+        "Blocco AM5 usato (-40% vs ~970 € nuovi) (580 €)",
+        "CPU top: Ryzen 7 9800X3D"
+      ],
+      "warnings": [],
+      "target_price_hint": "Target ibrido: ≤ 650 €",
+      "published_at": "Wed, 30 Dec 2026 05:50:17 -0700",
+      "first_seen_at": "2026-12-30T12:50:53.822152+00:00",
+      "is_manual": false,
+      "status": "archiviato",
+      "notes": "Archiviato 30/12: bundle eBay usato (Boot di leal393, 1'664 fb 100%) 580 € — 7800X3D + Gigabyte B850 GAMING WIFI6 (VRM 6+2+2, LAN 1 GbE) + 1x16 GB DDR5 verde OEM single-channel. Sotto nuovo di ~120 €, ma finito con 32 GB + 5070 Ti nuova arriva a ~2'940-3'215 €."
     }
   ]
 }

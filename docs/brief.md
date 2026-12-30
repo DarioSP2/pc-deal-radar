@@ -1,10 +1,10 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-30T12:50:54.309263+00:00`
+- **Aggiornato (UTC):** `2026-12-30T13:24:08.154786+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
-- **Conteggi attivi:** `6` PC completi · `1` GPU/componenti ibridi · `0` HOT 5070 Ti/5080 · `6` trattabili.
+- **Conteggi attivi:** `6` PC completi · `0` GPU/componenti ibridi · `0` HOT 5070 Ti/5080 · `6` trattabili.
 
 ## 1. PC Completi Attivi (ordinati per Score TCO)
 
@@ -72,14 +72,12 @@
 
 ## 2. GPU Singole & Componenti Ibridi Attivi
 
-| Score | Verdetto | Categoria | Prezzo | Sconto | Fonte | Titolo | Link |
-|---:|---|---|---:|---:|---|---|---|
-| 92/100 | `HOT_HYBRID` | `am5_bundle` | 580 € | -40% | eBay UE (Alert) | BUNDLE GIGABYTE B850 GAMING WIFI… | https://www.ebay.it/itm/117587249662 |
+_Nessuna GPU singola o componente ibrido attivo al momento._
 
 ## 3. Calcolatore Ibrido Live (vs Cap netto 2.415 €)
 
-- **Migliori componenti:** 5070 Ti: **1.350 €** (stima) · 4080S: **1.050 €** (stima) · Blocco AM5: **580 €** (LIVE) · RAM 32GB: **523 €** (stima) · SSD 2TB: **288 €** (stima)
-- **Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti:** **2.434 €** (`SOPRA CAP`, risparmio `1.030,08 €` vs PCPartPicker)
+- **Migliori componenti:** 5070 Ti: **1.350 €** (stima) · 4080S: **1.050 €** (stima) · Blocco AM5: **650 €** (stima) · RAM 32GB: **523 €** (stima) · SSD 2TB: **288 €** (stima)
+- **Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti:** **2.504 €** (`SOPRA CAP`, risparmio `960,08 €` vs PCPartPicker)
 - **Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti:** **2.825 €** (`SOPRA CAP`, risparmio `639,08 €` vs PCPartPicker)
 - **Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone):** **2.525 €** (`SOPRA CAP`, risparmio `939,08 €` vs PCPartPicker)
 
@@ -88,6 +86,7 @@
 - ~~SSD eBay — Western Digital WD_BLACK SN7... (alert 101 €)~~ (101 €) — Archiviato per non falsare il calcolatore ibrido. Alert eBay a 101 €: probabile base d'asta o taglio da verificare direttamente su eBay prima di eventuale acquisto.
 - ~~SSD eBay — Lexar NM790 2TB NVMe PCIe 4.0 (gigi850_0)~~ (207,66 €) — Archiviato per non falsare il calcolatore ibrido (base trattativa/asta 103,66 €, Compralo Subito 207,66 €). Venditore gigi850_0 (254 feedback 100%, spedizione gratis). SMART: 15,0 TB scritti, 0% usura, 0 errori, ma 17 min >= 90 °C, 4 min >= 95 °C, 186 unsafe shutdowns; ha glissato sulla ricevuta.
 - ~~PC Bologna (BO) MSI White — Ryzen 7 7800X3D + RTX 4070 Ti Super 16GB + 32GB CL30~~ (2.299 €) — Archiviato: esclusa la 4070 Ti Super per puntare solo a RTX 5070 Ti (o 4080 Super affarone). Fatture solo sulle periferiche.
+- ~~BUNDLE GIGABYTE B850 GAMING WIFI…~~ (580 €) — Archiviato 30/12: bundle eBay usato (Boot di leal393, 1'664 fb 100%) 580 € — 7800X3D + Gigabyte B850 GAMING WIFI6 (VRM 6+2+2, LAN 1 GbE) + 1x16 GB DDR5 verde OEM single-channel. Sotto nuovo di ~120 €, ma finito con 32 GB + 5070 Ti nuova arriva a ~2'940-3'215 €.
 
 ## 5. Stato Sorgenti
 
