@@ -454,7 +454,8 @@
     "mydealz_gpu-3b1b0c86b38e": "2026-12-30T17:31:22.467089+00:00",
     "mydealz_ram-421d258333af": "2026-12-30T18:22:22.413325+00:00",
     "email_subito-d773c296003a": "2026-12-30T18:22:22.413325+00:00",
-    "email_subito-7247dc9c5397": "2026-12-30T19:01:19.035946+00:00"
+    "email_subito-7247dc9c5397": "2026-12-30T19:01:19.035946+00:00",
+    "mydealz_ram-db47028673ec": "2026-12-30T23:20:54.842476+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -492,7 +493,7 @@
     "email_subito-d773c296003a"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-30T21:15:40.700083+00:00",
+  "last_run_utc": "2026-12-30T23:20:54.842476+00:00",
   "deals": [
     {
       "id": "manual-96567b3f50f9",
@@ -893,7 +894,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T19:01:07.600799+00:00"
+      "checked_at": "2026-12-30T23:20:43.789376+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -902,7 +903,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T19:01:07.600799+00:00"
+      "checked_at": "2026-12-30T23:20:43.789376+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -911,7 +912,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-30T19:01:07.600799+00:00"
+      "checked_at": "2026-12-30T23:20:43.789376+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -920,16 +921,16 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T19:01:07.600799+00:00"
+      "checked_at": "2026-12-30T23:20:43.789376+00:00"
     },
     {
       "source_id": "mydealz_ram",
       "name": "MyDealz.de RAM DDR5 (Offerte UE)",
       "status": "ok",
-      "fetched": 18,
+      "fetched": 19,
       "matched": 1,
-      "message": "18 thread letti",
-      "checked_at": "2026-12-30T19:01:07.600799+00:00"
+      "message": "19 thread letti",
+      "checked_at": "2026-12-30T23:20:43.789376+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -938,7 +939,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T19:01:07.600799+00:00"
+      "checked_at": "2026-12-30T23:20:43.789376+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -947,7 +948,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T19:01:07.600799+00:00"
+      "checked_at": "2026-12-30T23:20:43.789376+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -956,7 +957,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T19:01:07.600799+00:00"
+      "checked_at": "2026-12-30T23:20:43.789376+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -965,7 +966,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T19:01:07.600799+00:00"
+      "checked_at": "2026-12-30T23:20:43.789376+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -974,7 +975,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T19:01:10.092395+00:00"
+      "checked_at": "2026-12-30T23:20:46.497466+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -983,7 +984,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T19:01:10.092395+00:00"
+      "checked_at": "2026-12-30T23:20:46.497466+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -992,7 +993,7 @@
       "fetched": 20,
       "matched": 0,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-30T19:01:10.092410+00:00"
+      "checked_at": "2026-12-30T23:20:46.497480+00:00"
     },
     {
       "source_id": "email_hub",
@@ -1001,7 +1002,7 @@
       "fetched": 87,
       "matched": 9,
       "message": "47 email da PC-Radar + 5 bozze Muse → 87 voci",
-      "checked_at": "2026-12-30T19:01:10.804639+00:00"
+      "checked_at": "2026-12-30T23:20:47.118363+00:00"
     }
   ],
   "notified_signatures": [
