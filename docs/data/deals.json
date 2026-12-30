@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-30T08:28:20.365976+00:00",
+    "generated_at_utc": "2026-12-30T09:09:21.751261+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -276,7 +276,7 @@
       "first_seen_at": "2026-12-28T14:25:00.213564+00:00",
       "is_manual": true,
       "status": "trattativa",
-      "notes": "Ribasso 29/12 21:08 (2'700 -> 2'500 €, 4 like). Urgenza liquidità 30/12 07:02. Screenshot Ordine Breunor #9483 ricevuto 30/12 09:25: BREUNOR DOMINUS 1TB/32GB pagato 2'899,99 € + 24,99 € sped. = 2'924,98 € (IVA 527,46 €), confermato 17/06/2026, consegnato DHL 06/07/2026 (garanzia legale fino al 06/07/2028, ~18 mesi residui!). Intestato a giuseppecardinale972727 (verificare legame con Kristina e PSU di serie 750W Gold). Ancora psicologica reale 2'900 € (non 3'590 €!): target chiusura 2'100-2'250 €."
+      "notes": "Ribasso 29/12 21:08 (2'700 -> 2'500 €, 4 like). Urgenza liquidità 30/12 07:02. Ordine Breunor #9483 (giuseppecardinale972727): BREUNOR DOMINUS 1TB/32GB pagato 2'899,99 € + 24,99 € = 2'924,98 €, consegnato 06/07/2026 (garanzia al 06/07/2028 se privato). CONFERMA SCRITTA BREUNOR WA (30/12 09:59-10:08): OK montare 2° SSD M.2 senza sigilli/decadenza; OK apertura RMA diretta dal 2° proprietario con numero ordine + fattura + conferma passaggio PC (scrittura privata). Attesa lista componenti esatti (PSU 750W vs 850W) e scatole da Kristina."
     },
     {
       "id": "lead-prato-5070ti",
