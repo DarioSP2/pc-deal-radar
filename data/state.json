@@ -453,7 +453,8 @@
     "dealabs_gpu-a410e3471ec3": "2026-12-30T15:31:08.592173+00:00",
     "mydealz_gpu-3b1b0c86b38e": "2026-12-30T17:31:22.467089+00:00",
     "mydealz_ram-421d258333af": "2026-12-30T18:22:22.413325+00:00",
-    "email_subito-d773c296003a": "2026-12-30T18:22:22.413325+00:00"
+    "email_subito-d773c296003a": "2026-12-30T18:22:22.413325+00:00",
+    "email_subito-7247dc9c5397": "2026-12-30T19:01:19.035946+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -491,7 +492,7 @@
     "email_subito-d773c296003a"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-30T18:22:22.413325+00:00",
+  "last_run_utc": "2026-12-30T19:01:19.035946+00:00",
   "deals": [
     {
       "id": "manual-96567b3f50f9",
@@ -850,6 +851,38 @@
       "is_manual": false,
       "status": "archiviato",
       "notes": "Archiviato 30/12: bundle eBay usato (Boot di leal393, 1'664 fb 100%) 580 € — 7800X3D + Gigabyte B850 GAMING WIFI6 (VRM 6+2+2, LAN 1 GbE) + 1x16 GB DDR5 verde OEM single-channel. Sotto nuovo di ~120 €, ma finito con 32 GB + 5070 Ti nuova arriva a ~2'940-3'215 €."
+    },
+    {
+      "id": "email_subito-7247dc9c5397",
+      "title": "er-collapse: separate; background: #f9423a;\"> Vai all'annuncio <table cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" border=\"0\" style=",
+      "url": "https://www.subito.it/vi/673181118.htm?oldPrice=2500",
+      "source": "Subito.it (Alert)",
+      "source_id": "email_subito",
+      "category": "gpu_5070ti",
+      "verdict": "CHECK_NO_PRICE",
+      "score": 51,
+      "price": null,
+      "location": "Italia / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "Ryzen 7 9850X3D",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": null,
+      "discount_pct": null,
+      "reasons": [
+        "CPU top: Ryzen 7 9850X3D"
+      ],
+      "warnings": [
+        "Prezzo non rilevato automaticamente: apri l'annuncio"
+      ],
+      "target_price_hint": "",
+      "published_at": "Wed, 30 Dec 2026 19:00:42 +0000 (UTC)",
+      "first_seen_at": "2026-12-30T19:01:19.302595+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
     }
   ],
   "source_health": [
@@ -860,7 +893,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T18:20:47.646542+00:00"
+      "checked_at": "2026-12-30T19:01:07.600799+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -869,7 +902,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T18:20:47.646542+00:00"
+      "checked_at": "2026-12-30T19:01:07.600799+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -878,7 +911,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2026-12-30T18:20:47.646542+00:00"
+      "checked_at": "2026-12-30T19:01:07.600799+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -887,7 +920,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T18:20:47.646542+00:00"
+      "checked_at": "2026-12-30T19:01:07.600799+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -896,7 +929,7 @@
       "fetched": 18,
       "matched": 1,
       "message": "18 thread letti",
-      "checked_at": "2026-12-30T18:20:47.646542+00:00"
+      "checked_at": "2026-12-30T19:01:07.600799+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -905,7 +938,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T18:20:47.646542+00:00"
+      "checked_at": "2026-12-30T19:01:07.600799+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -914,7 +947,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T18:20:47.646542+00:00"
+      "checked_at": "2026-12-30T19:01:07.600799+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -923,7 +956,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T18:20:47.646542+00:00"
+      "checked_at": "2026-12-30T19:01:07.600799+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -932,7 +965,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T18:20:47.646542+00:00"
+      "checked_at": "2026-12-30T19:01:07.600799+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -941,7 +974,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T18:20:50.400585+00:00"
+      "checked_at": "2026-12-30T19:01:10.092395+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -950,7 +983,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T18:20:50.400585+00:00"
+      "checked_at": "2026-12-30T19:01:10.092395+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -959,16 +992,16 @@
       "fetched": 20,
       "matched": 0,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-30T18:20:50.400599+00:00"
+      "checked_at": "2026-12-30T19:01:10.092410+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 86,
-      "matched": 8,
-      "message": "46 email da PC-Radar + 5 bozze Muse → 86 voci",
-      "checked_at": "2026-12-30T18:20:51.294960+00:00"
+      "fetched": 87,
+      "matched": 9,
+      "message": "47 email da PC-Radar + 5 bozze Muse → 87 voci",
+      "checked_at": "2026-12-30T19:01:10.804639+00:00"
     }
   ],
   "notified_signatures": [
