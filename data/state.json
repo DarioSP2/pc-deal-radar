@@ -493,7 +493,7 @@
     "email_subito-d773c296003a"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-30T23:20:54.842476+00:00",
+  "last_run_utc": "2026-12-30T23:29:16.596675+00:00",
   "deals": [
     {
       "id": "manual-96567b3f50f9",
@@ -528,7 +528,7 @@
       "first_seen_at": "2026-12-28T14:25:00.213564+00:00",
       "is_manual": true,
       "status": "trattativa",
-      "notes": "ACCETTATO 2'200 € (30/12 22:02)! Ritiro a mano domenica 3 gennaio a Ferrara (prova PC acceso + bonifico istantaneo). Numero lasciato alle 22:10 per accordi su WhatsApp. Prima di partire: 1) verificare fattura PDF Breunor #9483 (privato CF 24 mesi al 06/07/2028 vs P.IVA 12 mesi); 2) far mettere in pausa annuncio Subito; 3) confermare IBAN Giuseppe Cardinale e preparare ricevuta cessione firmata per RMA diretto Breunor; 4) preparare USB test (HWiNFO64, GPU-Z 96 ROP, CrystalDiskInfo, OCCT). Hardware: 9850X3D, Gigabyte 5070 Ti Gaming OC, MSI B850 Gaming Plus WiFi6E, Fury Beast 32 GB EXPO, M470 PRO 1 TB, MAG 750 W Gold, NOUA (no scatola case). Utili le aste SSD 2 TB eBay del 02/01 (20:00) e 03/01 (18:32)."
+      "notes": "CHIUSO IN BLOCCO 2'400 € (31/12 00:25): PC 2'200 € + Monitor LG UltraGear 27GX704A-B (WOLED 2K 240 Hz, 6 mesi, scatola + fattura Amazon) a 200 €! Giuseppe ha già inviato email a Breunor per la fattura #9483. Ritiro 2 o 3 gennaio ore 14:00-15:00 a Ferrara (da confermare entro fine pomeriggio 31/12). Verifiche: 1) conferma amico 200 € monitor; 2) fattura/ricevuta Breunor #9483 (privato CF vs P.IVA) + fattura Amazon monitor; 3) presenza Giuseppe (o ricevuta firmata + IBAN intestato a lui, massimale bonifico istantaneo 2'400 €); 4) pausa annuncio Subito; 5) test PC (GPU-Z 96 ROP, HWiNFO64, CrystalDiskInfo ~300 h, OCCT) + test monitor OLED (pixel/uniformità/ore OSD)."
     },
     {
       "id": "lead-prato-5070ti",
