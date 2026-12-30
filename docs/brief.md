@@ -1,10 +1,10 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-30T17:31:22.651095+00:00`
+- **Aggiornato (UTC):** `2026-12-30T18:22:23.132364+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
-- **Conteggi attivi:** `6` PC completi · `0` GPU/componenti ibridi · `0` HOT 5070 Ti/5080 · `6` trattabili.
+- **Conteggi attivi:** `6` PC completi · `1` GPU/componenti ibridi · `0` HOT 5070 Ti/5080 · `6` trattabili.
 
 ## 1. PC Completi Attivi (ordinati per Score TCO)
 
@@ -72,14 +72,16 @@
 
 ## 2. GPU Singole & Componenti Ibridi Attivi
 
-_Nessuna GPU singola o componente ibrido attivo al momento._
+| Score | Verdetto | Categoria | Prezzo | Sconto | Fonte | Titolo | Link |
+|---:|---|---|---:|---:|---|---|---|
+| 95/100 | `AFFARONE_4080S` | `gpu_4080super` | 850 € | -35% | Subito.it (via Muse) | super Pny Verto + n.d. + RTX 4080 Super (Bussolengo (VR)) | https://www.subito.it/informatica/4080-super-pny-verto-verona-673526436.htm |
 
 ## 3. Calcolatore Ibrido Live (vs Cap netto 2.415 €)
 
-- **Migliori componenti:** 5070 Ti: **1.350 €** (stima) · 4080S: **1.050 €** (stima) · Blocco AM5: **650 €** (stima) · RAM 32GB: **523 €** (stima) · SSD 2TB: **288 €** (stima)
+- **Migliori componenti:** 5070 Ti: **1.350 €** (stima) · 4080S: **850 €** (LIVE) · Blocco AM5: **650 €** (stima) · RAM 32GB: **523 €** (stima) · SSD 2TB: **288 €** (stima)
 - **Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti:** **2.504 €** (`SOPRA CAP`, risparmio `960,08 €` vs PCPartPicker)
 - **Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti:** **2.825 €** (`SOPRA CAP`, risparmio `639,08 €` vs PCPartPicker)
-- **Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone):** **2.525 €** (`SOPRA CAP`, risparmio `939,08 €` vs PCPartPicker)
+- **Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone):** **2.325 €** (`ENTRO CAP`, risparmio `1.139,08 €` vs PCPartPicker)
 
 ## 4. Piste Archiviate / Scartate
 
@@ -90,12 +92,12 @@ _Nessuna GPU singola o componente ibrido attivo al momento._
 
 ## 5. Stato Sorgenti
 
-- **DrivingItalia Mercatino Sim-Racing** (`error`): ParseError: mismatched tag: line 93, column 2 (letti=0, match=0)
+- **DrivingItalia Mercatino Sim-Racing** (`ok`): 3 thread letti (letti=3, match=0)
 - **MyDealz.de GPU (Offerte UE)** (`ok`): 30 thread letti (letti=30, match=2)
-- **MyDealz.de RAM DDR5 (Offerte UE)** (`ok`): 17 thread letti (letti=17, match=1)
+- **MyDealz.de RAM DDR5 (Offerte UE)** (`ok`): 18 thread letti (letti=18, match=1)
 - **MyDealz.de SSD NVMe (Offerte UE)** (`ok`): 30 thread letti (letti=30, match=0)
 - **MyDealz.de PC Gaming (Preassemblati UE)** (`ok`): 30 thread letti (letti=30, match=5)
 - **Dealabs.com GPU (Offerte UE)** (`ok`): 30 thread letti (letti=30, match=0)
 - **Dealabs.com PC Fissi (Preassemblati UE)** (`ok`): 30 thread letti (letti=30, match=1)
 - **Telegram @JustTrackIt (Amazon Drop)** (`ok`): 20 post pubblici letti da @JustTrackIt (letti=20, match=0)
-- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 46 email da PC-Radar + 4 bozze Muse → 85 voci (letti=85, match=7)
+- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 46 email da PC-Radar + 5 bozze Muse → 86 voci (letti=86, match=8)

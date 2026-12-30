@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-30T17:31:22.651095+00:00",
+    "generated_at_utc": "2026-12-30T18:22:23.132364+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,10 +58,10 @@
       }
     },
     "counts": {
-      "active_total": 6,
+      "active_total": 7,
       "hot_5070ti": 0,
       "watch_5070ti": 6,
-      "affarone_4080s": 0,
+      "affarone_4080s": 1,
       "hybrid": 0,
       "local": 6,
       "manual": 6,
@@ -78,10 +78,10 @@
         "url": ""
       },
       "gpu_4080super": {
-        "price": 1050,
-        "is_live": false,
-        "title": "Stima mercato dic 2026",
-        "url": ""
+        "price": 850.0,
+        "is_live": true,
+        "title": "super Pny Verto + n.d. + RTX 4080 Super (Bussolengo (VR))",
+        "url": "https://www.subito.it/informatica/4080-super-pny-verto-verona-673526436.htm"
       },
       "am5_bundle": {
         "price": 650,
@@ -117,9 +117,9 @@
       },
       {
         "name": "Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone)",
-        "total": 2525,
-        "under_cap": false,
-        "delta_vs_pcpp": 939.08
+        "total": 2325.0,
+        "under_cap": true,
+        "delta_vs_pcpp": 1139.08
       }
     ]
   },
@@ -131,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -140,16 +140,16 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
       "name": "DrivingItalia Mercatino Sim-Racing",
-      "status": "error",
-      "fetched": 0,
+      "status": "ok",
+      "fetched": 3,
       "matched": 0,
-      "message": "ParseError: mismatched tag: line 93, column 2",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "message": "3 thread letti",
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -158,16 +158,16 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "mydealz_ram",
       "name": "MyDealz.de RAM DDR5 (Offerte UE)",
       "status": "ok",
-      "fetched": 17,
+      "fetched": 18,
       "matched": 1,
-      "message": "17 thread letti",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "message": "18 thread letti",
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -176,7 +176,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -185,7 +185,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -194,7 +194,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -203,7 +203,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -212,7 +212,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T17:31:16.138441+00:00"
+      "checked_at": "2026-12-30T18:20:50.400585+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -221,7 +221,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T17:31:16.138441+00:00"
+      "checked_at": "2026-12-30T18:20:50.400585+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -230,19 +230,49 @@
       "fetched": 20,
       "matched": 0,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-30T17:31:16.138454+00:00"
+      "checked_at": "2026-12-30T18:20:50.400599+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 85,
-      "matched": 7,
-      "message": "46 email da PC-Radar + 4 bozze Muse → 85 voci",
-      "checked_at": "2026-12-30T17:31:16.705272+00:00"
+      "fetched": 86,
+      "matched": 8,
+      "message": "46 email da PC-Radar + 5 bozze Muse → 86 voci",
+      "checked_at": "2026-12-30T18:20:51.294960+00:00"
     }
   ],
   "deals": [
+    {
+      "id": "email_subito-d773c296003a",
+      "title": "super Pny Verto + n.d. + RTX 4080 Super (Bussolengo (VR))",
+      "url": "https://www.subito.it/informatica/4080-super-pny-verto-verona-673526436.htm",
+      "source": "Subito.it (via Muse)",
+      "source_id": "email_subito",
+      "category": "gpu_4080super",
+      "verdict": "AFFARONE_4080S",
+      "score": 95,
+      "price": 850.0,
+      "location": "Bussolengo (VR)",
+      "is_local": false,
+      "gpu": "RTX 4080 Super 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": 850.0,
+      "discount_pct": 35,
+      "reasons": [
+        "RTX 4080 Super singola AFFARONE (-35% vs ~1.300 €)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Con blocco AM5 usato (~650 €) → totale ~2000 €",
+      "published_at": "Wed, 30 Dec 2026 13:16:59 -0500",
+      "first_seen_at": "2026-12-30T18:22:22.692892+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
     {
       "id": "manual-96567b3f50f9",
       "title": "PC Ferrara (FE) — Ryzen 7 9850X3D + Gigabyte RTX 5070 Ti Gaming OC + MSI MPG White + 32GB DDR5 + 1TB NVMe + AIO 360",

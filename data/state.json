@@ -451,7 +451,9 @@
     "email_ebay-c32f969f4c1a": "2026-12-30T12:50:53.592588+00:00",
     "email_ebay-3832f7f0ba15": "2026-12-30T12:50:53.592588+00:00",
     "dealabs_gpu-a410e3471ec3": "2026-12-30T15:31:08.592173+00:00",
-    "mydealz_gpu-3b1b0c86b38e": "2026-12-30T17:31:22.467089+00:00"
+    "mydealz_gpu-3b1b0c86b38e": "2026-12-30T17:31:22.467089+00:00",
+    "mydealz_ram-421d258333af": "2026-12-30T18:22:22.413325+00:00",
+    "email_subito-d773c296003a": "2026-12-30T18:22:22.413325+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -485,10 +487,11 @@
     "tg_justtrackit-cc20334aca47",
     "tg_justtrackit-71a32d4d5ac4",
     "tg_justtrackit-1ed3b89f40e6",
-    "email_ebay-8bd20a2e3144"
+    "email_ebay-8bd20a2e3144",
+    "email_subito-d773c296003a"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-30T17:31:22.467089+00:00",
+  "last_run_utc": "2026-12-30T18:22:22.413325+00:00",
   "deals": [
     {
       "id": "manual-96567b3f50f9",
@@ -788,6 +791,36 @@
       "notes": "Archiviato per non falsare il calcolatore ibrido. Alert eBay a 101 €: probabile base d'asta o taglio da verificare direttamente su eBay prima di eventuale acquisto."
     },
     {
+      "id": "email_subito-d773c296003a",
+      "title": "super Pny Verto + n.d. + RTX 4080 Super (Bussolengo (VR))",
+      "url": "https://www.subito.it/informatica/4080-super-pny-verto-verona-673526436.htm",
+      "source": "Subito.it (via Muse)",
+      "source_id": "email_subito",
+      "category": "gpu_4080super",
+      "verdict": "AFFARONE_4080S",
+      "score": 95,
+      "price": 850.0,
+      "location": "Bussolengo (VR)",
+      "is_local": false,
+      "gpu": "RTX 4080 Super 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": 850.0,
+      "discount_pct": 35,
+      "reasons": [
+        "RTX 4080 Super singola AFFARONE (-35% vs ~1.300 €)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Con blocco AM5 usato (~650 €) → totale ~2000 €",
+      "published_at": "Wed, 30 Dec 2026 13:16:59 -0500",
+      "first_seen_at": "2026-12-30T18:22:22.692892+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
       "id": "email_ebay-8bd20a2e3144",
       "title": "BUNDLE GIGABYTE B850 GAMING WIFI…",
       "url": "https://www.ebay.it/itm/117587249662",
@@ -827,7 +860,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -836,16 +869,16 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
       "name": "DrivingItalia Mercatino Sim-Racing",
-      "status": "error",
-      "fetched": 0,
+      "status": "ok",
+      "fetched": 3,
       "matched": 0,
-      "message": "ParseError: mismatched tag: line 93, column 2",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "message": "3 thread letti",
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -854,16 +887,16 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "mydealz_ram",
       "name": "MyDealz.de RAM DDR5 (Offerte UE)",
       "status": "ok",
-      "fetched": 17,
+      "fetched": 18,
       "matched": 1,
-      "message": "17 thread letti",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "message": "18 thread letti",
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -872,7 +905,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -881,7 +914,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -890,7 +923,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -899,7 +932,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2026-12-30T17:31:14.290365+00:00"
+      "checked_at": "2026-12-30T18:20:47.646542+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -908,7 +941,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T17:31:16.138441+00:00"
+      "checked_at": "2026-12-30T18:20:50.400585+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -917,7 +950,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2026-12-30T17:31:16.138441+00:00"
+      "checked_at": "2026-12-30T18:20:50.400585+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -926,16 +959,16 @@
       "fetched": 20,
       "matched": 0,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2026-12-30T17:31:16.138454+00:00"
+      "checked_at": "2026-12-30T18:20:50.400599+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 85,
-      "matched": 7,
-      "message": "46 email da PC-Radar + 4 bozze Muse → 85 voci",
-      "checked_at": "2026-12-30T17:31:16.705272+00:00"
+      "fetched": 86,
+      "matched": 8,
+      "message": "46 email da PC-Radar + 5 bozze Muse → 86 voci",
+      "checked_at": "2026-12-30T18:20:51.294960+00:00"
     }
   ],
   "notified_signatures": [
@@ -964,7 +997,8 @@
     "dealabs_gpu|pc fixe hp omen gt19-0027nf - ryzen 9 9900x3d, rtx 5080|2254",
     "tg_justtrackit|msi nvidia geforce rtx 5070 ti 16g gaming trio oc sched|1078",
     "tg_justtrackit|pny scheda grafica geforce rtx 5070 ti oc 16gb gddr7|1080",
-    "email_ebay|bundle gigabyte b850 gaming wifi…|580"
+    "email_ebay|bundle gigabyte b850 gaming wifi…|580",
+    "email_subito|super pny verto + n.d. + rtx 4080 super (bussolengo (vr|850"
   ],
   "deleted_ids": [
     "tg_justtrackit-c0b61eabf067",
@@ -1033,7 +1067,8 @@
     "tg_justtrackit-cc20334aca47": 1077.51,
     "tg_justtrackit-71a32d4d5ac4": 1080.3,
     "tg_justtrackit-1ed3b89f40e6": 1080.3,
-    "email_ebay-8bd20a2e3144": 580.0
+    "email_ebay-8bd20a2e3144": 580.0,
+    "email_subito-d773c296003a": 850.0
   },
   "notified_verdicts": {
     "email_muse-584ab1bea893": "WATCH_5070TI",
@@ -1064,7 +1099,8 @@
     "tg_justtrackit-cc20334aca47": "HOT_5070TI",
     "tg_justtrackit-71a32d4d5ac4": "HOT_5070TI",
     "tg_justtrackit-1ed3b89f40e6": "HOT_5070TI",
-    "email_ebay-8bd20a2e3144": "HOT_HYBRID"
+    "email_ebay-8bd20a2e3144": "HOT_HYBRID",
+    "email_subito-d773c296003a": "AFFARONE_4080S"
   },
   "archived_ids": [
     "email_ebay-8bd20a2e3144"
