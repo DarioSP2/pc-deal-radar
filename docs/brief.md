@@ -1,6 +1,6 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-30T13:24:08.154786+00:00`
+- **Aggiornato (UTC):** `2026-12-30T15:31:08.757504+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
@@ -98,4 +98,4 @@ _Nessuna GPU singola o componente ibrido attivo al momento._
 - **Dealabs.com GPU (Offerte UE)** (`ok`): 30 thread letti (letti=30, match=0)
 - **Dealabs.com PC Fissi (Preassemblati UE)** (`ok`): 30 thread letti (letti=30, match=1)
 - **Telegram @JustTrackIt (Amazon Drop)** (`ok`): 20 post pubblici letti da @JustTrackIt (letti=20, match=0)
-- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 41 email da PC-Radar + 4 bozze Muse → 85 voci (letti=85, match=7)
+- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 46 email da PC-Radar + 4 bozze Muse → 85 voci (letti=85, match=7)
