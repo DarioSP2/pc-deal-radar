@@ -1,6 +1,6 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-30T11:42:28.745385+00:00`
+- **Aggiornato (UTC):** `2026-12-30T11:49:33.644328+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
@@ -23,7 +23,7 @@
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 9850X3D · 32GB DDR5 · 1TB NVMe PCIe 5.0
 - **Target trattativa radar:** Target trattativa: 2.250 – 2.350 €
 - **Avvisi:** Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe
-- **Note:** Ribasso 29/12 21:08 (2'700 -> 2'500 €, 4 like). Urgenza liquidità 30/12 07:02. Ordine Breunor #9483 (giuseppecardinale972727): DOMINUS 1TB/32GB pagato 2'899,99 € + 24,99 € = 2'924,98 €, consegnato 06/07/2026 (garanzia al 06/07/2028 se privato). OK SCRITTO BREUNOR WA (30/12 09:59-10:08): via libera 2° SSD M.2 (zero sigilli) + RMA diretto al 2° proprietario con n. ordine, fattura e scrittura privata. Foto componenti ricevute 30/12 12:33 (manca solo scatola case Breunor): Gigabyte RTX 5070 Ti GAMING OC 16G, Ryzen 7 9850X3D + AIO Breunor 360 mm, MSI B850 GAMING PLUS WIFI6E (2x M.2, GPU PCIe 4.0), Kingston FURY Beast RGB 32 GB DDR5 EXPO (A2/B2), MSI SPATIUM M470 PRO 1 TB (PCIe 4.0 DRAMless, 320 TBW), MSI MAG 750 W Gold (A750GL), case NOUA. 12:30 chiede WhatsApp; 12:34 pre-ancora a 3'600 € nuovo. Pronto turno offerta 2'100 € (tetto 2'200 € auto / 2'300 € treno).
+- **Note:** Ribasso 29/12 21:08 (2'700 -> 2'500 €, 4 like). Urgenza liquidità 30/12 07:02. Ordine Breunor #9483 (giuseppecardinale972727): DOMINUS 1TB/32GB pagato 2'899,99 € + 24,99 € = 2'924,98 €, consegnato 06/07/2026 (garanzia al 06/07/2028 se privato; -100 € se P.IVA). OK SCRITTO BREUNOR WA (30/12 09:59-10:08): via libera 2° SSD M.2 (zero sigilli) + RMA diretto al 2° proprietario con n. ordine, fattura e scrittura privata. Foto componenti 30/12 12:33 (manca scatola case Breunor): Gigabyte RTX 5070 Ti GAMING OC 16G, Ryzen 7 9850X3D + AIO Breunor 360 mm, MSI B850 GAMING PLUS WIFI6E (2x M.2, GPU PCIe 4.0), Kingston FURY Beast RGB 32 GB DDR5 EXPO (A2/B2), MSI SPATIUM M470 PRO 1 TB (PCIe 4.0 DRAMless, 320 TBW), MSI MAG 750 W Gold (A750GL), case NOUA. TCO corretto (+150 € = solo +1 TB, occupa ultimo M.2; +280-360 € per 2 TB). Strategia confermata: apertura 2'100 € (2-3/01 auto), target 2'150 €, tetto rigido 2'200 € auto / 2'250 € treno 11-12/01.
 - **Link:** https://www.subito.it/informatica/pc-da-gaming-5070-ti-ryzen-9850x3d-ferrara-673181118.htm
 
 ### 2. PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade

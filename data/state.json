@@ -463,7 +463,7 @@
     "tg_justtrackit-1ed3b89f40e6"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2026-12-30T11:42:28.741425+00:00",
+  "last_run_utc": "2026-12-30T11:49:33.640304+00:00",
   "deals": [
     {
       "id": "manual-96567b3f50f9",
@@ -498,7 +498,7 @@
       "first_seen_at": "2026-12-28T14:25:00.213564+00:00",
       "is_manual": true,
       "status": "trattativa",
-      "notes": "Ribasso 29/12 21:08 (2'700 -> 2'500 €, 4 like). Urgenza liquidità 30/12 07:02. Ordine Breunor #9483 (giuseppecardinale972727): DOMINUS 1TB/32GB pagato 2'899,99 € + 24,99 € = 2'924,98 €, consegnato 06/07/2026 (garanzia al 06/07/2028 se privato). OK SCRITTO BREUNOR WA (30/12 09:59-10:08): via libera 2° SSD M.2 (zero sigilli) + RMA diretto al 2° proprietario con n. ordine, fattura e scrittura privata. Foto componenti ricevute 30/12 12:33 (manca solo scatola case Breunor): Gigabyte RTX 5070 Ti GAMING OC 16G, Ryzen 7 9850X3D + AIO Breunor 360 mm, MSI B850 GAMING PLUS WIFI6E (2x M.2, GPU PCIe 4.0), Kingston FURY Beast RGB 32 GB DDR5 EXPO (A2/B2), MSI SPATIUM M470 PRO 1 TB (PCIe 4.0 DRAMless, 320 TBW), MSI MAG 750 W Gold (A750GL), case NOUA. 12:30 chiede WhatsApp; 12:34 pre-ancora a 3'600 € nuovo. Pronto turno offerta 2'100 € (tetto 2'200 € auto / 2'300 € treno)."
+      "notes": "Ribasso 29/12 21:08 (2'700 -> 2'500 €, 4 like). Urgenza liquidità 30/12 07:02. Ordine Breunor #9483 (giuseppecardinale972727): DOMINUS 1TB/32GB pagato 2'899,99 € + 24,99 € = 2'924,98 €, consegnato 06/07/2026 (garanzia al 06/07/2028 se privato; -100 € se P.IVA). OK SCRITTO BREUNOR WA (30/12 09:59-10:08): via libera 2° SSD M.2 (zero sigilli) + RMA diretto al 2° proprietario con n. ordine, fattura e scrittura privata. Foto componenti 30/12 12:33 (manca scatola case Breunor): Gigabyte RTX 5070 Ti GAMING OC 16G, Ryzen 7 9850X3D + AIO Breunor 360 mm, MSI B850 GAMING PLUS WIFI6E (2x M.2, GPU PCIe 4.0), Kingston FURY Beast RGB 32 GB DDR5 EXPO (A2/B2), MSI SPATIUM M470 PRO 1 TB (PCIe 4.0 DRAMless, 320 TBW), MSI MAG 750 W Gold (A750GL), case NOUA. TCO corretto (+150 € = solo +1 TB, occupa ultimo M.2; +280-360 € per 2 TB). Strategia confermata: apertura 2'100 € (2-3/01 auto), target 2'150 €, tetto rigido 2'200 € auto / 2'250 € treno 11-12/01."
     },
     {
       "id": "lead-prato-5070ti",
