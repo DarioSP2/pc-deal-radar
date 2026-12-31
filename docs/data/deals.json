@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-31T16:01:24.530651+00:00",
+    "generated_at_utc": "2026-12-31T17:08:19.107264+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -306,7 +306,7 @@
       "first_seen_at": "2026-12-28T14:25:00.213564+00:00",
       "is_manual": true,
       "status": "trattativa",
-      "notes": "CHIUSO IN BLOCCO 2'400 € (31/12 00:25): PC 2'200 € + Monitor LG UltraGear 27GX704A-B (WOLED 2K 240 Hz, 6 mesi, scatola + fattura Amazon) a 200 €! Giuseppe ha già inviato email a Breunor per la fattura #9483. Ritiro 2 o 3 gennaio ore 14:00-15:00 a Ferrara (da confermare entro fine pomeriggio 31/12). Verifiche: 1) conferma amico 200 € monitor; 2) fattura/ricevuta Breunor #9483 (privato CF vs P.IVA) + fattura Amazon monitor; 3) presenza Giuseppe (o ricevuta firmata + IBAN intestato a lui, massimale bonifico istantaneo 2'400 €); 4) pausa annuncio Subito; 5) test PC (GPU-Z 96 ROP, HWiNFO64, CrystalDiskInfo ~300 h, OCCT) + test monitor OLED (pixel/uniformità/ore OSD)."
+      "notes": "APPUNTAMENTO CONFERMATO: domenica 03/01 ore 15:00 — Via Santa Caterina da Siena 5, Ferrara (fuori ZTL, parcheggio interno, Giuseppe presente di persona). Blocco chiuso 2'400 € (2'200 € PC Breunor Dominus #9483 + 200 € LG UltraGear 27GX704A-B 240 Hz WOLED con scatola e ricevuta Amazon). Breunor WA attivo 31/12 18:04 su #9483; Giuseppe ha già richiesto fattura via email. Prossimo passo 02/01 sera: IBAN Giuseppe, massimale 2'400 €, pausa Subito, USB test e ricevuta cessione."
     },
     {
       "id": "lead-prato-5070ti",

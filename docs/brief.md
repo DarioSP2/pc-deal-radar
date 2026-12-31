@@ -1,6 +1,6 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-31T16:01:24.530651+00:00`
+- **Aggiornato (UTC):** `2026-12-31T17:08:19.107264+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
@@ -23,7 +23,7 @@
 - **Specifiche:** RTX 5070 Ti 16GB · Ryzen 7 9850X3D · 32GB DDR5 · 1TB NVMe PCIe 5.0
 - **Target trattativa radar:** Target trattativa: 2.250 – 2.350 €
 - **Avvisi:** Solo 1TB SSD: +150 € inclusi nel TCO per 2° NVMe
-- **Note:** CHIUSO IN BLOCCO 2'400 € (31/12 00:25): PC 2'200 € + Monitor LG UltraGear 27GX704A-B (WOLED 2K 240 Hz, 6 mesi, scatola + fattura Amazon) a 200 €! Giuseppe ha già inviato email a Breunor per la fattura #9483. Ritiro 2 o 3 gennaio ore 14:00-15:00 a Ferrara (da confermare entro fine pomeriggio 31/12). Verifiche: 1) conferma amico 200 € monitor; 2) fattura/ricevuta Breunor #9483 (privato CF vs P.IVA) + fattura Amazon monitor; 3) presenza Giuseppe (o ricevuta firmata + IBAN intestato a lui, massimale bonifico istantaneo 2'400 €); 4) pausa annuncio Subito; 5) test PC (GPU-Z 96 ROP, HWiNFO64, CrystalDiskInfo ~300 h, OCCT) + test monitor OLED (pixel/uniformità/ore OSD).
+- **Note:** APPUNTAMENTO CONFERMATO: domenica 03/01 ore 15:00 — Via Santa Caterina da Siena 5, Ferrara (fuori ZTL, parcheggio interno, Giuseppe presente di persona). Blocco chiuso 2'400 € (2'200 € PC Breunor Dominus #9483 + 200 € LG UltraGear 27GX704A-B 240 Hz WOLED con scatola e ricevuta Amazon). Breunor WA attivo 31/12 18:04 su #9483; Giuseppe ha già richiesto fattura via email. Prossimo passo 02/01 sera: IBAN Giuseppe, massimale 2'400 €, pausa Subito, USB test e ricevuta cessione.
 - **Link:** https://www.subito.it/informatica/pc-da-gaming-5070-ti-ryzen-9850x3d-ferrara-673181118.htm
 
 ### 2. PC Prato (PO) — Ryzen 7 7800X3D + MSI RTX 5070 Ti Shadow 3X OC + STRIX B850-F + 32GB + 2TB Fury Renegade
