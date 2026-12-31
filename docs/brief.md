@@ -1,10 +1,10 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-31T17:10:51.716691+00:00`
+- **Aggiornato (UTC):** `2026-12-31T18:21:18.164996+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
-- **Conteggi attivi:** `6` PC completi · `3` GPU/componenti ibridi · `1` HOT 5070 Ti/5080 · `6` trattabili.
+- **Conteggi attivi:** `6` PC completi · `4` GPU/componenti ibridi · `2` HOT 5070 Ti/5080 · `6` trattabili.
 
 ## 1. PC Completi Attivi (ordinati per Score TCO)
 
@@ -76,13 +76,14 @@
 |---:|---|---|---:|---:|---|---|---|
 | 95/100 | `AFFARONE_4080S` | `gpu_4080super` | 850 € | -35% | Subito.it (via Muse) | super Pny Verto + n.d. + RTX 4080 Super (Bussolengo (VR)) | https://www.subito.it/informatica/4080-super-pny-verto-verona-673526436.htm |
 | 86/100 | `HOT_5080` | `gpu_5080` | 1.300 € | -28% | Meta Muse (Marketplace) | GIGABYTE RTX 5080 AERO OC SFF 16GB BIANCA – NUOVA + n.d. + RTX 5080 16GB (Fiorano Modenese (MO)) | https://www.facebook.com/marketplace/item/1922155442131395 |
+| 83/100 | `HOT_5070TI` | `gpu_5070ti` | 1.250 € | -22% | Subito.it (via Muse) | RTX 5070 Ti EAGLE OC ICE 16GB WHITE + n.d. + Gigabyte GeForce RTX 5070 Ti EAGLE OC ICE SFF 16G 16GB GDDR7 (Padova (PD)) | https://www.subito.it/informatica/rtx-5070-ti-eagle-oc-ice-16gb-white-padova-673618130.htm |
 | 51/100 | `CHECK_NO_PRICE` | `gpu_5070ti` | N/D | — | Subito.it (Alert) | er-collapse: separate; background: #f9423a;"> Vai all'annuncio <table cellpadding="0" cellspacing="0" width="100%" border="0" style= | https://www.subito.it/vi/673181118.htm?oldPrice=2500 |
 
 ## 3. Calcolatore Ibrido Live (vs Cap netto 2.415 €)
 
-- **Migliori componenti:** 5070 Ti: **1.350 €** (stima) · 4080S: **850 €** (LIVE) · Blocco AM5: **650 €** (stima) · RAM 32GB: **523 €** (stima) · SSD 2TB: **288 €** (stima)
-- **Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti:** **2.504 €** (`SOPRA CAP`, risparmio `960,08 €` vs PCPartPicker)
-- **Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti:** **2.825 €** (`SOPRA CAP`, risparmio `639,08 €` vs PCPartPicker)
+- **Migliori componenti:** 5070 Ti: **1.250 €** (LIVE) · 4080S: **850 €** (LIVE) · Blocco AM5: **650 €** (stima) · RAM 32GB: **523 €** (stima) · SSD 2TB: **288 €** (stima)
+- **Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti:** **2.404 €** (`ENTRO CAP`, risparmio `1.060,08 €` vs PCPartPicker)
+- **Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti:** **2.725 €** (`SOPRA CAP`, risparmio `739,08 €` vs PCPartPicker)
 - **Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone):** **2.325 €** (`ENTRO CAP`, risparmio `1.139,08 €` vs PCPartPicker)
 
 ## 4. Piste Archiviate / Scartate
@@ -102,4 +103,4 @@
 - **Dealabs.com GPU (Offerte UE)** (`ok`): 30 thread letti (letti=30, match=0)
 - **Dealabs.com PC Fissi (Preassemblati UE)** (`ok`): 30 thread letti (letti=30, match=1)
 - **Telegram @JustTrackIt (Amazon Drop)** (`ok`): 20 post pubblici letti da @JustTrackIt (letti=20, match=0)
-- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 57 email da PC-Radar + 6 bozze Muse → 116 voci (letti=116, match=10)
+- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 57 email da PC-Radar + 7 bozze Muse → 117 voci (letti=117, match=11)
