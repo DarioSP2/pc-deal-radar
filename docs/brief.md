@@ -1,10 +1,10 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2026-12-31T17:08:19.107264+00:00`
+- **Aggiornato (UTC):** `2026-12-31T17:10:51.716691+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
-- **Conteggi attivi:** `6` PC completi · `2` GPU/componenti ibridi · `0` HOT 5070 Ti/5080 · `6` trattabili.
+- **Conteggi attivi:** `6` PC completi · `3` GPU/componenti ibridi · `1` HOT 5070 Ti/5080 · `6` trattabili.
 
 ## 1. PC Completi Attivi (ordinati per Score TCO)
 
@@ -75,6 +75,7 @@
 | Score | Verdetto | Categoria | Prezzo | Sconto | Fonte | Titolo | Link |
 |---:|---|---|---:|---:|---|---|---|
 | 95/100 | `AFFARONE_4080S` | `gpu_4080super` | 850 € | -35% | Subito.it (via Muse) | super Pny Verto + n.d. + RTX 4080 Super (Bussolengo (VR)) | https://www.subito.it/informatica/4080-super-pny-verto-verona-673526436.htm |
+| 86/100 | `HOT_5080` | `gpu_5080` | 1.300 € | -28% | Meta Muse (Marketplace) | GIGABYTE RTX 5080 AERO OC SFF 16GB BIANCA – NUOVA + n.d. + RTX 5080 16GB (Fiorano Modenese (MO)) | https://www.facebook.com/marketplace/item/1922155442131395 |
 | 51/100 | `CHECK_NO_PRICE` | `gpu_5070ti` | N/D | — | Subito.it (Alert) | er-collapse: separate; background: #f9423a;"> Vai all'annuncio <table cellpadding="0" cellspacing="0" width="100%" border="0" style= | https://www.subito.it/vi/673181118.htm?oldPrice=2500 |
 
 ## 3. Calcolatore Ibrido Live (vs Cap netto 2.415 €)
@@ -101,4 +102,4 @@
 - **Dealabs.com GPU (Offerte UE)** (`ok`): 30 thread letti (letti=30, match=0)
 - **Dealabs.com PC Fissi (Preassemblati UE)** (`ok`): 30 thread letti (letti=30, match=1)
 - **Telegram @JustTrackIt (Amazon Drop)** (`ok`): 20 post pubblici letti da @JustTrackIt (letti=20, match=0)
-- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 57 email da PC-Radar + 5 bozze Muse → 115 voci (letti=115, match=9)
+- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 57 email da PC-Radar + 6 bozze Muse → 116 voci (letti=116, match=10)
