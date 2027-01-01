@@ -498,7 +498,10 @@
     "email_ebay-bcd8594c168e": "2027-01-01T14:40:54.975354+00:00",
     "email_ebay-44ab624cba6c": "2027-01-01T14:40:54.975354+00:00",
     "email_ebay-497a5869052e": "2027-01-01T14:40:54.975354+00:00",
-    "email_ebay-cd9edf1e0b02": "2027-01-01T14:40:54.975354+00:00"
+    "email_ebay-cd9edf1e0b02": "2027-01-01T14:40:54.975354+00:00",
+    "mydealz_ssd-1a0e78898d3c": "2027-01-01T16:51:05.908760+00:00",
+    "mydealz_ssd-b78bff1e0e64": "2027-01-01T16:51:05.908760+00:00",
+    "mydealz_ssd-5af821027ff2": "2027-01-01T16:51:05.908760+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -538,7 +541,7 @@
     "email_subito-3945b53cd89e"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2027-01-01T14:40:54.975354+00:00",
+  "last_run_utc": "2027-01-01T16:51:05.908760+00:00",
   "deals": [
     {
       "id": "manual-96567b3f50f9",
@@ -999,7 +1002,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-01T14:40:39.758847+00:00"
+      "checked_at": "2027-01-01T16:50:42.117374+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -1008,16 +1011,16 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-01T14:40:39.758847+00:00"
+      "checked_at": "2027-01-01T16:50:42.117374+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
       "name": "DrivingItalia Mercatino Sim-Racing",
-      "status": "ok",
-      "fetched": 3,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": "3 thread letti",
-      "checked_at": "2027-01-01T14:40:39.758847+00:00"
+      "message": "HTTPError: HTTP Error 503: Service Unavailable",
+      "checked_at": "2027-01-01T16:50:42.117374+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -1026,7 +1029,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2027-01-01T14:40:39.758847+00:00"
+      "checked_at": "2027-01-01T16:50:42.117374+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -1035,7 +1038,7 @@
       "fetched": 18,
       "matched": 1,
       "message": "18 thread letti",
-      "checked_at": "2027-01-01T14:40:39.758847+00:00"
+      "checked_at": "2027-01-01T16:50:42.117374+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -1044,7 +1047,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2027-01-01T14:40:39.758847+00:00"
+      "checked_at": "2027-01-01T16:50:42.117374+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -1053,7 +1056,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2027-01-01T14:40:39.758847+00:00"
+      "checked_at": "2027-01-01T16:50:42.117374+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -1062,7 +1065,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2027-01-01T14:40:39.758847+00:00"
+      "checked_at": "2027-01-01T16:50:42.117374+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -1071,7 +1074,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2027-01-01T14:40:39.758847+00:00"
+      "checked_at": "2027-01-01T16:50:42.117374+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -1080,7 +1083,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-01T14:40:42.280223+00:00"
+      "checked_at": "2027-01-01T16:50:45.403278+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -1089,7 +1092,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-01T14:40:42.280223+00:00"
+      "checked_at": "2027-01-01T16:50:45.403278+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -1098,7 +1101,7 @@
       "fetched": 20,
       "matched": 0,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2027-01-01T14:40:42.280237+00:00"
+      "checked_at": "2027-01-01T16:50:45.403293+00:00"
     },
     {
       "source_id": "email_hub",
@@ -1107,7 +1110,7 @@
       "fetched": 124,
       "matched": 10,
       "message": "60 email da PC-Radar + 7 bozze Muse → 124 voci",
-      "checked_at": "2027-01-01T14:40:42.978060+00:00"
+      "checked_at": "2027-01-01T16:50:46.464724+00:00"
     }
   ],
   "notified_signatures": [
