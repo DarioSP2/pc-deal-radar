@@ -486,7 +486,8 @@
     "email_ebay-c8b2dc2b2419": "2026-12-31T14:01:16.118891+00:00",
     "mydealz_ssd-942c74f53b49": "2026-12-31T16:01:24.311061+00:00",
     "email_muse-5bd8c0e3be77": "2026-12-31T17:10:51.020054+00:00",
-    "email_subito-3945b53cd89e": "2026-12-31T18:21:17.455073+00:00"
+    "email_subito-3945b53cd89e": "2026-12-31T18:21:17.455073+00:00",
+    "dealabs_pc-30aa13795c3b": "2027-01-01T08:20:48.732080+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -526,7 +527,7 @@
     "email_subito-3945b53cd89e"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2027-01-01T06:10:49.469213+00:00",
+  "last_run_utc": "2027-01-01T08:20:48.732080+00:00",
   "deals": [
     {
       "id": "manual-96567b3f50f9",
@@ -987,7 +988,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-01T06:10:37.748258+00:00"
+      "checked_at": "2027-01-01T08:20:37.738504+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -996,7 +997,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-01T06:10:37.748258+00:00"
+      "checked_at": "2027-01-01T08:20:37.738504+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -1005,7 +1006,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2027-01-01T06:10:37.748258+00:00"
+      "checked_at": "2027-01-01T08:20:37.738504+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -1014,7 +1015,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2027-01-01T06:10:37.748258+00:00"
+      "checked_at": "2027-01-01T08:20:37.738504+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -1023,7 +1024,7 @@
       "fetched": 18,
       "matched": 1,
       "message": "18 thread letti",
-      "checked_at": "2027-01-01T06:10:37.748258+00:00"
+      "checked_at": "2027-01-01T08:20:37.738504+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -1032,7 +1033,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2027-01-01T06:10:37.748258+00:00"
+      "checked_at": "2027-01-01T08:20:37.738504+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -1041,7 +1042,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2027-01-01T06:10:37.748258+00:00"
+      "checked_at": "2027-01-01T08:20:37.738504+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -1050,7 +1051,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2027-01-01T06:10:37.748258+00:00"
+      "checked_at": "2027-01-01T08:20:37.738504+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -1059,7 +1060,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2027-01-01T06:10:37.748258+00:00"
+      "checked_at": "2027-01-01T08:20:37.738504+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -1068,7 +1069,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-01T06:10:41.177086+00:00"
+      "checked_at": "2027-01-01T08:20:40.541374+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -1077,7 +1078,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-01T06:10:41.177086+00:00"
+      "checked_at": "2027-01-01T08:20:40.541374+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -1086,7 +1087,7 @@
       "fetched": 20,
       "matched": 0,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2027-01-01T06:10:41.177100+00:00"
+      "checked_at": "2027-01-01T08:20:40.541389+00:00"
     },
     {
       "source_id": "email_hub",
@@ -1095,7 +1096,7 @@
       "fetched": 116,
       "matched": 10,
       "message": "60 email da PC-Radar + 7 bozze Muse → 116 voci",
-      "checked_at": "2027-01-01T06:10:41.973625+00:00"
+      "checked_at": "2027-01-01T08:20:41.209381+00:00"
     }
   ],
   "notified_signatures": [
