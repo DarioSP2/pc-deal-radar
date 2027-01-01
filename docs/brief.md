@@ -1,6 +1,6 @@
 # PC Deal Radar — Live AI Brief
 
-- **Aggiornato (UTC):** `2027-01-01T12:31:20.000487+00:00`
+- **Aggiornato (UTC):** `2027-01-01T14:40:55.205512+00:00`
 - **Budget:** target `2200 – 2500 €` | **Cap netto solo PC:** `2415 €` (riserva `85 €` adattatore PSVR2 PC)
 - **Vincoli hardware:** solo NVIDIA (PSVR2 PC + DFR DX11); priorità **RTX 5080 / RTX 5070 Ti 16GB**; **RTX 4080 Super** solo se affarone (`≤ 2.450 €` trattabile / `≤ 2.050 €` affare PC / `≤ 1.050 €` GPU); AM5 X3D, 32GB DDR5, 2TB NVMe PCIe 4.0, 850W ATX 3.0/3.1.
 - **Zone ritiro:** Fascia 1 (`≤45 min`: Savona/Genova, Bologna/Modena/Ferrara) · Fascia 2 (`~1h`: Prato/Firenze Nord, Milano, Basso Piemonte).
@@ -95,7 +95,7 @@
 
 ## 5. Stato Sorgenti
 
-- **DrivingItalia Mercatino Sim-Racing** (`error`): ParseError: mismatched tag: line 93, column 2 (letti=0, match=0)
+- **DrivingItalia Mercatino Sim-Racing** (`ok`): 3 thread letti (letti=3, match=0)
 - **MyDealz.de GPU (Offerte UE)** (`ok`): 30 thread letti (letti=30, match=2)
 - **MyDealz.de RAM DDR5 (Offerte UE)** (`ok`): 18 thread letti (letti=18, match=1)
 - **MyDealz.de SSD NVMe (Offerte UE)** (`ok`): 30 thread letti (letti=30, match=0)
@@ -103,4 +103,4 @@
 - **Dealabs.com GPU (Offerte UE)** (`ok`): 30 thread letti (letti=30, match=0)
 - **Dealabs.com PC Fissi (Preassemblati UE)** (`ok`): 30 thread letti (letti=30, match=1)
 - **Telegram @JustTrackIt (Amazon Drop)** (`ok`): 20 post pubblici letti da @JustTrackIt (letti=20, match=0)
-- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 60 email da PC-Radar + 7 bozze Muse → 116 voci (letti=116, match=10)
+- **Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)** (`ok`): 60 email da PC-Radar + 7 bozze Muse → 124 voci (letti=124, match=10)
