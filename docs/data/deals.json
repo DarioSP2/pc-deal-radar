@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2027-01-01T19:01:33.377907+00:00",
+    "generated_at_utc": "2027-01-01T21:10:48.905755+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -131,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-01T19:01:23.491218+00:00"
+      "checked_at": "2027-01-01T21:10:38.407425+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -140,7 +140,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-01T19:01:23.491218+00:00"
+      "checked_at": "2027-01-01T21:10:38.407425+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -149,7 +149,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2027-01-01T19:01:23.491218+00:00"
+      "checked_at": "2027-01-01T21:10:38.407425+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -158,7 +158,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2027-01-01T19:01:23.491218+00:00"
+      "checked_at": "2027-01-01T21:10:38.407425+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -167,7 +167,7 @@
       "fetched": 18,
       "matched": 1,
       "message": "18 thread letti",
-      "checked_at": "2027-01-01T19:01:23.491218+00:00"
+      "checked_at": "2027-01-01T21:10:38.407425+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -176,7 +176,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2027-01-01T19:01:23.491218+00:00"
+      "checked_at": "2027-01-01T21:10:38.407425+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -185,7 +185,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2027-01-01T19:01:23.491218+00:00"
+      "checked_at": "2027-01-01T21:10:38.407425+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -194,7 +194,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2027-01-01T19:01:23.491218+00:00"
+      "checked_at": "2027-01-01T21:10:38.407425+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -203,7 +203,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2027-01-01T19:01:23.491218+00:00"
+      "checked_at": "2027-01-01T21:10:38.407425+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -212,7 +212,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-01T19:01:27.454433+00:00"
+      "checked_at": "2027-01-01T21:10:41.246105+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -221,7 +221,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-01T19:01:27.454433+00:00"
+      "checked_at": "2027-01-01T21:10:41.246105+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -230,7 +230,7 @@
       "fetched": 20,
       "matched": 0,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2027-01-01T19:01:27.454446+00:00"
+      "checked_at": "2027-01-01T21:10:41.246119+00:00"
     },
     {
       "source_id": "email_hub",
@@ -239,7 +239,7 @@
       "fetched": 124,
       "matched": 10,
       "message": "60 email da PC-Radar + 7 bozze Muse → 124 voci",
-      "checked_at": "2027-01-01T19:01:28.503806+00:00"
+      "checked_at": "2027-01-01T21:10:42.323376+00:00"
     }
   ],
   "deals": [
