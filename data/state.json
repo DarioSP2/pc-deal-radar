@@ -512,7 +512,15 @@
     "mydealz_ssd-d2003c2731c0": "2027-01-02T09:31:04.850727+00:00",
     "mydealz_ssd-894270be933a": "2027-01-02T09:31:04.850727+00:00",
     "tg_justtrackit-7f7eb995a3d7": "2027-01-02T09:31:04.850727+00:00",
-    "dealabs_pc-8c887d4a8650": "2027-01-02T11:40:49.975915+00:00"
+    "dealabs_pc-8c887d4a8650": "2027-01-02T11:40:49.975915+00:00",
+    "tg_justtrackit-418437bc7533": "2027-01-02T13:20:53.705065+00:00",
+    "tg_justtrackit-b9c8253b66e4": "2027-01-02T13:20:53.705065+00:00",
+    "email_ebay-52f78c254627": "2027-01-02T13:20:53.705065+00:00",
+    "email_ebay-30b831e6ba37": "2027-01-02T13:20:53.705065+00:00",
+    "email_ebay-3b6615b77901": "2027-01-02T13:20:53.705065+00:00",
+    "email_ebay-ce3383c2e9e1": "2027-01-02T13:20:53.705065+00:00",
+    "email_ebay-57ef596d752e": "2027-01-02T13:20:53.705065+00:00",
+    "email_ebay-b800012084f8": "2027-01-02T13:20:53.705065+00:00"
   },
   "notified_ids": [
     "email_muse-584ab1bea893",
@@ -549,10 +557,11 @@
     "email_ebay-8bd20a2e3144",
     "email_subito-d773c296003a",
     "email_muse-5bd8c0e3be77",
-    "email_subito-3945b53cd89e"
+    "email_subito-3945b53cd89e",
+    "tg_justtrackit-b9c8253b66e4"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2027-01-02T11:40:49.975915+00:00",
+  "last_run_utc": "2027-01-02T13:20:53.705065+00:00",
   "deals": [
     {
       "id": "manual-96567b3f50f9",
@@ -913,6 +922,36 @@
       "notes": "Archiviato 30/12: bundle eBay usato (Boot di leal393, 1'664 fb 100%) 580 € — 7800X3D + Gigabyte B850 GAMING WIFI6 (VRM 6+2+2, LAN 1 GbE) + 1x16 GB DDR5 verde OEM single-channel. Sotto nuovo di ~120 €, ma finito con 32 GB + 5070 Ti nuova arriva a ~2'940-3'215 €."
     },
     {
+      "id": "tg_justtrackit-b9c8253b66e4",
+      "title": "msi NVIDIA GeForce RTX 5070 Ti 16G Gaming Trio OC Scheda Grafica | 16GB GDDR7 (28 Gbps, 256 bit), PCIe 5.0, TRI FROZR 4 con 3 ventole STORMFORCE, RGB, HDMI 2.1b, DP 2.1b",
+      "url": "https://amzlink.to/az0hIyIis1tMh",
+      "source": "Telegram @JustTrackIt (Amazon Drop)",
+      "source_id": "tg_justtrackit",
+      "category": "gpu_5070ti",
+      "verdict": "HOT_5070TI",
+      "score": 92,
+      "price": 1064.8,
+      "location": "Amazon / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": 1064.8,
+      "discount_pct": 33,
+      "reasons": [
+        "RTX 5070 Ti singola (-33% vs nuovo 1.596 €)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Con blocco AM5 usato (~650 €) → totale ~2214 € (tutto nuovo ~2554 €)",
+      "published_at": "2027-01-02T13:19:23+00:00",
+      "first_seen_at": "2027-01-02T13:20:53.857636+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
       "id": "email_muse-5bd8c0e3be77",
       "title": "GIGABYTE RTX 5080 AERO OC SFF 16GB BIANCA – NUOVA + n.d. + RTX 5080 16GB (Fiorano Modenese (MO))",
       "url": "https://www.facebook.com/marketplace/item/1922155442131395",
@@ -1013,7 +1052,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -1022,7 +1061,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -1031,7 +1070,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -1040,7 +1079,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -1049,7 +1088,7 @@
       "fetched": 17,
       "matched": 1,
       "message": "17 thread letti",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -1058,7 +1097,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -1067,7 +1106,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -1076,7 +1115,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -1085,7 +1124,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -1094,7 +1133,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-02T11:40:44.103706+00:00"
+      "checked_at": "2027-01-02T13:20:42.393858+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -1103,25 +1142,25 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-02T11:40:44.103706+00:00"
+      "checked_at": "2027-01-02T13:20:42.393858+00:00"
     },
     {
       "source_id": "tg_justtrackit",
       "name": "Telegram @JustTrackIt (Amazon Drop)",
       "status": "ok",
       "fetched": 20,
-      "matched": 0,
+      "matched": 1,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2027-01-02T11:40:44.103720+00:00"
+      "checked_at": "2027-01-02T13:20:42.393873+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 114,
+      "fetched": 124,
       "matched": 10,
-      "message": "60 email da PC-Radar + 7 bozze Muse → 114 voci",
-      "checked_at": "2027-01-02T11:40:45.115153+00:00"
+      "message": "60 email da PC-Radar + 7 bozze Muse → 124 voci",
+      "checked_at": "2027-01-02T13:20:43.348185+00:00"
     }
   ],
   "notified_signatures": [
@@ -1153,7 +1192,8 @@
     "email_ebay|bundle gigabyte b850 gaming wifi…|580",
     "email_subito|super pny verto + n.d. + rtx 4080 super (bussolengo (vr|850",
     "email_muse|gigabyte rtx 5080 aero oc sff 16gb bianca – nuova + n.d|1300",
-    "email_subito|rtx 5070 ti eagle oc ice 16gb white + n.d. + gigabyte g|1250"
+    "email_subito|rtx 5070 ti eagle oc ice 16gb white + n.d. + gigabyte g|1250",
+    "tg_justtrackit|msi nvidia geforce rtx 5070 ti 16g gaming trio oc sched|1065"
   ],
   "deleted_ids": [
     "tg_justtrackit-c0b61eabf067",
@@ -1225,7 +1265,8 @@
     "email_ebay-8bd20a2e3144": 580.0,
     "email_subito-d773c296003a": 850.0,
     "email_muse-5bd8c0e3be77": 1300.0,
-    "email_subito-3945b53cd89e": 1250.0
+    "email_subito-3945b53cd89e": 1250.0,
+    "tg_justtrackit-b9c8253b66e4": 1064.8
   },
   "notified_verdicts": {
     "email_muse-584ab1bea893": "WATCH_5070TI",
@@ -1259,7 +1300,8 @@
     "email_ebay-8bd20a2e3144": "HOT_HYBRID",
     "email_subito-d773c296003a": "AFFARONE_4080S",
     "email_muse-5bd8c0e3be77": "HOT_5080",
-    "email_subito-3945b53cd89e": "HOT_5070TI"
+    "email_subito-3945b53cd89e": "HOT_5070TI",
+    "tg_justtrackit-b9c8253b66e4": "HOT_5070TI"
   },
   "archived_ids": [
     "email_ebay-8bd20a2e3144"

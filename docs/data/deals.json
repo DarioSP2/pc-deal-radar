@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_utc": "2027-01-02T11:40:50.201667+00:00",
+    "generated_at_utc": "2027-01-02T13:20:55.672339+00:00",
     "budget": {
       "target_min": 2200,
       "hard_cap": 2500,
@@ -58,8 +58,8 @@
       }
     },
     "counts": {
-      "active_total": 10,
-      "hot_5070ti": 2,
+      "active_total": 11,
+      "hot_5070ti": 3,
       "watch_5070ti": 6,
       "affarone_4080s": 1,
       "hybrid": 0,
@@ -72,10 +72,10 @@
   "hybrid_tracker": {
     "best_parts": {
       "gpu_5070ti": {
-        "price": 1250.0,
+        "price": 1064.8,
         "is_live": true,
-        "title": "RTX 5070 Ti EAGLE OC ICE 16GB WHITE + n.d. + Gigabyte GeForce RTX 5070 Ti EAGLE OC ICE SFF 16G 16GB GDDR7 (Padova (PD))",
-        "url": "https://www.subito.it/informatica/rtx-5070-ti-eagle-oc-ice-16gb-white-padova-673618130.htm"
+        "title": "msi NVIDIA GeForce RTX 5070 Ti 16G Gaming Trio OC Scheda Grafica | 16GB GDDR7 (28 Gbps, 256 bit), PCIe 5.0, TRI FROZR 4 con 3 ventole STORMFORCE, RGB, HDMI 2.1b, DP 2.1b",
+        "url": "https://amzlink.to/az0hIyIis1tMh"
       },
       "gpu_4080super": {
         "price": 850.0,
@@ -105,15 +105,15 @@
     "scenarios": [
       {
         "name": "Ibrido Puro: Blocco AM5 usato + Resto nuovo 2TB + 5070 Ti",
-        "total": 2404.0,
+        "total": 2218.8,
         "under_cap": true,
-        "delta_vs_pcpp": 1060.08
+        "delta_vs_pcpp": 1245.28
       },
       {
         "name": "Core AM5 con miglior RAM (523 €) + SSD 2TB + 5070 Ti",
-        "total": 2725.0,
+        "total": 2539.8,
         "under_cap": false,
-        "delta_vs_pcpp": 739.08
+        "delta_vs_pcpp": 924.28
       },
       {
         "name": "Core AM5 ottimizzato (2TB) + RTX 4080 Super (solo se affarone)",
@@ -131,7 +131,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -140,7 +140,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
@@ -149,7 +149,7 @@
       "fetched": 3,
       "matched": 0,
       "message": "3 thread letti",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -158,7 +158,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -167,7 +167,7 @@
       "fetched": 17,
       "matched": 1,
       "message": "17 thread letti",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -176,7 +176,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -185,7 +185,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -194,7 +194,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -203,7 +203,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T11:40:40.365813+00:00"
+      "checked_at": "2027-01-02T13:20:38.579367+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -212,7 +212,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-02T11:40:44.103706+00:00"
+      "checked_at": "2027-01-02T13:20:42.393858+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -221,25 +221,25 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-02T11:40:44.103706+00:00"
+      "checked_at": "2027-01-02T13:20:42.393858+00:00"
     },
     {
       "source_id": "tg_justtrackit",
       "name": "Telegram @JustTrackIt (Amazon Drop)",
       "status": "ok",
       "fetched": 20,
-      "matched": 0,
+      "matched": 1,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2027-01-02T11:40:44.103720+00:00"
+      "checked_at": "2027-01-02T13:20:42.393873+00:00"
     },
     {
       "source_id": "email_hub",
       "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
       "status": "ok",
-      "fetched": 114,
+      "fetched": 124,
       "matched": 10,
-      "message": "60 email da PC-Radar + 7 bozze Muse → 114 voci",
-      "checked_at": "2027-01-02T11:40:45.115153+00:00"
+      "message": "60 email da PC-Radar + 7 bozze Muse → 124 voci",
+      "checked_at": "2027-01-02T13:20:43.348185+00:00"
     }
   ],
   "deals": [
@@ -269,6 +269,36 @@
       "target_price_hint": "Con blocco AM5 usato (~650 €) → totale ~2450 €",
       "published_at": "Thu, 31 Dec 2026 12:02:23 -0500",
       "first_seen_at": "2026-12-31T17:10:51.197242+00:00",
+      "is_manual": false,
+      "status": "nuovo",
+      "notes": ""
+    },
+    {
+      "id": "tg_justtrackit-b9c8253b66e4",
+      "title": "msi NVIDIA GeForce RTX 5070 Ti 16G Gaming Trio OC Scheda Grafica | 16GB GDDR7 (28 Gbps, 256 bit), PCIe 5.0, TRI FROZR 4 con 3 ventole STORMFORCE, RGB, HDMI 2.1b, DP 2.1b",
+      "url": "https://amzlink.to/az0hIyIis1tMh",
+      "source": "Telegram @JustTrackIt (Amazon Drop)",
+      "source_id": "tg_justtrackit",
+      "category": "gpu_5070ti",
+      "verdict": "HOT_5070TI",
+      "score": 92,
+      "price": 1064.8,
+      "location": "Amazon / UE",
+      "is_local": false,
+      "gpu": "RTX 5070 Ti 16GB",
+      "cpu": "",
+      "ram": "",
+      "storage": "",
+      "psu": "",
+      "effective_price": 1064.8,
+      "discount_pct": 33,
+      "reasons": [
+        "RTX 5070 Ti singola (-33% vs nuovo 1.596 €)"
+      ],
+      "warnings": [],
+      "target_price_hint": "Con blocco AM5 usato (~650 €) → totale ~2214 € (tutto nuovo ~2554 €)",
+      "published_at": "2027-01-02T13:19:23+00:00",
+      "first_seen_at": "2027-01-02T13:20:53.857636+00:00",
       "is_manual": false,
       "status": "nuovo",
       "notes": ""
