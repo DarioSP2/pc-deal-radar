@@ -561,7 +561,7 @@
     "tg_justtrackit-b9c8253b66e4"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2027-01-02T13:20:53.705065+00:00",
+  "last_run_utc": "2027-01-02T13:31:39.487678+00:00",
   "deals": [
     {
       "id": "manual-96567b3f50f9",
@@ -1052,7 +1052,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-02T13:20:38.579367+00:00"
+      "checked_at": "2027-01-02T13:31:13.711256+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -1061,16 +1061,16 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-02T13:20:38.579367+00:00"
+      "checked_at": "2027-01-02T13:31:13.711256+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
       "name": "DrivingItalia Mercatino Sim-Racing",
-      "status": "ok",
-      "fetched": 3,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": "3 thread letti",
-      "checked_at": "2027-01-02T13:20:38.579367+00:00"
+      "message": "ParseError: mismatched tag: line 93, column 2",
+      "checked_at": "2027-01-02T13:31:13.711256+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -1079,7 +1079,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T13:20:38.579367+00:00"
+      "checked_at": "2027-01-02T13:31:13.711256+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -1088,7 +1088,7 @@
       "fetched": 17,
       "matched": 1,
       "message": "17 thread letti",
-      "checked_at": "2027-01-02T13:20:38.579367+00:00"
+      "checked_at": "2027-01-02T13:31:13.711256+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -1097,7 +1097,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T13:20:38.579367+00:00"
+      "checked_at": "2027-01-02T13:31:13.711256+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -1106,7 +1106,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T13:20:38.579367+00:00"
+      "checked_at": "2027-01-02T13:31:13.711256+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -1115,7 +1115,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T13:20:38.579367+00:00"
+      "checked_at": "2027-01-02T13:31:13.711256+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -1124,7 +1124,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T13:20:38.579367+00:00"
+      "checked_at": "2027-01-02T13:31:13.711256+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -1133,7 +1133,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-02T13:20:42.393858+00:00"
+      "checked_at": "2027-01-02T13:31:16.786206+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -1142,7 +1142,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-02T13:20:42.393858+00:00"
+      "checked_at": "2027-01-02T13:31:16.786206+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -1151,16 +1151,16 @@
       "fetched": 20,
       "matched": 1,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2027-01-02T13:20:42.393873+00:00"
+      "checked_at": "2027-01-02T13:31:16.786221+00:00"
     },
     {
       "source_id": "email_hub",
-      "name": "Hub Email IMAP (Subito/Idealo/Keepa/eBay/Muse)",
-      "status": "ok",
-      "fetched": 124,
-      "matched": 10,
-      "message": "60 email da PC-Radar + 7 bozze Muse → 124 voci",
-      "checked_at": "2027-01-02T13:20:43.348185+00:00"
+      "name": "Hub Email IMAP",
+      "status": "error",
+      "fetched": 0,
+      "matched": 0,
+      "message": "abort: socket error: EOF occurred in violation of protocol (_ssl.c:2428)",
+      "checked_at": "2027-01-02T13:31:17.873497+00:00"
     }
   ],
   "notified_signatures": [
