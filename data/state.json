@@ -547,7 +547,7 @@
     "email_subito-3945b53cd89e"
   ],
   "telegram_offset": 790181167,
-  "last_run_utc": "2027-01-02T01:10:50.621439+00:00",
+  "last_run_utc": "2027-01-02T03:10:56.640269+00:00",
   "deals": [
     {
       "id": "manual-96567b3f50f9",
@@ -1008,7 +1008,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-02T01:10:36.285814+00:00"
+      "checked_at": "2027-01-02T03:10:40.382520+00:00"
     },
     {
       "source_id": "toms_hw_valutazione",
@@ -1017,16 +1017,16 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-02T01:10:36.285814+00:00"
+      "checked_at": "2027-01-02T03:10:40.382520+00:00"
     },
     {
       "source_id": "drivingitalia_mercatino",
       "name": "DrivingItalia Mercatino Sim-Racing",
-      "status": "ok",
-      "fetched": 3,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": "3 thread letti",
-      "checked_at": "2027-01-02T01:10:36.285814+00:00"
+      "message": "HTTPError: HTTP Error 503: Service Unavailable",
+      "checked_at": "2027-01-02T03:10:40.382520+00:00"
     },
     {
       "source_id": "mydealz_gpu",
@@ -1035,7 +1035,7 @@
       "fetched": 30,
       "matched": 2,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T01:10:36.285814+00:00"
+      "checked_at": "2027-01-02T03:10:40.382520+00:00"
     },
     {
       "source_id": "mydealz_ram",
@@ -1044,7 +1044,7 @@
       "fetched": 17,
       "matched": 1,
       "message": "17 thread letti",
-      "checked_at": "2027-01-02T01:10:36.285814+00:00"
+      "checked_at": "2027-01-02T03:10:40.382520+00:00"
     },
     {
       "source_id": "mydealz_ssd",
@@ -1053,7 +1053,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T01:10:36.285814+00:00"
+      "checked_at": "2027-01-02T03:10:40.382520+00:00"
     },
     {
       "source_id": "mydealz_pc",
@@ -1062,7 +1062,7 @@
       "fetched": 30,
       "matched": 5,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T01:10:36.285814+00:00"
+      "checked_at": "2027-01-02T03:10:40.382520+00:00"
     },
     {
       "source_id": "dealabs_gpu",
@@ -1071,7 +1071,7 @@
       "fetched": 30,
       "matched": 0,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T01:10:36.285814+00:00"
+      "checked_at": "2027-01-02T03:10:40.382520+00:00"
     },
     {
       "source_id": "dealabs_pc",
@@ -1080,7 +1080,7 @@
       "fetched": 30,
       "matched": 1,
       "message": "30 thread letti",
-      "checked_at": "2027-01-02T01:10:36.285814+00:00"
+      "checked_at": "2027-01-02T03:10:40.382520+00:00"
     },
     {
       "source_id": "hwupgrade_pc",
@@ -1089,7 +1089,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-02T01:10:39.787046+00:00"
+      "checked_at": "2027-01-02T03:10:43.109605+00:00"
     },
     {
       "source_id": "hwupgrade_comp",
@@ -1098,7 +1098,7 @@
       "fetched": 0,
       "matched": 0,
       "message": "Disabilitato in config",
-      "checked_at": "2027-01-02T01:10:39.787046+00:00"
+      "checked_at": "2027-01-02T03:10:43.109605+00:00"
     },
     {
       "source_id": "tg_justtrackit",
@@ -1107,7 +1107,7 @@
       "fetched": 20,
       "matched": 0,
       "message": "20 post pubblici letti da @JustTrackIt",
-      "checked_at": "2027-01-02T01:10:39.787061+00:00"
+      "checked_at": "2027-01-02T03:10:43.109622+00:00"
     },
     {
       "source_id": "email_hub",
@@ -1116,7 +1116,7 @@
       "fetched": 132,
       "matched": 10,
       "message": "60 email da PC-Radar + 7 bozze Muse → 132 voci",
-      "checked_at": "2027-01-02T01:10:40.484946+00:00"
+      "checked_at": "2027-01-02T03:10:43.870769+00:00"
     }
   ],
   "notified_signatures": [
